@@ -1,0 +1,53 @@
+[
+  {
+    "id": 1,
+    "title": "Motion Graphics",
+    "slug": "motion-graphics",
+    "category": "motion-graphic",
+    "image": "/MG.png",
+    "description": "Dynamic motion graphics and animation projects for digital media",
+    "skills": ["After Effects", "Cinema 4D", "Animation"],
+    "tags": ["animation", "3D", "media"],
+    "completedDate": "2024-02-10",
+    "featured": true
+  },
+  {
+    "id": 2,
+    "title": "Video Editing",
+    "slug": "video-editing",
+    "category": "3D",
+    "image": "/3d_artist.png",
+    "description": "Professional video editing and post-production work",
+    "skills": ["Premiere Pro", "Color Grading", "Audio Editing"],
+    "tags": ["post-production", "color", "sound"],
+    "completedDate": "2024-03-05",
+    "featured": true,
+    "type":"video"
+  },
+  {
+    "id": 3,
+    "title": "Graphic Designer",
+    "slug": "graphic-designer",
+    "category": "graphic-designing",
+    "image": "/GD.png",
+    "description": "Professional graphic design work showcasing brand identity and visual communication",
+    "skills": ["Adobe Photoshop", "Adobe Illustrator", "Brand Design"],
+    "tags": ["branding", "logo", "visual"],
+    "completedDate": "2024-01-15",
+    "featured": true
+  },
+  
+  {
+    "id": 4,
+    "title": "Character Design",
+    "slug": "character-design",
+    "category": "camera-handling",
+    "image": "/CH.png",
+    "description": "Creative character design and illustration work",
+    "skills": ["Character Design", "Illustration", "Concept Art"],
+    "tags": ["illustration", "concept", "art"],
+    "completedDate": "2024-01-28",
+    "featured": false
+  }
+  
+]
