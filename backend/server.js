@@ -1,75 +1,4 @@
-// import express from 'express';
-// import nodemailer from 'nodemailer';
-// import cors from 'cors';
-// import dotenv from 'dotenv';
-// import fs from 'fs';
-// import path from 'path';
 
-// dotenv.config();
-
-// const app = express();
-// app.use(cors());
-// app.use(express.json());
-
-// // Load projects.json dynamically
-// const projectsPath = path.join(process.cwd(), 'backend', 'data', 'projects.json');
-
-// const getProjects = () => {
-//   try {
-//     const data = fs.readFileSync(projectsPath, 'utf-8');
-//     return JSON.parse(data);
-//   } catch (err) {
-//     console.error('Error reading projects.json:', err);
-//     return [];
-//   }
-// };
-
-// // Send Email API
-// app.post('/api/send-email', async (req, res) => {
-//   const { name, email, subject, message } = req.body;
-
-//   try {
-//     const transporter = nodemailer.createTransport({
-//       service: 'gmail',
-//       auth: {
-//         user: process.env.EMAIL_USER,
-//         pass: process.env.EMAIL_PASS
-//       }
-//     });
-
-//     await transporter.sendMail({
-//       from: `"${name}" <${email}>`,
-//       to: process.env.EMAIL_USER,
-//       subject,
-//       text: message,
-//       html: `<p><strong>From:</strong> ${name} (${email})</p><p><strong>Message:</strong><br>${message}</p>`
-//     });
-
-//     res.status(200).json({ success: true });
-//   } catch (err) {
-//     console.error(err.message);
-//     res.status(500).json({ success: false, error: err.message });
-//   }
-// });
-
-// // ✅ Get all projects
-// app.get("/api/projects", (req, res) => {
-//   const projects = getProjects();
-//   res.json(projects);
-// });
-
-// // ✅ Get projects by category
-// app.get("/api/projects/:category", (req, res) => {
-//   const { category } = req.params;
-//   const projects = getProjects();
-//   const filtered = projects.filter(
-//     (p) => p.category.toLowerCase() === category.toLowerCase()
-//   );
-//   res.json(filtered);
-// });
-
-// const PORT = process.env.PORT || 5000;
-// app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
@@ -95,15 +24,12 @@ const PORT = process.env.PORT || 5000;
 // ----------------------
 app.use(corsOptions);
 
-app.use(
-  cors({
-    origin:
-      process.env.NODE_ENV === "production"
-        ? process.env.FRONTEND_URL
-        : ["http://localhost:5173", "http://localhost:3000"], // allow dev ports
-    credentials: true,
-  })
-);
+app.use(cors({
+  origin: process.env.NODE_ENV === 'production' 
+    ? ['https://your-vercel-app.vercel.app'] // Replace with your actual domain
+    : ['http://localhost:5173', 'http://localhost:3000'], // Vite runs on 5173 by default
+  credentials: true
+}));
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));

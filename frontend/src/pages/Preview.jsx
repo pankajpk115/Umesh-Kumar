@@ -6,10 +6,13 @@ const Preview = () => {
   const { category } = useParams();
   const [groupedVideos, setGroupedVideos] = useState({});
   const [selectedVideo, setSelectedVideo] = useState(null);
+  const API_BASE_URL = process.env.NODE_ENV === 'production'
+    ? 'https://your-vercel-app-name.vercel.app/api'
+    : 'http://localhost:5000/api';
 
   useEffect(() => {
     const fetchVideos = async () => {
-      const res = await fetch("http://localhost:5000/api/videos");
+      const res = await fetch(`${API_BASE_URL}/videos`);
       const data = await res.json();
       const allVideos = data.data || [];
 
@@ -197,7 +200,7 @@ const Preview = () => {
         );
 
       case "3d-modeling": {
-    
+
         return (
           <motion.div
             initial="hidden"

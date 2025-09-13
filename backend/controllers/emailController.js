@@ -31,9 +31,11 @@ export const sendEmail = async (req, res) => {
 
     await transporter.sendMail(mailOptions);
 
-    res.json({ success: true, message: 'Email sent successfully' });
+    return res.json({ success: true, message: 'Email sent successfully' });
   } catch (error) {
     console.error('Email error:', error);
     res.status(500).json({ success: false, message: 'Failed to send email', error: error.message });
   }
 };
+
+

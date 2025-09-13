@@ -6,13 +6,17 @@
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
+    const API_BASE_URL = process.env.NODE_ENV === 'production'
+    ? 'https://your-vercel-app-name.vercel.app/api'
+    : 'http://localhost:5000/api';
+
     const navigate = useNavigate();
 
     // ✅ Fetch all projects
     useEffect(() => {
       const fetchProjects = async () => {
         try {
-          const res = await fetch("http://localhost:5000/api/projects");
+          const res = await fetch(`${API_BASE_URL}/videos`);
           const data = await res.json();
 
           if (!res.ok || !data.success) {
