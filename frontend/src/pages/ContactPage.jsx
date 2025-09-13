@@ -24,16 +24,19 @@ const ContactPage = () => {
     }
 
     try {
-      const response = await fetch('http://localhost:5000/api/email/send', {
+      const response = await fetch('/api/sendEmail', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       });
 
+      const data = await response.json();
+
       if (response.ok) {
         setSuccess(true);
         setFormData({ name: '', email: '', subject: '', message: '' });
       } else {
+        console.error('Server error:', data.message);
         setError(true);
       }
     } catch (err) {
@@ -43,6 +46,7 @@ const ContactPage = () => {
       setLoading(false);
     }
   };
+
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900/50 to-slate-900 text-white px-8 lg:px-10 xl:px-14 mt-14 lg:mt-20">
