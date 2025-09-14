@@ -16,7 +16,7 @@
     useEffect(() => {
       const fetchProjects = async () => {
         try {
-          const res = await fetch(`${API_BASE_URL}/videos`);
+          const res = await fetch(`${API_BASE_URL}/projects`);
           const data = await res.json();
 
           if (!res.ok || !data.success) {
@@ -62,7 +62,7 @@
       );
 
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900/50 to-slate-900 relative overflow-hidden">
+      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900/50 to-slate-900 relative overflow-hidden mt-[60px]">
         {/* Animated Background Elements */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute -top-40 -left-40 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl animate-pulse"></div>

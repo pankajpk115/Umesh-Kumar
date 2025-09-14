@@ -1,10 +1,14 @@
 import React, { useState } from 'react';
-// import { GoogleMap, LoadScript, Marker } from '@react-google-maps/api';
+
+// API configuration - same as other pages
+const API_BASE_URL = import.meta.env.PROD 
+  ? '/api'  // Use relative path in production (Vercel)
+  : 'http://localhost:5000/api';  // Local development
 
 const ContactPage = () => {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
   const [success, setSuccess] = useState(false);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
@@ -15,38 +19,81 @@ const ContactPage = () => {
     e.preventDefault();
     setLoading(true);
     setSuccess(false);
-    setError(false);
+    setError('');
 
+    // Client-side validation
     if (!formData.name || !formData.email || !formData.subject || !formData.message) {
-      setError(true);
+      setError('All fields are required');
+      setLoading(false);
+      return;
+    }
+
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email)) {
+      setError('Please enter a valid email address');
       setLoading(false);
       return;
     }
 
     try {
-      const response = await fetch('/api/sendEmail', {
+      console.log('Sending request to:', `${API_BASE_URL}/email/send`);
+      
+      const response = await fetch(`${API_BASE_URL}/email/send`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
         body: JSON.stringify(formData),
       });
 
-      const data = await response.json();
+      console.log('Response status:', response.status);
+      console.log('Response headers:', Object.fromEntries(response.headers.entries()));
 
-      if (response.ok) {
+      let data;
+      const contentType = response.headers.get('content-type');
+      
+      if (contentType && contentType.includes('application/json')) {
+        try {
+          data = await response.json();
+        } catch (jsonError) {
+          console.error('JSON parsing error:', jsonError);
+          throw new Error('Invalid response format from server');
+        }
+      } else {
+        // Handle non-JSON responses
+        const textResponse = await response.text();
+        console.log('Non-JSON response:', textResponse);
+        throw new Error('Server returned non-JSON response');
+      }
+
+      console.log('Response data:', data);
+
+      if (response.ok && data.success) {
         setSuccess(true);
         setFormData({ name: '', email: '', subject: '', message: '' });
+        setError('');
       } else {
-        console.error('Server error:', data.message);
-        setError(true);
+        const errorMessage = data.message || `Server error: ${response.status} ${response.statusText}`;
+        console.error('Server error:', errorMessage);
+        setError(errorMessage);
       }
     } catch (err) {
       console.error('Form submission error:', err);
-      setError(true);
+      
+      // Handle different types of errors
+      if (err.name === 'TypeError' && err.message.includes('fetch')) {
+        setError('Unable to connect to server. Please check your internet connection.');
+      } else if (err.message.includes('JSON')) {
+        setError('Server response error. Please try again later.');
+      } else {
+        setError(err.message || 'Something went wrong. Please try again.');
+      }
     } finally {
       setLoading(false);
     }
   };
-
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900/50 to-slate-900 text-white px-8 lg:px-10 xl:px-14 mt-14 lg:mt-20">
@@ -58,7 +105,7 @@ const ContactPage = () => {
 
       <div className="gap-10 lg:gap-14 pt-14 max-w-4xl mx-auto">
         <form className="space-y-4" onSubmit={handleSubmit}>
-          <div className="flex w-full space-x-4 flex-col md:flex-row">
+          <div className="flex w-full space-x-4 flex-col md:flex-row md:space-y-0 space-y-4">
             <input
               type="text"
               name="name"
@@ -66,7 +113,8 @@ const ContactPage = () => {
               value={formData.name}
               onChange={handleChange}
               required
-              className="bg-transparent w-full md:w-1/2 border border-white/50 border-dashed rounded-3xl px-6 py-3 text-white/80 placeholder:text-white/50 focus:outline-none focus:border-white"
+              disabled={loading}
+              className="bg-transparent w-full md:w-1/2 border border-white/50 border-dashed rounded-3xl px-6 py-3 text-white/80 placeholder:text-white/50 focus:outline-none focus:border-white disabled:opacity-50"
             />
             <input
               type="email"
@@ -75,7 +123,8 @@ const ContactPage = () => {
               value={formData.email}
               onChange={handleChange}
               required
-              className="bg-transparent w-full md:w-1/2 border border-white/50 border-dashed rounded-3xl px-6 py-3 text-white/80 placeholder:text-white/50 focus:outline-none focus:border-white"
+              disabled={loading}
+              className="bg-transparent w-full md:w-1/2 border border-white/50 border-dashed rounded-3xl px-6 py-3 text-white/80 placeholder:text-white/50 focus:outline-none focus:border-white disabled:opacity-50"
             />
           </div>
           <input
@@ -85,7 +134,8 @@ const ContactPage = () => {
             value={formData.subject}
             onChange={handleChange}
             required
-            className="w-full bg-transparent border border-white/50 border-dashed rounded-3xl px-6 py-3 text-white/80 placeholder:text-white/50 focus:outline-none focus:border-white"
+            disabled={loading}
+            className="w-full bg-transparent border border-white/50 border-dashed rounded-3xl px-6 py-3 text-white/80 placeholder:text-white/50 focus:outline-none focus:border-white disabled:opacity-50"
           />
           <textarea
             name="message"
@@ -93,7 +143,8 @@ const ContactPage = () => {
             value={formData.message}
             onChange={handleChange}
             required
-            className="bg-transparent w-full h-[200px] border border-white/50 border-dashed rounded-3xl px-6 py-3 text-white/80 placeholder:text-white/50 focus:outline-none focus:border-white resize-none"
+            disabled={loading}
+            className="bg-transparent w-full h-[200px] border border-white/50 border-dashed rounded-3xl px-6 py-3 text-white/80 placeholder:text-white/50 focus:outline-none focus:border-white resize-none disabled:opacity-50"
           ></textarea>
 
           <div className="lg:text-right">
@@ -106,10 +157,27 @@ const ContactPage = () => {
             </button>
           </div>
 
+          {/* Status Messages */}
           <div className="lg:text-right mt-2">
-            {success && <span className="text-green-500">Thank you! Your message has been sent.</span>}
-            {error && <span className="text-red-500">Something went wrong, please try again!</span>}
+            {success && (
+              <div className="text-green-400 bg-green-400/10 px-4 py-2 rounded-lg border border-green-400/20">
+                Thank you! Your message has been sent successfully. I'll get back to you soon!
+              </div>
+            )}
+            {error && (
+              <div className="text-red-400 bg-red-400/10 px-4 py-2 rounded-lg border border-red-400/20">
+                {error}
+              </div>
+            )}
           </div>
+
+          {/* Debug Info (only in development) */}
+          {/* {import.meta.env.DEV && (
+            <div className="text-xs text-white/40 mt-4 p-2 bg-white/5 rounded">
+              <p>Debug: API URL = {API_BASE_URL}</p>
+              <p>Environment: {import.meta.env.PROD ? 'Production' : 'Development'}</p>
+            </div>
+          )} */}
         </form>
       </div>
 
