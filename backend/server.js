@@ -92,3 +92,5 @@ app.listen(PORT, () => {
   console.log(`🎨 Projects API: http://localhost:${PORT}/api/projects`);
   console.log(`🎬 Videos API: http://localhost:${PORT}/api/videos`);
 });
+
+export default app;
