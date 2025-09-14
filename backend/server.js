@@ -1,9 +1,8 @@
-
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import path from "path";
-import corsOptions from './middleware/cors.js'
+import corsOptions from "./middleware/cors.js";
 import { fileURLToPath } from "url";
 
 // Import routes
@@ -20,34 +19,37 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // ----------------------
-// ✅ Middleware
+// Middleware
 // ----------------------
 app.use(corsOptions);
 
-app.use(cors({
-  origin: process.env.NODE_ENV === 'production' 
-    ? ['https://your-vercel-app.vercel.app'] // Replace with your actual domain
-    : ['http://localhost:5173', 'http://localhost:3000'], // Vite runs on 5173 by default
-  credentials: true
-}));
+// CORS setup
+app.use(
+  cors({
+    origin:
+      process.env.NODE_ENV === "production"
+        ? ["https://your-vercel-app.vercel.app"] // Replace with your actual deployed frontend domain
+        : ["http://localhost:5173", "http://localhost:3000"],
+    credentials: true,
+  })
+);
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// ✅ Serve static assets (make sure path is correct)
-app.use(
-  "/assets",
-  express.static(path.join(__dirname, "assets")) // ⬅️ FIXED: should be relative to backend, not frontend/public
-);
+// Serve static assets (from backend folder)
+app.use("/assets", express.static(path.join(__dirname, "assets")));
 
 // ----------------------
-// ✅ API Routes
+// API Routes
 // ----------------------
 app.use("/api/projects", projectRoutes);
 app.use("/api/videos", videoRoutes);
 app.use("/api/email", emailRoutes);
 
-// ✅ Health check
+// ----------------------
+// Health Check
+// ----------------------
 app.get("/api/health", (req, res) => {
   res.json({
     message: "Portfolio API Server is running! 🚀",
@@ -57,7 +59,7 @@ app.get("/api/health", (req, res) => {
 });
 
 // ----------------------
-// ✅ Global error handler
+// Global Error Handler
 // ----------------------
 app.use((err, req, res, next) => {
   if (process.env.NODE_ENV !== "production") {
@@ -74,7 +76,7 @@ app.use((err, req, res, next) => {
 });
 
 // ----------------------
-// ✅ 404 handler
+// 404 Handler
 // ----------------------
 app.use("*", (req, res) => {
   res.status(404).json({
@@ -84,13 +86,17 @@ app.use("*", (req, res) => {
 });
 
 // ----------------------
-// ✅ Start server
-// ----------------------
-app.listen(PORT, () => {
-  console.log(`🚀 Server is running on http://localhost:${PORT}`);
-  console.log(`📍 Health check: http://localhost:${PORT}/api/health`);
-  console.log(`🎨 Projects API: http://localhost:${PORT}/api/projects`);
-  console.log(`🎬 Videos API: http://localhost:${PORT}/api/videos`);
-});
+// Start Server (local development)
+if (process.env.NODE_ENV !== "production") {
+  app.listen(PORT, () => {
+    console.log(`🚀 Server is running on http://localhost:${PORT}`);
+    console.log(`📍 Health check: http://localhost:${PORT}/api/health`);
+    console.log(`🎨 Projects API: http://localhost:${PORT}/api/projects`);
+    console.log(`🎬 Videos API: http://localhost:${PORT}/api/videos`);
+  });
+}
 
+// ----------------------
+// Export app for serverless deployment (Vercel)
+// ----------------------
 export default app;

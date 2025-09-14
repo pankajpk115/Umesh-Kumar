@@ -1,47 +1,10 @@
-// // src/api.js
-// const API_URL = "http://localhost:5000/api";
-
-// /**
-//  * Fetch all projects from the backend
-//  */
-// export const getProjects = async () => {
-//   try {
-//     const res = await fetch(`${API_URL}/projects`);
-//     if (!res.ok) {
-//       throw new Error(`HTTP error! status: ${res.status}`);
-//     }
-//     return await res.json();
-//   } catch (err) {
-//     console.error("Error fetching projects:", err);
-//     return [];
-//   }
-// };
-
-// /**
-//  * Fetch projects filtered by category
-//  * @param {string} category - category name to filter projects
-//  */
-// export const getProjectsByCategory = async (category) => {
-//   try {
-//     const res = await fetch(`${API_URL}/projects/${category}`);
-//     if (!res.ok) {
-//       throw new Error(`HTTP error! status: ${res.status}`);
-//     }
-//     return await res.json();
-//   } catch (err) {
-//     console.error(`Error fetching projects for category "${category}":`, err);
-//     return [];
-//   }
-// };
-
-
 // src/api.js
 import axios from "axios";
 
-// Backend API base URL (from .env or fallback to localhost)
+// Backend API base URL from environment variable or default to relative /api
 const API_BASE_URL = import.meta.env.VITE_API_URL || "/api";
 
-// Create axios instance
+// Create Axios instance
 const api = axios.create({
   baseURL: API_BASE_URL,
   timeout: 15000,
@@ -50,7 +13,7 @@ const api = axios.create({
   },
 });
 
-// Request interceptor (debugging)
+// Request interceptor for debugging
 api.interceptors.request.use(
   (config) => {
     console.log(`🚀 API Request: ${config.method?.toUpperCase()} ${config.url}`, config.params || config.data || "");
@@ -62,7 +25,7 @@ api.interceptors.request.use(
   }
 );
 
-// Response interceptor (error handling)
+// Response interceptor for error handling
 api.interceptors.response.use(
   (response) => {
     console.log(`✅ API Response: ${response.config.url} - Status: ${response.status}`);
