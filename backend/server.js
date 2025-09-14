@@ -29,7 +29,7 @@ app.use(
     origin:
       process.env.NODE_ENV === "production"
         ? ["https://umesh-kumar-d3l2lksqr-pankajpk115s-projects.vercel.app"] // Replace with your actual deployed frontend domain
-        : ["http://localhost:5173", "http://localhost:3000"],
+        : ["http://localhost:5173", "http://localhost:5000"],
     credentials: true,
   })
 );
