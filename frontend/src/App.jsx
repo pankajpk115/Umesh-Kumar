@@ -11,6 +11,8 @@ import PortfolioPage from "./pages/PortfolioPage";
 import PortfolioSinglePage from "./pages/PortfolioSinglePage";
 import ContactPage from "./pages/ContactPage";
 import Preview from "./pages/Preview";
+import 'bootstrap-icons/font/bootstrap-icons.css';
+
 
 const App = () => {
   useEffect(() => {
