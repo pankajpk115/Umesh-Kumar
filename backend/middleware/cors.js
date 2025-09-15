@@ -28,9 +28,9 @@
 import cors from "cors";
 
 const allowedOrigins = [
-  "http://localhost:3000",
+  "http://localhost:5000",
   "http://localhost:5173",
-  "https://your-frontend-domain.com"
+  "https://umesh-kumar-pankajpk115s-projects.vercel.app/"
 ];
 
 const corsOptions = {

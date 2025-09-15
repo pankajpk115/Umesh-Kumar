@@ -21,14 +21,18 @@ const PORT = process.env.PORT || 5000;
 // ----------------------
 // Middleware
 // ----------------------
+
+// Custom CORS options (from your middleware)
 app.use(corsOptions);
 
-// CORS setup
+// Dynamic CORS setup (local + production)
 app.use(
   cors({
     origin:
       process.env.NODE_ENV === "production"
-        ? ["https://umesh-kumar-d3l2lksqr-pankajpk115s-projects.vercel.app"] // Replace with your actual deployed frontend domain
+        ? [
+            process.env.FRONTEND_URL || "https://umesh-kumar-pankajpk115s-projects.vercel.app/" // ✅ safer: use env variable
+          ]
         : ["http://localhost:5173", "http://localhost:5000"],
     credentials: true,
   })
@@ -37,7 +41,7 @@ app.use(
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Serve static assets (from backend folder)
+// Serve static assets (from backend/assets)
 app.use("/assets", express.static(path.join(__dirname, "assets")));
 
 // ----------------------
@@ -86,7 +90,8 @@ app.use("*", (req, res) => {
 });
 
 // ----------------------
-// Start Server (local development)
+// Start Server (only in local dev)
+// ----------------------
 if (process.env.NODE_ENV !== "production") {
   app.listen(PORT, () => {
     console.log(`🚀 Server is running on http://localhost:${PORT}`);
@@ -97,6 +102,6 @@ if (process.env.NODE_ENV !== "production") {
 }
 
 // ----------------------
-// Export app for serverless deployment (Vercel)
+// Export app for Vercel
 // ----------------------
 export default app;
