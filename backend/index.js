@@ -31,8 +31,7 @@ app.use(
     origin:
       process.env.NODE_ENV === "production"
         ? process.env.FRONTEND_URL?.split(",") || [
-          "https://umesh-kumar-frontend.vercel.app",
-          "https://umesh-kumar-frontend-pankajpk115s-projects.vercel.app"
+          "https://umesh-kumar-frontend.onrender.com"
         ]
         : ["http://localhost:5173", "http://localhost:5000"],
     credentials: true,

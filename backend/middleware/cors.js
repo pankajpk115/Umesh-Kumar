@@ -26,6 +26,7 @@
 
 
 import cors from "cors";
+import app from "../index"
 
 app.use(cors({
   origin: true, // Allow all origins for testing
