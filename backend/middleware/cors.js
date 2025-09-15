@@ -1,13 +1,11 @@
 // backend/middleware/cors.js
 import cors from "cors";
 
-const allowedOrigins =
-  process.env.NODE_ENV === "production"
-    ? process.env.FRONTEND_URL?.split(",") || [
-        "https://umesh-kumar-frontend.onrender.com"
-      ]
-    : ["http://localhost:5173", "http://localhost:5000"];
-
+const allowedOrigins = [
+  "http://localhost:5173", // local dev
+  "http://localhost:5000", // another local dev
+  "https://umesh-kumar-frontend.onrender.com" // your deployed frontend
+];
 const corsOptions = cors({
   origin: (origin, callback) => {
     if (!origin || allowedOrigins.includes(origin)) {
