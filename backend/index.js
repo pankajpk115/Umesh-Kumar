@@ -30,8 +30,9 @@ app.use(
   cors({
     origin:
       process.env.NODE_ENV === "production"
-        ? [
-            process.env.FRONTEND_URL || ["https://umesh-kumar-frontend.vercel.app/","https://umesh-kumar-frontend-pankajpk115s-projects.vercel.app/","https://umesh-kumar-backend.vercel.app/","https://umesh-kumar-backend-jovoa9kv8-pankajpk115s-projects.vercel.app/"] // ✅ safer: use env variable
+        ? process.env.FRONTEND_URL?.split(",") || [
+            "https://umesh-kumar-frontend.vercel.app",
+            "https://umesh-kumar-frontend-pankajpk115s-projects.vercel.app"
           ]
         : ["http://localhost:5173", "http://localhost:5000"],
     credentials: true,
