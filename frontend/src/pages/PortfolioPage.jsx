@@ -7,7 +7,7 @@ const PortfolioPage = () => {
   const [error, setError] = useState(null);
 
   const API_BASE_URL = import.meta.env.PROD
-    ? "https://umesh-kumar-backend.onrender.com/api/projects"
+    ? `https://umesh-kumar-backend.onrender.com/api/projects/${id}`
     : 'http://localhost:5000/api';  // Local development
 
   const navigate = useNavigate();
