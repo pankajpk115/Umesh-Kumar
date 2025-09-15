@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
 const PortfolioPage = () => {
   const [projects, setProjects] = useState([]);
@@ -7,16 +8,17 @@ const PortfolioPage = () => {
   const [error, setError] = useState(null);
 
   const API_BASE_URL = import.meta.env.PROD
-    ? `https://umesh-kumar-backend.onrender.com/api/projects/${id}`
-    : 'http://localhost:5000/api';  // Local development
+    ? `https://umesh-kumar-backend.onrender.com/api/projects`
+    : 'http://localhost:5000/api/projects';  // Local development
 
   const navigate = useNavigate();
 
   // ✅ Fetch all projects
+  // const { id } = useParams();
   useEffect(() => {
     const fetchProjects = async () => {
       try {
-        const res = await fetch(`${API_BASE_URL}/projects`);
+        const res = await fetch(API_BASE_URL);
         const data = await res.json();
 
         if (!res.ok || !data.success) {
