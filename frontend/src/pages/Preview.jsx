@@ -193,7 +193,7 @@ const Preview = () => {
               exit={{ scale: 0.8, opacity: 0, y: 50 }}
               transition={{ duration: 0.4, ease: "easeOut" }}
             >
-              <div className="bg-gradient-to-br from-white/95 to-white/90 backdrop-blur-xl rounded-3xl w-full h-full overflow-hidden shadow-2xl border border-white/20">
+              <div className="bg-gradient-to-br from-white/95 to-white/90 backdrop-blur-xl rounded-3xl w-[70%] h-[80%] overflow-hidden shadow-2xl border border-white/20 mt-auto mb-auto">
                 <div className="flex justify-between items-center p-6 border-b border-white/20 bg-gradient-to-r from-purple-500/10 to-pink-500/10">
                   <h3 className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
                     {selectedVideo.title}
