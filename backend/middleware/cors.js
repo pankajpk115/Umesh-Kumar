@@ -1,50 +1,22 @@
-// import cors from "cors";
-
-// const allowedOrigins = [
-//   "http://localhost:3000",
-//   "http://localhost:5173",
-//   "https://your-frontend-domain.com"
-// ];
-
-// const corsOptions = {
-//   origin: (origin, callback) => {
-//     if (!origin) return callback(null, true);
-//     if (allowedOrigins.includes(origin)) {
-//       callback(null, true);
-//     } else {
-//       callback(null, false); // safer than throwing error
-//     }
-//   },
-//   methods: ["GET", "POST", "PUT", "DELETE"],
-//   allowedHeaders: ["Content-Type", "Authorization"],
-//   credentials: true
-// };
-
-// export default cors(corsOptions);
-
-
-
-
+// backend/middleware/cors.js
 import cors from "cors";
-import app from "../index"
 
-app.use(cors({
-  origin: true, // Allow all origins for testing
-  credentials: true
-}));
+const allowedOrigins =
+  process.env.NODE_ENV === "production"
+    ? process.env.FRONTEND_URL?.split(",") || [
+        "https://umesh-kumar-frontend.onrender.com"
+      ]
+    : ["http://localhost:5173", "http://localhost:5000"];
 
-const corsOptions = {
+const corsOptions = cors({
   origin: (origin, callback) => {
-    if (!origin) return callback(null, true); // allow Postman or server-side requests
-    if (allowedOrigins.includes(origin)) {
+    if (!origin || allowedOrigins.includes(origin)) {
       callback(null, true);
     } else {
-      callback(new Error("CORS policy: This origin is not allowed")); // clearer error
+      callback(new Error("Not allowed by CORS"));
     }
   },
-  methods: ["GET", "POST", "PUT", "DELETE"],
-  allowedHeaders: ["Content-Type", "Authorization"],
-  credentials: true
-};
+  credentials: true,
+});
 
-export default cors(corsOptions);
+export default corsOptions;
