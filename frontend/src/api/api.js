@@ -2,7 +2,8 @@
 import axios from "axios";
 
 // Backend API base URL from environment variable or default to relative /api
-const API_BASE_URL = import.meta.env.VITE_API_URL || "/api";
+// const API_BASE_URL = import.meta.env.VITE_API_URL || "/api";
+const API_BASE_URL = "https://umesh-kumar-backend.onrender.com";
 
 // Create Axios instance
 const api = axios.create({

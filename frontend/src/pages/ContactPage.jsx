@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 
 // API configuration - same as other pages
-const API_BASE_URL = import.meta.env.PROD 
-  ? '/api'  // Use relative path in production (Vercel)
+const API_BASE_URL = import.meta.env.NODE_ENV 
+  ? "https://umesh-kumar-backend.onrender.com"  
   : 'http://localhost:5000/api';  // Local development
 
 const ContactPage = () => {

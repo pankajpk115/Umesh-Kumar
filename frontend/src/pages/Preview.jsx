@@ -6,9 +6,9 @@ const Preview = () => {
   const { category } = useParams();
   const [groupedVideos, setGroupedVideos] = useState({});
   const [selectedVideo, setSelectedVideo] = useState(null);
-  const API_BASE_URL = process.env.NODE_ENV === 'production'
-    ? 'https://your-vercel-app-name.vercel.app/api'
-    : 'http://localhost:5000/api';
+  const API_BASE_URL = import.meta.env.PROD
+    ? "https://umesh-kumar-backend.onrender.com"
+    : 'http://localhost:5000/api';  // Local development
 
   useEffect(() => {
     const fetchVideos = async () => {
