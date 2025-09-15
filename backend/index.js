@@ -25,6 +25,12 @@ const PORT = process.env.PORT || 5000;
 // Custom CORS options (from your middleware)
 app.use(corsOptions);
 
+const allowedOrigins = [
+  "http://localhost:5173", // local dev
+  "http://localhost:5000", // another local dev
+  "https://umesh-kumar-frontend.onrender.com" // your deployed frontend
+];
+
 // Dynamic CORS setup (local + production)
 app.use(
   cors({
