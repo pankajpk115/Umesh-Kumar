@@ -32,7 +32,8 @@ const allowedOrigins = [
   "http://localhost:5173",
   "https://umesh-kumar-frontend.vercel.app/",
   "https://umesh-kumar-frontend-pankajpk115s-projects.vercel.app/",
-  "https://umesh-kumar-backend.vercel.app/"
+  "https://umesh-kumar-backend.vercel.app/",
+  "https://umesh-kumar-backend-jovoa9kv8-pankajpk115s-projects.vercel.app/"
 ];
 
 const corsOptions = {
