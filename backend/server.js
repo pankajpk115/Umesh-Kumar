@@ -31,7 +31,7 @@ app.use(
     origin:
       process.env.NODE_ENV === "production"
         ? [
-            process.env.FRONTEND_URL || ["https://umesh-kumar-frontend.vercel.app/","https://umesh-kumar-frontend-pankajpk115s-projects.vercel.app/"] // ✅ safer: use env variable
+            process.env.FRONTEND_URL || ["https://umesh-kumar-frontend.vercel.app/","https://umesh-kumar-frontend-pankajpk115s-projects.vercel.app/","https://umesh-kumar-backend.vercel.app/"] // ✅ safer: use env variable
           ]
         : ["http://localhost:5173", "http://localhost:5000"],
     credentials: true,
