@@ -1,5 +1,5 @@
 import React from "react";
-import { FaFacebookF, FaInstagram, FaLinkedinIn, FaTwitter } from "react-icons/fa";
+import { FaArtstation, FaInstagram, FaLinkedinIn, FaTwitter } from "react-icons/fa";
 
 const Footer = () => {
   return (
@@ -8,7 +8,7 @@ const Footer = () => {
         <div className="md:flex justify-between items-center pb-7 pt-12">
           {/* Left Side */}
           <div className="text-center md:text-right">
-            <p className="text-white/60">
+            <p className="text-black/60">
               &copy; {new Date().getFullYear()} FlaTheme, All Rights Reserved.
             </p>
           </div>
@@ -16,10 +16,9 @@ const Footer = () => {
           {/* Center Social Links */}
           <div className="flex justify-center gap-6 my-4 md:my-0 ">
             {[
-              { icon: <FaFacebookF />, link: "https://facebook.com" },
-              { icon: <FaInstagram />, link: "https://instagram.com" },
-              { icon: <FaLinkedinIn />, link: "https://linkedin.com" },
-              { icon: <FaTwitter />, link: "https://twitter.com" },
+              { icon: <FaArtstation />, link: "https://www.artstation.com/umeshkumar47" },
+              { icon: <FaInstagram />, link: "https://www.instagram.com/umeshkumar_69/?hl=da" },
+              { icon: <FaLinkedinIn />, link: "https://www.linkedin.com/in/umesh-kumar-72204b1b4/" },
             ].map((item, idx) => (
               <a
                 key={idx}

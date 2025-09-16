@@ -4,10 +4,10 @@
     "title": "Mahakaal Temple",
     "type":"video",
     "description": "A Shivji Temple in Rajasthan",
-    "thumbnail": "/GD.png",
+    "thumbnail": "/motion/shiv_mandir.png",
     "embedUrl": "https://drive.google.com/file/d/1imcsTtWMXvIiLwgYKdA9Y8jFbezM7Nmg/preview",
     "duration": "1:52",
-    "category": "motion-graphic",
+    "category": "motion-graphic", 
     "createdDate": "2024-01-15",
     "tags": ["animation", "branding", "motion"]
   },
@@ -16,7 +16,7 @@
     "title": "2D Character Motion",
     "type":"reel",
     "description": "User interface animation examples showcasing smooth transitions and micro-interactions",
-    "thumbnail": "/MG.png",
+    "thumbnail": "/motion/2d_character_animation.png",
     "embedUrl": "https://drive.google.com/file/d/16hY-pNNDvFwDb8sewwf8Lz52sDHky1p5/preview",
     "duration": "0:43",
     "category": "motion-graphic",
@@ -28,7 +28,7 @@
     "title": "Quantun Dots Chemistry",
     "type":"reel",
     "description": "2D character animation samples with personality and emotion",
-    "thumbnail": "/CH.png",
+    "thumbnail": "/motion/Quantum_dots.png",
     "embedUrl": "https://drive.google.com/file/d/1gqx5fNzRvW4T--_mfPRUX_BVzpW8mLvZ/preview",
     "duration": "1:00",
     "category":"motion-graphic",
@@ -40,7 +40,7 @@
     "title": "MARLBORO:Surrogate Advertising",
     "type":"video",
     "description": "Brand logo animation concepts with dynamic reveals and effects",
-    "thumbnail": "/GD.png",
+    "thumbnail": "/motion/marlboro.png",
     "embedUrl": "https://drive.google.com/file/d/1RyPFw9bLQ_xk887YvUIUgfwG9wMrIvwo/preview",
     "duration": "3:12",
     "category": "motion-graphic",
@@ -52,7 +52,7 @@
     "title": "Content Studio Intro",
     "type":"video",
     "description": "An intro video for Content Studio",
-    "thumbnail": "/GD.png",
+    "thumbnail": "/motion/CS_intro.png",
     "embedUrl": "https://drive.google.com/file/d/16_ZK4vUAAfTHweFuzMU0uzuwXCuX874v/preview",
     "duration": "0:17",
     "category": "motion-graphic",
@@ -64,7 +64,7 @@
     "title": "Gallbladder stone",
     "type":"reel",
     "description": "A video for the cure of G-Stone from ayurvedic medicine",
-    "thumbnail": "/MG.png",
+    "thumbnail": "/motion/Gallbladder_stone.png",
     "embedUrl": "https://drive.google.com/file/d/1lrf77kj5CxOSk0nRNwphxbbPuye-pdeE/preview",
     "duration": "0:15",
     "category": "motion-graphic",
@@ -76,7 +76,7 @@
     "title": "Mahabharat secret mysteries",
     "type":"reel",
     "description": "An introduction video for client Soul Miracle",
-    "thumbnail": "/CH.png",
+    "thumbnail": "/motion/mahabharat.png",
     "embedUrl": "https://drive.google.com/file/d/1rTrGKfdEwzELAfiLFiE4m2QEtu392zzF/preview",
     "duration": "3:15",
     "category":"motion-graphic",
@@ -88,7 +88,7 @@
     "title": "Y-Gut IBS Sachets",
     "type":"reel",
     "description": "Advertisement video for Y-Gut IBS Sachets",
-    "thumbnail": "/GD.png",
+    "thumbnail": "/motion/y-gut.png",
     "embedUrl": "https://drive.google.com/file/d/1nDUg2vwR21B5elj_-l6LmOtRzfbiCN6Z/preview",
     "duration": "1:20",
     "category": "motion-graphic",
@@ -100,7 +100,7 @@
     "title": "Spirulina",
     "type":"reel",
     "description": "Advertisement video for highly nutritive sprulina algae powder",
-    "thumbnail": "/GD.png",
+    "thumbnail": "/motion/spirulina_2.png",
     "embedUrl": "https://drive.google.com/file/d/1Gpa8evobQLhORGJJmY7YWJrPibMvXRr_/preview",
     "duration": "1:20",
     "category": "motion-graphic",
@@ -112,7 +112,7 @@
     "title": "Fitoja App",
     "type":"reel",
     "description": "Advertisement video for highly nutritive sprulina algae powder",
-    "thumbnail": "/GD.png",
+    "thumbnail": "/motion/.png",
     "embedUrl": "https://drive.google.com/file/d/1FHVaar5inmGt_RXEDoO8xO6XkOdfTCrL/preview",
     "duration": "1:20",
     "category": "motion-graphic",
@@ -124,7 +124,7 @@
     "title": "Ghar Ka Khana",
     "type":"reel",
     "description": "Advertisement video for highly nutritive sprulina algae powder",
-    "thumbnail": "/GD.png",
+    "thumbnail": "/motion/ghar_ka_khana.png",
     "embedUrl": "https://drive.google.com/file/d/1KdVHB1y21k-TNfeTlmtK7XNbirinlyKH/preview",
     "duration": "1:20",
     "category": "motion-graphic",
@@ -136,43 +136,18 @@
     "title": "Soul miracle intro",
     "type":"video",
     "description": "Advertisement video for highly nutritive sprulina algae powder",
-    "thumbnail": "/GD.png",
+    "thumbnail": "/motion/soul_miracle.png",
     "embedUrl": "https://drive.google.com/file/d/1_1rjkp80KLlcWGNqAmHuP1aJvJtlHu6t/preview",
     "duration": "1:20",
     "category": "motion-graphic",
     "createdDate": "2024-03-01",
     "tags": ["logo", "branding", "reveal"]
   },
-  {
-    "id": 12,
-    "title": "Podcast",
-    "type":"podcast",
-    "description": "Advertisement video for highly nutritive sprulina algae powder",
-    "thumbnail": "/GD.png",
-    "embedUrl": "https://youtu.be/WO3qzENbtsQ?si=gQj8tG6mEqXcxP2o",
-    "duration": "1:20",
-    "category": "motion-graphic",
-    "createdDate": "2024-03-01",
-    "tags": ["logo", "branding", "reveal"]
-  },
-  {
-    "id": 12,
-    "title": "Soul miracle intro",
-    "type":"podcast",
-    "description": "Advertisement video for highly nutritive sprulina algae powder",
-    "thumbnail": "/GD.png",
-    "embedUrl": "https://youtu.be/92Y4MaY3gzY?si=93y7zuoh_1llI-BV?autoplay=0",
-    "duration": "1:20",
-    "category": "motion-graphic",
-    "createdDate": "2024-03-01",
-    "tags": ["logo", "branding", "reveal"]
-  },
-
 
 
 
   {
-    "id": 5,
+    "id": 1,
     "title": "KIWI watch",
     "type":"3d-animation",
     "description": "An intro video for Content Studio",
@@ -184,11 +159,11 @@
     "tags": ["animation", "branding", "motion"]
   },
   {
-    "id": 1,
+    "id": 2,
     "title": "Tom got dumped",
     "type":"3d-animation",
     "description": "A Shivji Temple in Rajasthan",
-    "thumbnail": "/3D/3dThumbnails/Kiwi.png",
+    "thumbnail": "/3D/3dThumbnails/tom.png",
     "embedUrl": "https://drive.google.com/file/d/14VRI7cqIdnCBXC0YL8zIeuR4V6DYL1xh/preview",
     "duration": "1:52",
     "category": "3D",
@@ -196,7 +171,7 @@
     "tags": ["animation", "branding", "motion"]
   },
   {
-    "id": 2,
+    "id": 3,
     "title": "Light Weight",
     "type":"3d-animation",
     "description": "User interface animation examples showcasing smooth transitions and micro-interactions",
@@ -208,7 +183,7 @@
     "tags": ["ui", "animation", "web"]
   },
   {
-    "id": 3,
+    "id": 4,
     "title": "PUBG special emote",
     "type":"3d-animation",
     "description": "2D character animation samples with personality and emotion",
@@ -220,7 +195,7 @@
     "tags": ["character", "2d", "storytelling"]
   },
   {
-    "id": 4,
+    "id": 5,
     "title": "Lord Ram",
     "type":"3d-animation",
     "description": "Brand logo animation concepts with dynamic reveals and effects",
@@ -252,15 +227,16 @@
     "category":"3D"
   },
   {
-    "id": 7,
+    "id": 8,
     "title": "Obama",
-    "type":"3d-modeling-reel",
+    "type":"3d-modeling",
+    "thumbnail":"/3D/3dModeling/obama.jpg",
     "imgUrl": "/3D/3dModeling/obama.jpg",
     "embedUrl": "/3D/3dModeling/obama.jpg",
     "category":"3D"
   },
   {
-    "id": 7,
+    "id": 9,
     "title": "Messi",
     "type":"3d-modeling",
     "imgUrl": "/3D/3dModeling/messi.jpg",
@@ -268,7 +244,7 @@
     "category":"3D"
   },
   {
-    "id": 7,
+    "id": 10,
     "title": "Baboon",
     "type":"3d-modeling",
     "subtype": "3d-modeling",
@@ -276,17 +252,10 @@
     "embedUrl": "/3D/3dModeling/baboon.jpg",
     "category":"3D"
   },
-  {
-    "id": 7,
-    "title": "Baboon",
-    "type":"3d-modeling",
-    "imgUrl": "/3D/3dModeling/baboon.jpg",
-    "embedUrl": "/3D/3dModeling/baboon.jpg",
-    "category":"3D"
-  },
+
   
   {
-    "id": 2,
+    "id": 1,
     "title": "2D Character Motion",
     "type":"banner",
     "description": "User interface animation examples showcasing smooth transitions and micro-interactions",

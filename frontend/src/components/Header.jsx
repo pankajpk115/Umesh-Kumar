@@ -72,13 +72,17 @@ const Header = () => {
         
         {/* Social Links */}
         <ul className="space-x-4 hidden lg:flex">
-          {['facebook', 'twitter-x', 'instagram'].map((icon, idx) => (
+          {[{name:'instagram', url:"https://www.instagram.com/umeshkumar_69"}, 
+          {name:'globe', url:"https://www.artstation.com/umeshkumar47"}, 
+          {name:'linkedin', url:"https://www.linkedin.com/in/umesh-kumar-72204b1b4/"}].map((icon, idx) => (
             <li key={idx} className="list-none inline-block">
               <a 
-                href="#" 
+                href={icon.url}
+                target='_blank'
+                rel="noopener noreferrer"
                 className="group relative w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-gradient-to-r hover:from-purple-500/20 hover:to-pink-500/20 border border-white/20 hover:border-purple-400/30 text-white/60 hover:text-white transition-all duration-300 transform hover:scale-110"
               >
-                <i className={`bi bi-${icon} text-lg`}></i>
+                <i className={`bi bi-${icon.name} text-lg`}></i>
                 <div className="absolute inset-0 rounded-full bg-gradient-to-r from-purple-500/0 to-pink-500/0 group-hover:from-purple-500/10 group-hover:to-pink-500/10 transition-all duration-300"></div>
               </a>
             </li>

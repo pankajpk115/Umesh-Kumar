@@ -11,7 +11,7 @@ const Preview = () => {
 
   const API_BASE_URL = import.meta.env.PROD
     ? "https://umesh-kumar-backend.onrender.com/api"
-    : "http://localhost:5000/api"; // Local development
+    : "http://localhost:5000/api";
 
   useEffect(() => {
     const fetchVideos = async () => {
@@ -78,33 +78,47 @@ const Preview = () => {
       className: "",
     };
 
+    let aspect = "aspect-[16/9]";
+    const disableClick = ["banner", "poster", "youtube-thumbnail", "youtube-banner"].includes(type);
+
     switch (type) {
       case "banner":
         gridProps.className = "grid grid-cols-1 lg:grid-cols-2 gap-8";
+        aspect = "aspect-[16/9]";
         break;
       case "poster":
         gridProps.className = "grid sm:grid-cols-2 lg:grid-cols-4 gap-8";
+        aspect = "aspect-[16/9]";
         break;
       case "youtube-banner":
         gridProps.className = "flex flex-col gap-8";
+        aspect = "aspect-[16/9]";
         break;
       case "youtube-thumbnail":
       case "video":
       case "podcast":
         gridProps.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-8";
+        aspect = "aspect-[16/9]";
         break;
       case "3d-animation":
         gridProps.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8";
+        aspect = "aspect-[16/9]";
         break;
       case "reel":
         gridProps.className = "grid grid-cols-2 md:grid-cols-4 gap-6";
+        aspect = "aspect-[9/16]";
         break;
       case "3d-modeling":
         gridProps.className = "grid grid-cols-2 md:grid-cols-4 gap-6";
         return (
           <motion.div {...gridProps}>
             {items.map((video, index) => (
-              <ImageCard key={video.id} image={video.imgUrl} aspect="aspect-[9/16]" delay={index * 0.1} />
+              <ImageCard
+                key={video.id}
+                image={video.imgUrl}
+                aspect="aspect-[9/16]"
+                delay={index * 0.1}
+              />
             ))}
           </motion.div>
         );
@@ -118,9 +132,10 @@ const Preview = () => {
           <VideoCard
             key={video.id}
             video={video}
-            aspect="aspect-[16/9]"
+            aspect={aspect}
             fullWidth={type === "youtube-banner"}
-            onClick={() => openVideo(video)}
+            onClick={disableClick ? null : () => openVideo(video)}
+            disableHover={disableClick}
             delay={index * 0.1}
           />
         ))}
@@ -133,8 +148,14 @@ const Preview = () => {
       {/* Background Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute -top-40 -left-40 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-pink-500/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "2s" }}></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-blue-500/5 rounded-full blur-2xl animate-pulse" style={{ animationDelay: "4s" }}></div>
+        <div
+          className="absolute -bottom-40 -right-40 w-96 h-96 bg-pink-500/10 rounded-full blur-3xl animate-pulse"
+          style={{ animationDelay: "2s" }}
+        ></div>
+        <div
+          className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-blue-500/5 rounded-full blur-2xl animate-pulse"
+          style={{ animationDelay: "4s" }}
+        ></div>
       </div>
 
       <div className="container mx-auto px-6 lg:px-12 xl:px-20 mt-24 relative text-center z-10">
@@ -227,31 +248,54 @@ const Preview = () => {
   );
 };
 
-// VideoCard & ImageCard remain unchanged
-const VideoCard = ({ video, aspect, fullWidth, onClick, delay = 0 }) => (
+// ✅ Updated VideoCard
+const VideoCard = ({ video, aspect, fullWidth, onClick, disableHover = false, delay = 0 }) => (
   <motion.div
     initial={{ opacity: 0, y: 20, scale: 0.95 }}
     whileInView={{ opacity: 1, y: 0, scale: 1 }}
     transition={{ duration: 0.6, delay, ease: "easeOut" }}
-    whileHover={{ scale: 1.05, y: -5 }}
+    whileHover={disableHover ? {} : { scale: 1.05, y: -5 }}
     viewport={{ once: true }}
-    className={`relative group cursor-pointer overflow-hidden transform transition-all duration-500 ${fullWidth ? "w-full" : ""} ${aspect}`}
-    onClick={onClick}
+    className={`relative group ${
+      disableHover ? "cursor-default" : "cursor-pointer"
+    } overflow-hidden transform transition-all duration-500 ${fullWidth ? "w-full" : ""} ${aspect}`}
+    onClick={onClick || undefined}
   >
-    <div className="relative h-full w-full rounded-3xl overflow-hidden bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-lg border border-white/20 shadow-2xl group-hover:shadow-purple-500/25 transition-all duration-500">
+    <div
+      className={`relative h-full w-full rounded-3xl overflow-hidden ${
+        disableHover
+          ? ""
+          : "bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-lg border border-white/20 shadow-2xl group-hover:shadow-purple-500/25 transition-all duration-500"
+      }`}
+    >
       <div className="absolute inset-0 overflow-hidden rounded-2xl">
-        <img src={video.thumbnail} alt={video.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+        <img
+          src={video.thumbnail}
+          alt={video.title}
+          className={`w-full h-full object-cover transition-transform duration-700 ${
+            disableHover ? "" : "group-hover:scale-110"
+          }`}
+        />
+        {!disableHover && (
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+        )}
       </div>
-      <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500">
-        <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center shadow-2xl transform scale-75 group-hover:scale-100 transition-transform duration-500">
-          <svg className="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+
+      {/* Play icon only if clickable */}
+      {!disableHover && (
+        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500">
+          <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center shadow-2xl transform scale-75 group-hover:scale-100 transition-transform duration-500">
+            <svg className="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   </motion.div>
 );
 
+// unchanged
 const ImageCard = ({ image, aspect = "aspect-[4/3]", fullWidth = false, delay = 0 }) => (
   <motion.div
     initial={{ opacity: 0, y: 20, scale: 0.95 }}
@@ -263,7 +307,11 @@ const ImageCard = ({ image, aspect = "aspect-[4/3]", fullWidth = false, delay = 
   >
     <div className="relative h-full w-full rounded-3xl overflow-hidden bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-lg border border-white/20 shadow-2xl group-hover:shadow-purple-500/25 transition-all duration-500">
       <div className="absolute inset-0 overflow-hidden rounded-2xl">
-        <img src={image} alt="" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+        <img
+          src={image}
+          alt=""
+          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+        />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
       </div>
     </div>
