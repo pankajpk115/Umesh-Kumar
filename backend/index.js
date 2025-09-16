@@ -61,12 +61,8 @@ app.use("/api/email", emailRoutes);
 // ----------------------
 // Health Check
 // ----------------------
-app.get("/api/health", (req, res) => {
-  res.json({
-    message: "Portfolio API Server is running! 🚀",
-    timestamp: new Date().toISOString(),
-    environment: process.env.NODE_ENV || "development",
-  });
+app.get("/health", (req, res) => {
+  res.json({ success: true, message: "Backend running" });
 });
 
 // ----------------------
