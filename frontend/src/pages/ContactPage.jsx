@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 // API configuration - same as other pages
 const API_BASE_URL = import.meta.env.NODE_ENV 
   ? "https://umesh-kumar-backend.onrender.com"  
-  : 'http://localhost:5000/api';  // Local development
+  : 'http://localhost:5000';  // Local development
 
 const ContactPage = () => {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
@@ -37,9 +37,9 @@ const ContactPage = () => {
     }
 
     try {
-      console.log('Sending request to:', `${API_BASE_URL}/email/send`);
+      console.log('Sending request to:', `${API_BASE_URL}/api/email/send`);
       
-      const response = await fetch(`${API_BASE_URL}/email/send`, {
+      const response = await fetch(`${API_BASE_URL}/api/email/send`, {
         method: 'POST',
         headers: { 
           'Content-Type': 'application/json',
