@@ -9,15 +9,18 @@ export const sendEmail = async (req, res) => {
 
   try {
     const transporter = nodemailer.createTransport({
-      service: 'gmail',
+      host: "smtp.gmail.com",   // ✅ Corrected
+      port: 465,                // Gmail SSL port
+      secure: true,             // true for port 465, false for 587
       auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS,
+        user: process.env.EMAIL_USER, // Your Gmail
+        pass: process.env.EMAIL_PASS, // App password (not normal Gmail password!)
       },
     });
 
     const mailOptions = {
-      from: `"${name}" <${email}>`,
+      from: `"${name}" <${process.env.EMAIL_USER}>`, // ✅ Use your verified email
+      replyTo: email, // ✅ So replies go to the sender
       to: process.env.EMAIL_USER,
       subject: `Portfolio Contact: ${subject}`,
       html: `
@@ -37,5 +40,3 @@ export const sendEmail = async (req, res) => {
     res.status(500).json({ success: false, message: 'Failed to send email', error: error.message });
   }
 };
-
-

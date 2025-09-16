@@ -100,7 +100,7 @@ const PortfolioPage = () => {
               key={project.id}
               onClick={() => handleCardClick(project.category)}
               className="relative group flex flex-col items-center 
-                          w-[90%] sm:w-[48%] lg:w-[22%] 
+                          w-full sm:w-[48%] lg:w-[22%] 
                           h-[80vh] p-1 rounded-3xl cursor-pointer transform transition-all duration-500 hover:scale-105"
               style={{
                 animationDelay: `${index * 0.1}s`,

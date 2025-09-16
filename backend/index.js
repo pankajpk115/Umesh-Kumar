@@ -26,23 +26,24 @@ const PORT = process.env.PORT || 5000;
 app.use(corsOptions);
 
 const allowedOrigins = [
+  "https://umesh-kumar-frontend.onrender.com", // your deployed frontend
   "http://localhost:5173", // local dev
   "http://localhost:5000", // another local dev
-  "https://umesh-kumar-frontend.onrender.com" // your deployed frontend
 ];
 
 // Dynamic CORS setup (local + production)
-app.use(
-  cors({
-    origin:
-      process.env.NODE_ENV === "production"
-        ? process.env.FRONTEND_URL?.split(",") || [
-          "https://umesh-kumar-frontend.onrender.com"
-        ]
-        : ["http://localhost:5173", "http://localhost:5000"],
-    credentials: true,
-  })
-);
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin) return callback(null, true);
+    if (allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error("CORS not allowed"));
+    }
+  },
+  methods: ["GET", "POST"],
+  credentials: true
+}));
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
