@@ -83,16 +83,16 @@ const Preview = () => {
 
     switch (type) {
       case "banner":
-        gridProps.className = "grid grid-cols-1 lg:grid-cols-2 gap-8";
-        aspect = "aspect-[16/9]";
+        gridProps.className = "grid grid-cols-1 lg:grid-cols-1 gap-8";
+        aspect = "aspect-[3/1]";
         break;
       case "poster":
         gridProps.className = "grid sm:grid-cols-2 lg:grid-cols-4 gap-8";
-        aspect = "aspect-[16/9]";
+        aspect = "aspect-[9/16]";
         break;
       case "youtube-banner":
         gridProps.className = "flex flex-col gap-8";
-        aspect = "aspect-[16/9]";
+        aspect = "aspect-[4/1]";
         break;
       case "youtube-thumbnail":
       case "video":
