@@ -3,7 +3,7 @@ import axios from "axios";
 
 // Backend API base URL from environment variable or default to relative /api
 // const API_BASE_URL = import.meta.env.VITE_API_URL || "/api";
-const API_BASE_URL = "https://umesh-kumar-backend.onrender.com";
+const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 // Create Axios instance
 const api = axios.create({
@@ -80,7 +80,7 @@ export const apiService = {
   // Email API
   email: {
     send: async (emailData) => {
-      const res = await api.post("/email/send", emailData);
+      const res = await api.post("/api/email/send", emailData);
       return res.data;
     },
   },
