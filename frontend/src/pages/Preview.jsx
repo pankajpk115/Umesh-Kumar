@@ -1,19 +1,30 @@
-import React, { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom"; // ⬅ useNavigate added
+import React, { useEffect, useState, useRef } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 
 const Preview = () => {
   const { category } = useParams();
-  const navigate = useNavigate(); // ⬅ hook for navigation
+  const navigate = useNavigate();
 
   const [groupedVideos, setGroupedVideos] = useState({});
   const [selectedVideo, setSelectedVideo] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  const iframeRef = useRef(null);
+
   const API_BASE_URL = import.meta.env.PROD
     ? "https://umesh-kumar-backend.onrender.com/api"
     : "http://localhost:5000/api";
+
+  // ✅ disable scroll when modal open
+  useEffect(() => {
+    if (selectedVideo) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "auto";
+    }
+  }, [selectedVideo]);
 
   useEffect(() => {
     const fetchVideos = async () => {
@@ -49,8 +60,22 @@ const Preview = () => {
     fetchVideos();
   }, [category]);
 
+  // ✅ YouTube API commands
+  const sendCommand = (cmd) => {
+    if (iframeRef.current) {
+      iframeRef.current.contentWindow.postMessage(
+        JSON.stringify({ event: "command", func: cmd, args: [] }),
+        "*"
+      );
+    }
+  };
+
   const openVideo = (video) => setSelectedVideo(video);
-  const closeVideo = () => setSelectedVideo(null);
+
+  const closeVideo = () => {
+    sendCommand("pauseVideo");
+    setSelectedVideo(null);
+  };
 
   if (loading)
     return (
@@ -65,37 +90,6 @@ const Preview = () => {
         <p>{error}</p>
       </div>
     );
-
-  // 🚀 Navigation Buttons
-
-  const NavigationButtons = () => {
-    const navigate = useNavigate();
-
-    return (
-      <div className="fixed top-1/2 left-0 right-0 z-50 flex justify-between px-6">
-        {/* Back Button (left) */}
-        <button
-          onClick={() => navigate(-1)}
-          className="w-12 h-12 rounded-full bg-white/10 hover:bg-purple-500/30 
-                   text-white shadow-lg flex items-center justify-center 
-                   transition transform -translate-y-1/2"
-        >
-          ←
-        </button>
-
-        {/* Forward Button (right) */}
-        <button
-          onClick={() => navigate(1)}
-          className="w-12 h-12 rounded-full bg-white/10 hover:bg-pink-500/30 
-                   text-white shadow-lg flex items-center justify-center 
-                   transition transform -translate-y-1/2"
-        >
-          →
-        </button>
-      </div>
-    );
-  };
-
 
   const renderLayout = (type, items) => {
     const gridAnimations = {
@@ -116,7 +110,7 @@ const Preview = () => {
 
     switch (type) {
       case "banner":
-        gridProps.className = "grid grid-cols-1 lg:grid-cols-1 gap-8";
+        gridProps.className = "grid grid-cols-1 gap-8";
         aspect = "aspect-[3/1]";
         break;
       case "poster":
@@ -178,18 +172,12 @@ const Preview = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900/50 to-slate-900 relative overflow-hidden gap-10">
-      {/* 🚀 Navigation Buttons */}
-
-      {/* Background Elements */}
+      {/* Background */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute -top-40 -left-40 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl animate-pulse"></div>
         <div
           className="absolute -bottom-40 -right-40 w-96 h-96 bg-pink-500/10 rounded-full blur-3xl animate-pulse"
           style={{ animationDelay: "2s" }}
-        ></div>
-        <div
-          className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-blue-500/5 rounded-full blur-2xl animate-pulse"
-          style={{ animationDelay: "4s" }}
         ></div>
       </div>
 
@@ -208,11 +196,11 @@ const Preview = () => {
             </motion.span>
           ))}
         </div>
-        {/* <NavigationButtons /> */}
-        {/* Render Sections */}
+
+        {/* Sections */}
         {Object.keys(groupedVideos).map(
           (type) =>
-            groupedVideos[type] && groupedVideos[type].length > 0 && (
+            groupedVideos[type]?.length > 0 && (
               <motion.div
                 key={type}
                 className="mb-20 p-6"
@@ -225,7 +213,7 @@ const Preview = () => {
                   <h3 className="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-white via-purple-200 to-pink-200 bg-clip-text text-transparent capitalize">
                     {type.replace("-", " ").toUpperCase()}
                   </h3>
-                  <div className="relative -bottom-1 transform translate-x-1 w-full h-1 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full"></div>
+                  <div className="relative -bottom-1 w-full h-1 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full"></div>
                 </div>
                 {renderLayout(type, groupedVideos[type])}
               </motion.div>
@@ -243,37 +231,70 @@ const Preview = () => {
               exit={{ opacity: 0 }}
             />
             <motion.div
-              className="fixed inset-0 flex items-center justify-center z-50 p-6 m-auto max-w-5xl max-h-[90vh]"
+              className="fixed inset-0 flex items-center justify-center z-50 p-6 m-auto max-w-5xl max-h-[90vh] mt-[60px]"
               initial={{ scale: 0.8, opacity: 0, y: 50 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.8, opacity: 0, y: 50 }}
               transition={{ duration: 0.4, ease: "easeOut" }}
             >
-              <div className="bg-gradient-to-br from-white/95 to-white/90 backdrop-blur-xl rounded-3xl w-[70vw] h-[60vh] overflow-hidden shadow-2xl border border-white/20 mt-auto mb-auto">
-                <div className="flex justify-between items-center p-6 border-b border-white/20 bg-gradient-to-r from-purple-500/10 to-pink-500/10">
-                  <h3 className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-                    {selectedVideo.title}
-                  </h3>
-                  <button
-                    onClick={closeVideo}
-                    className="text-2xl text-gray-600 hover:text-red-500 transition-colors duration-300 p-2 hover:bg-red-50 rounded-full"
-                  >
-                    ✕
-                  </button>
+              <div className="relative bg-black rounded-2xl w-[80vw] h-[80vh] overflow-hidden shadow-2xl">
+                {/* Close button */}
+                <button
+                  onClick={closeVideo}
+                  className="absolute top-3 right-3 text-2xl text-white hover:text-red-500 transition z-50"
+                >
+                  ✕
+                </button>
+
+                {/* Aspect ratio */}
+                <div
+                  className={`${
+                    selectedVideo.type === "poster"
+                      ? "aspect-[9/16]"
+                      : selectedVideo.type === "banner"
+                      ? "aspect-[3/1]"
+                      : selectedVideo.type === "youtube-banner"
+                      ? "aspect-[4/1]"
+                      : "aspect-[16/9]"
+                  } w-full h-full`}
+                >
+                  <iframe
+                    ref={iframeRef}
+                    src={`${selectedVideo.embedUrl}?enablejsapi=1&rel=0`}
+                    className="w-full h-full rounded-2xl"
+                    allow="autoplay; encrypted-media"
+                    allowFullScreen
+                    title={selectedVideo.title}
+                  ></iframe>
                 </div>
-                {selectedVideo.embedUrl && (
-                  <div className="aspect-video w-full h-full">
-                    <iframe
-                      src={selectedVideo.embedUrl}
-                      width="100%"
-                      height="100%"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      className="border-0"
-                      title={selectedVideo.title}
-                    ></iframe>
-                  </div>
-                )}
+
+                {/* Controls */}
+                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-4 z-50">
+                  {/* <button
+                    onClick={() => sendCommand("playVideo")}
+                    className="px-4 py-2 bg-green-600 rounded-lg text-white font-medium"
+                  >
+                    ▶ Play
+                  </button> */}
+                  {/* <button
+                    onClick={() => sendCommand("pauseVideo")}
+                    className="px-4 py-2 bg-yellow-600 rounded-lg text-white font-medium"
+                  >
+                    ⏸ Pause
+                  </button> */}
+                  {/* <button
+                    onClick={() => sendCommand("mute")}
+                    className="px-4 py-2 bg-gray-600 rounded-lg text-white font-medium"
+                  >
+                    🔇 Mute
+                  </button> */}
+                  {/* <button
+                    onClick={() => sendCommand("unMute")}
+                    className="px-4 py-2 bg-gray-600 rounded-lg text-white font-medium"
+                  >
+                    🔊 Unmute
+                  </button> */}
+                </div>
               </div>
             </motion.div>
           </>
@@ -283,7 +304,7 @@ const Preview = () => {
   );
 };
 
-// ✅ VideoCard remains same
+// ✅ VideoCard
 const VideoCard = ({ video, aspect, fullWidth, onClick, disableHover = false, delay = 0 }) => (
   <motion.div
     initial={{ opacity: 0, y: 20, scale: 0.95 }}
@@ -291,32 +312,24 @@ const VideoCard = ({ video, aspect, fullWidth, onClick, disableHover = false, de
     transition={{ duration: 0.6, delay, ease: "easeOut" }}
     whileHover={disableHover ? {} : { scale: 1.05, y: -5 }}
     viewport={{ once: true }}
-    className={`relative group ${disableHover ? "cursor-default" : "cursor-pointer"
-      } overflow-hidden transform transition-all duration-500 ${fullWidth ? "w-full" : ""} ${aspect}`}
+    className={`relative group ${disableHover ? "cursor-default" : "cursor-pointer"} 
+                overflow-hidden ${fullWidth ? "w-full" : ""} ${aspect}`}
     onClick={onClick || undefined}
   >
-    <div
-      className={`relative h-full w-full rounded-3xl overflow-hidden ${disableHover
-          ? ""
-          : "bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-lg border border-white/20 shadow-2xl group-hover:shadow-purple-500/25 transition-all duration-500"
-        }`}
-    >
-      <div className="absolute inset-0 overflow-hidden rounded-2xl">
-        <img
-          src={video.thumbnail}
-          alt={video.title}
-          className={`w-full h-full object-cover transition-transform duration-700 ${disableHover ? "" : "group-hover:scale-110"
-            }`}
-        />
-        {!disableHover && (
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-        )}
-      </div>
+    <div className="relative w-full h-full rounded-3xl overflow-hidden 
+                    bg-gradient-to-br from-white/10 to-white/5 
+                    backdrop-blur-lg border border-white/20 
+                    shadow-2xl transition-all duration-500">
+      <img
+        src={video.thumbnail}
+        alt={video.title}
+        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+      />
     </div>
   </motion.div>
 );
 
-// unchanged
+// ✅ ImageCard
 const ImageCard = ({ image, aspect = "aspect-[4/3]", fullWidth = false, delay = 0 }) => (
   <motion.div
     initial={{ opacity: 0, y: 20, scale: 0.95 }}
@@ -324,17 +337,17 @@ const ImageCard = ({ image, aspect = "aspect-[4/3]", fullWidth = false, delay = 
     transition={{ duration: 0.6, delay, ease: "easeOut" }}
     whileHover={{ scale: 1.05, y: -5 }}
     viewport={{ once: true }}
-    className={`relative group cursor-pointer overflow-hidden transform transition-all duration-500 ${fullWidth ? "w-full" : ""} ${aspect}`}
+    className={`relative group cursor-pointer overflow-hidden ${fullWidth ? "w-full" : ""} ${aspect}`}
   >
-    <div className="relative h-full w-full rounded-3xl overflow-hidden bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-lg border border-white/20 shadow-2xl group-hover:shadow-purple-500/25 transition-all duration-500">
-      <div className="absolute inset-0 overflow-hidden rounded-2xl">
-        <img
-          src={image}
-          alt=""
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-      </div>
+    <div className="relative w-full h-full rounded-3xl overflow-hidden 
+                    bg-gradient-to-br from-white/10 to-white/5 
+                    backdrop-blur-lg border border-white/20 
+                    shadow-2xl transition-all duration-500">
+      <img
+        src={image}
+        alt=""
+        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+      />
     </div>
   </motion.div>
 );

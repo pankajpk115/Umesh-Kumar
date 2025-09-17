@@ -13,8 +13,8 @@
   },
   {
     "id": 2,
-    "title": "Video Editing",
-    "slug": "video-editing",
+    "title": "3D Work",
+    "slug": "3D-work",
     "category": "3D",
     "image": "/assets/images/3d_artist.png",
     "description": "Professional video editing and post-production work",
@@ -39,8 +39,8 @@
   
   {
     "id": 4,
-    "title": "Character Design",
-    "slug": "character-design",
+    "title": "Camera Handling",
+    "slug": "Camera Handling",
     "category": "camera-handling",
     "image": "/assets/images/CH.png",
     "description": "Creative character design and illustration work",

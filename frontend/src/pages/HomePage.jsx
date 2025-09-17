@@ -36,7 +36,7 @@ const HomePage = () => {
       </div>
 
       {/* Portfolio section */}
-      <div className="grid lg:grid-cols-2 gap-10 lg:gap-14">
+      {/* <div className="grid lg:grid-cols-2 gap-10 lg:gap-14">
         {[1, 2, 3, 4].map((item) => (
           <div key={item}>
             <Link to="/portfolio-single">
@@ -50,7 +50,7 @@ const HomePage = () => {
             </Link>
           </div>
         ))}
-      </div>
+      </div> */}
 
       <div className="text-center mt-6">
         <Link to="/portfolio" className="inline-block px-7 py-3 border-dashed border border-white/50 rounded-full font-lora font-medium mt-6 transition duration-200 hover:bg-white/10 hover:text-white">
