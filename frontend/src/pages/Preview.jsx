@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom"; // ⬅ useNavigate added
 import { motion } from "framer-motion";
 
 const Preview = () => {
   const { category } = useParams();
+  const navigate = useNavigate(); // ⬅ hook for navigation
+
   const [groupedVideos, setGroupedVideos] = useState({});
   const [selectedVideo, setSelectedVideo] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -63,6 +65,37 @@ const Preview = () => {
         <p>{error}</p>
       </div>
     );
+
+  // 🚀 Navigation Buttons
+
+  const NavigationButtons = () => {
+    const navigate = useNavigate();
+
+    return (
+      <div className="fixed top-1/2 left-0 right-0 z-50 flex justify-between px-6">
+        {/* Back Button (left) */}
+        <button
+          onClick={() => navigate(-1)}
+          className="w-12 h-12 rounded-full bg-white/10 hover:bg-purple-500/30 
+                   text-white shadow-lg flex items-center justify-center 
+                   transition transform -translate-y-1/2"
+        >
+          ←
+        </button>
+
+        {/* Forward Button (right) */}
+        <button
+          onClick={() => navigate(1)}
+          className="w-12 h-12 rounded-full bg-white/10 hover:bg-pink-500/30 
+                   text-white shadow-lg flex items-center justify-center 
+                   transition transform -translate-y-1/2"
+        >
+          →
+        </button>
+      </div>
+    );
+  };
+
 
   const renderLayout = (type, items) => {
     const gridAnimations = {
@@ -145,6 +178,8 @@ const Preview = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900/50 to-slate-900 relative overflow-hidden gap-10">
+      {/* 🚀 Navigation Buttons */}
+
       {/* Background Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute -top-40 -left-40 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl animate-pulse"></div>
@@ -173,7 +208,7 @@ const Preview = () => {
             </motion.span>
           ))}
         </div>
-
+        {/* <NavigationButtons /> */}
         {/* Render Sections */}
         {Object.keys(groupedVideos).map(
           (type) =>
@@ -248,7 +283,7 @@ const Preview = () => {
   );
 };
 
-// ✅ Updated VideoCard
+// ✅ VideoCard remains same
 const VideoCard = ({ video, aspect, fullWidth, onClick, disableHover = false, delay = 0 }) => (
   <motion.div
     initial={{ opacity: 0, y: 20, scale: 0.95 }}
@@ -256,41 +291,27 @@ const VideoCard = ({ video, aspect, fullWidth, onClick, disableHover = false, de
     transition={{ duration: 0.6, delay, ease: "easeOut" }}
     whileHover={disableHover ? {} : { scale: 1.05, y: -5 }}
     viewport={{ once: true }}
-    className={`relative group ${
-      disableHover ? "cursor-default" : "cursor-pointer"
-    } overflow-hidden transform transition-all duration-500 ${fullWidth ? "w-full" : ""} ${aspect}`}
+    className={`relative group ${disableHover ? "cursor-default" : "cursor-pointer"
+      } overflow-hidden transform transition-all duration-500 ${fullWidth ? "w-full" : ""} ${aspect}`}
     onClick={onClick || undefined}
   >
     <div
-      className={`relative h-full w-full rounded-3xl overflow-hidden ${
-        disableHover
+      className={`relative h-full w-full rounded-3xl overflow-hidden ${disableHover
           ? ""
           : "bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-lg border border-white/20 shadow-2xl group-hover:shadow-purple-500/25 transition-all duration-500"
-      }`}
+        }`}
     >
       <div className="absolute inset-0 overflow-hidden rounded-2xl">
         <img
           src={video.thumbnail}
           alt={video.title}
-          className={`w-full h-full object-cover transition-transform duration-700 ${
-            disableHover ? "" : "group-hover:scale-110"
-          }`}
+          className={`w-full h-full object-cover transition-transform duration-700 ${disableHover ? "" : "group-hover:scale-110"
+            }`}
         />
         {!disableHover && (
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
         )}
       </div>
-
-      {/* Play icon only if clickable */}
-      {!disableHover && (
-        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500">
-          <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center shadow-2xl transform scale-75 group-hover:scale-100 transition-transform duration-500">
-            <svg className="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M8 5v14l11-7z" />
-            </svg>
-          </div>
-        </div>
-      )}
     </div>
   </motion.div>
 );

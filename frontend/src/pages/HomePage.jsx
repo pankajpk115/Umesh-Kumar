@@ -148,6 +148,15 @@ const HomePage = () => {
         <Link to="/contact" className="inline-block px-7 py-3 border-dashed border border-white/50 rounded-full font-lora font-medium mt-6 transition duration-200 hover:bg-white/10 hover:text-white">
           Let's Talk
         </Link>
+        <Link
+          to="/assets/Umesh_Resume.pdf"
+          download="Umesh_Resume.pdf"
+          target="_blank"
+          className="inline-block px-7 py-3 border-dashed border border-white/50 rounded-full 
+               font-lora font-medium mt-6 transition duration-200 hover:bg-white/10 hover:text-white"
+        >
+          Download Resume
+        </Link>
       </div>
 
     </div>
