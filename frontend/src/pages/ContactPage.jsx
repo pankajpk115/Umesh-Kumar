@@ -32,41 +32,44 @@ const ContactPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900/50 to-slate-900 text-white px-4 sm:px-6 md:px-8 lg:px-10 xl:px-14 mt-14 lg:mt-20">
-      {/* Heading */}
-      <div className="pt-12 sm:pt-14 md:pt-16 pb-8 text-center">
-        <h1 className="font-medium text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-lora">
-          Let's get Connected!
-        </h1>
-        <p className="font-medium mt-2 text-lg sm:text-xl md:text-2xl xl:text-3xl font-lora text-white/80">
-          Just one click away!
-        </p>
-      </div>
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900/40 to-slate-900 text-white px-4 sm:px-6 md:px-8 lg:px-10 xl:px-14 mt-14 lg:mt-20 flex items-center justify-center">
+      
+      {/* Glassmorphism Form Container */}
+      <div className="w-full h-[95vh] max-w-4xl p-8 sm:p-10 md:p-12 rounded-3xl shadow-2xl bg-white/10 backdrop-blur-xl border border-white/20">
+        
+        {/* Heading */}
+        <div className="text-center mb-10">
+          <h1 className="font-lora text-4xl sm:text-5xl md:text-6xl font-bold bg-gradient-to-r from-purple-300 via-pink-300 to-indigo-300 bg-clip-text text-transparent drop-shadow-md">
+            Let’s Get Connected!
+          </h1>
+          <p className="mt-3 text-lg sm:text-xl text-white/70 font-medium tracking-wide">
+            Just one click away
+          </p>
+        </div>
 
-      {/* Form */}
-      <div className="gap-8 lg:gap-14 pt-10 sm:pt-12 max-w-4xl mx-auto">
-        <form className="space-y-5 sm:space-y-6" onSubmit={handleSubmit}>
+        {/* Form */}
+        <form className="space-y-6" onSubmit={handleSubmit}>
           {/* Name + Email */}
           <div className="flex flex-col md:flex-row md:space-x-4 space-y-4 md:space-y-0">
             <input
               type="text"
               name="name"
-              placeholder="Name"
+              placeholder="👤 Name"
               value={formData.name}
               onChange={handleChange}
               required
               disabled={loading}
-              className="bg-transparent w-full md:w-1/2 border border-white/50 border-dashed rounded-3xl px-5 sm:px-6 py-3 sm:py-4 text-white/80 text-base sm:text-lg"
+              className="bg-white/10 w-full md:w-1/2 border border-white/30 rounded-2xl px-5 py-3 text-white/90 text-base sm:text-lg backdrop-blur-md placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-purple-400 transition"
             />
             <input
               type="email"
               name="email"
-              placeholder="E-Mail"
+              placeholder="✉️ E-Mail"
               value={formData.email}
               onChange={handleChange}
               required
               disabled={loading}
-              className="bg-transparent w-full md:w-1/2 border border-white/50 border-dashed rounded-3xl px-5 sm:px-6 py-3 sm:py-4 text-white/80 text-base sm:text-lg"
+              className="bg-white/10 w-full md:w-1/2 border border-white/30 rounded-2xl px-5 py-3 text-white/90 text-base sm:text-lg backdrop-blur-md placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-purple-400 transition"
             />
           </div>
 
@@ -74,23 +77,23 @@ const ContactPage = () => {
           <input
             type="text"
             name="subject"
-            placeholder="Subject"
+            placeholder="📝 Subject"
             value={formData.subject}
             onChange={handleChange}
             required
             disabled={loading}
-            className="w-full bg-transparent border border-white/50 border-dashed rounded-3xl px-5 sm:px-6 py-3 sm:py-4 text-white/80 text-base sm:text-lg"
+            className="w-full bg-white/10 border border-white/30 rounded-2xl px-5 py-3 text-white/90 text-base sm:text-lg backdrop-blur-md placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-purple-400 transition"
           />
 
           {/* Message */}
           <textarea
             name="message"
-            placeholder="Message"
+            placeholder="💬 Write your message..."
             value={formData.message}
             onChange={handleChange}
             required
             disabled={loading}
-            className="bg-transparent w-full h-40 sm:h-48 md:h-56 lg:h-60 border border-white/50 border-dashed rounded-3xl px-5 sm:px-6 py-3 sm:py-4 text-white/80 text-base sm:text-lg resize-none"
+            className="bg-white/10 w-full h-44 sm:h-52 border border-white/30 rounded-2xl px-5 py-3 text-white/90 text-base sm:text-lg backdrop-blur-md placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-purple-400 resize-none transition"
           />
 
           {/* Submit Button */}
@@ -98,22 +101,22 @@ const ContactPage = () => {
             <button
               type="submit"
               disabled={loading}
-              className="inline-block bg-black text-white px-6 sm:px-7 py-3 sm:py-3.5 rounded-full font-lora font-medium text-base sm:text-lg transition duration-200 hover:bg-white/20"
+              className="inline-block bg-gradient-to-r from-purple-500 via-pink-500 to-indigo-500 text-white px-8 py-3 rounded-full font-lora font-semibold text-lg shadow-lg hover:scale-105 transform transition duration-300 disabled:opacity-60"
             >
-              {loading ? "Sending..." : "Send Message"}
+              {loading ? "Sending..." : "Send Message ✨"}
             </button>
           </div>
 
           {/* Success / Error Messages */}
-          <div className="text-center lg:text-right mt-3 sm:mt-4">
+          <div className="text-center lg:text-right mt-4">
             {success && (
-              <div className="text-green-400 bg-green-400/10 px-4 py-2 rounded-lg border border-green-400/20 text-sm sm:text-base">
-                Thank you! Your message has been sent successfully.
+              <div className="text-green-400 bg-green-400/10 px-5 py-3 rounded-lg border border-green-400/30 text-sm sm:text-base backdrop-blur-md">
+                ✅ Thank you! Your message has been sent successfully.
               </div>
             )}
             {error && (
-              <div className="text-red-400 bg-red-400/10 px-4 py-2 rounded-lg border border-red-400/20 text-sm sm:text-base">
-                {error}
+              <div className="text-red-400 bg-red-400/10 px-5 py-3 rounded-lg border border-red-400/30 text-sm sm:text-base backdrop-blur-md">
+                ❌ {error}
               </div>
             )}
           </div>

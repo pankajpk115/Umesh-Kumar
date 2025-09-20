@@ -305,6 +305,7 @@ const Preview = () => {
 };
 
 // ✅ VideoCard
+// ✅ VideoCard
 const VideoCard = ({ video, aspect, fullWidth, onClick, disableHover = false, delay = 0 }) => (
   <motion.div
     initial={{ opacity: 0, y: 20, scale: 0.95 }}
@@ -325,12 +326,21 @@ const VideoCard = ({ video, aspect, fullWidth, onClick, disableHover = false, de
         alt={video.title}
         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
       />
+
+      {/* 🔹 Title Overlay */}
+      <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/70 via-black/40 to-transparent p-3">
+        <p className="text-white text-sm sm:text-base font-semibold truncate">
+          {video.title}
+        </p>
+      </div>
     </div>
   </motion.div>
 );
 
+
 // ✅ ImageCard
-const ImageCard = ({ image, aspect = "aspect-[4/3]", fullWidth = false, delay = 0 }) => (
+// ✅ ImageCard
+const ImageCard = ({ image, title = "", aspect = "aspect-[4/3]", fullWidth = false, delay = 0 }) => (
   <motion.div
     initial={{ opacity: 0, y: 20, scale: 0.95 }}
     whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -345,11 +355,21 @@ const ImageCard = ({ image, aspect = "aspect-[4/3]", fullWidth = false, delay = 
                     shadow-2xl transition-all duration-500">
       <img
         src={image}
-        alt=""
+        alt={title || "preview"}
         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
       />
+
+      {/* 🔹 Title Overlay */}
+      {title && (
+        <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/70 via-black/40 to-transparent p-3">
+          <p className="text-white text-sm sm:text-base font-semibold truncate">
+            {title}
+          </p>
+        </div>
+      )}
     </div>
   </motion.div>
 );
+
 
 export default Preview;

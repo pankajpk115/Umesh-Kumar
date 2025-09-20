@@ -9,7 +9,7 @@ const Footer = () => {
           {/* Left Side */}
           <div className="text-center md:text-right">
             <p className="text-black/60">
-              &copy; {new Date().getFullYear()} FlaTheme, All Rights Reserved.
+              &copy; {new Date().getFullYear()} All Rights Reserved.
             </p>
           </div>
 
@@ -42,7 +42,7 @@ const Footer = () => {
             >
               <span className="relative z-10">Back to Top</span>
               <div className="absolute inset-0 bg-gradient-to-r from-purple-500/0 to-pink-500/0 rounded-full group-hover:from-purple-500/10 group-hover:to-pink-500/10 transition-all duration-300"></div>
-              <div className="hidden lg:block absolute -bottom-0.5 left-1/2 w-0 h-0.5 bg-gradient-to-r from-purple-400 to-pink-400 group-hover:w-full transition-all duration-300"></div>
+              <div className="hidden lg:block absolute -bottom-0.5 w-0 h-0.5 bg-gradient-to-r from-purple-400 to-pink-400 group-hover:w-full transition-all duration-300"></div>
             </div>
           </div>
         </div>
