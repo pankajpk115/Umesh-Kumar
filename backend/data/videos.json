@@ -2,515 +2,730 @@
   {
     "id": 1,
     "title": "Mahakaal Temple",
-    "type":"video",
+    "type": "video",
     "description": "A Shivji Temple in Rajasthan",
     "thumbnail": "/motion/shiv_mandir.png",
     "embedUrl": "https://drive.google.com/file/d/1imcsTtWMXvIiLwgYKdA9Y8jFbezM7Nmg/preview",
     "duration": "1:52",
-    "category": "motion-graphic", 
+    "category": "motion-graphic",
     "createdDate": "2024-01-15",
-    "tags": ["animation", "branding", "motion"]
+    "tags": [
+      "animation",
+      "branding",
+      "motion"
+    ]
   },
   {
     "id": 2,
     "title": "2D Character Motion",
-    "type":"reel",
+    "type": "reel",
     "description": "User interface animation examples showcasing smooth transitions and micro-interactions",
     "thumbnail": "/motion/2d_character_animation.png",
     "embedUrl": "https://drive.google.com/file/d/16hY-pNNDvFwDb8sewwf8Lz52sDHky1p5/preview",
     "duration": "0:43",
     "category": "motion-graphic",
     "createdDate": "2024-02-02",
-    "tags": ["ui", "animation", "web"]
+    "tags": [
+      "ui",
+      "animation",
+      "web"
+    ]
   },
   {
     "id": 3,
     "title": "Quantun Dots Chemistry",
-    "type":"reel",
+    "type": "reel",
     "description": "2D character animation samples with personality and emotion",
     "thumbnail": "/motion/Quantum_dots.png",
     "embedUrl": "https://drive.google.com/file/d/1gqx5fNzRvW4T--_mfPRUX_BVzpW8mLvZ/preview",
     "duration": "1:00",
-    "category":"motion-graphic",
+    "category": "motion-graphic",
     "createdDate": "2024-01-28",
-    "tags": ["character", "2d", "storytelling"]
+    "tags": [
+      "character",
+      "2d",
+      "storytelling"
+    ]
   },
   {
     "id": 4,
     "title": "MARLBORO:Surrogate Advertising",
-    "type":"video",
+    "type": "video",
     "description": "Brand logo animation concepts with dynamic reveals and effects",
     "thumbnail": "/motion/marlboro.png",
     "embedUrl": "https://drive.google.com/file/d/1RyPFw9bLQ_xk887YvUIUgfwG9wMrIvwo/preview",
     "duration": "3:12",
     "category": "motion-graphic",
     "createdDate": "2024-03-01",
-    "tags": ["logo", "branding", "reveal"]
+    "tags": [
+      "logo",
+      "branding",
+      "reveal"
+    ]
   },
-    {
+  {
     "id": 5,
     "title": "Content Studio Intro",
-    "type":"video",
+    "type": "video",
     "description": "An intro video for Content Studio",
     "thumbnail": "/motion/CS_intro.png",
     "embedUrl": "https://drive.google.com/file/d/16_ZK4vUAAfTHweFuzMU0uzuwXCuX874v/preview",
     "duration": "0:17",
     "category": "motion-graphic",
     "createdDate": "2024-01-15",
-    "tags": ["animation", "branding", "motion"]
+    "tags": [
+      "animation",
+      "branding",
+      "motion"
+    ]
   },
   {
     "id": 6,
     "title": "Gallbladder stone",
-    "type":"reel",
+    "type": "reel",
     "description": "A video for the cure of G-Stone from ayurvedic medicine",
     "thumbnail": "/motion/Gallbladder_stone.png",
     "embedUrl": "https://drive.google.com/file/d/1lrf77kj5CxOSk0nRNwphxbbPuye-pdeE/preview",
     "duration": "0:15",
     "category": "motion-graphic",
     "createdDate": "2024-02-02",
-    "tags": ["ui", "animation", "web"]
+    "tags": [
+      "ui",
+      "animation",
+      "web"
+    ]
   },
   {
     "id": 7,
     "title": "Mahabharat secret mysteries",
-    "type":"reel",
+    "type": "reel",
     "description": "An introduction video for client Soul Miracle",
     "thumbnail": "/motion/mahabharat.png",
     "embedUrl": "https://drive.google.com/file/d/1rTrGKfdEwzELAfiLFiE4m2QEtu392zzF/preview",
     "duration": "3:15",
-    "category":"motion-graphic",
+    "category": "motion-graphic",
     "createdDate": "2024-01-28",
-    "tags": ["character", "2d", "storytelling"]
+    "tags": [
+      "character",
+      "2d",
+      "storytelling"
+    ]
   },
   {
     "id": 8,
     "title": "Y-Gut IBS Sachets",
-    "type":"reel",
+    "type": "reel",
     "description": "Advertisement video for Y-Gut IBS Sachets",
     "thumbnail": "/motion/y-gut.png",
     "embedUrl": "https://drive.google.com/file/d/1nDUg2vwR21B5elj_-l6LmOtRzfbiCN6Z/preview",
     "duration": "1:20",
     "category": "motion-graphic",
     "createdDate": "2024-03-01",
-    "tags": ["logo", "branding", "reveal"]
+    "tags": [
+      "logo",
+      "branding",
+      "reveal"
+    ]
   },
   {
     "id": 9,
     "title": "Spirulina",
-    "type":"reel",
+    "type": "reel",
     "description": "Advertisement video for highly nutritive sprulina algae powder",
     "thumbnail": "/motion/spirulina_2.png",
     "embedUrl": "https://drive.google.com/file/d/1Gpa8evobQLhORGJJmY7YWJrPibMvXRr_/preview",
     "duration": "1:20",
     "category": "motion-graphic",
     "createdDate": "2024-03-01",
-    "tags": ["logo", "branding", "reveal"]
+    "tags": [
+      "logo",
+      "branding",
+      "reveal"
+    ]
   },
   {
     "id": 10,
     "title": "Fitoja App",
-    "type":"reel",
+    "type": "reel",
     "description": "Advertisement video for highly nutritive sprulina algae powder",
     "thumbnail": "/motion/FITOJA_app.png",
     "embedUrl": "https://drive.google.com/file/d/1FHVaar5inmGt_RXEDoO8xO6XkOdfTCrL/preview",
     "duration": "1:20",
     "category": "motion-graphic",
     "createdDate": "2024-03-01",
-    "tags": ["logo", "branding", "reveal"]
+    "tags": [
+      "logo",
+      "branding",
+      "reveal"
+    ]
   },
   {
     "id": 11,
     "title": "Ghar Ka Khana",
-    "type":"reel",
+    "type": "reel",
     "description": "Advertisement video for highly nutritive sprulina algae powder",
     "thumbnail": "/motion/ghar_ka_khana.png",
     "embedUrl": "https://drive.google.com/file/d/1KdVHB1y21k-TNfeTlmtK7XNbirinlyKH/preview",
     "duration": "1:20",
     "category": "motion-graphic",
     "createdDate": "2024-03-01",
-    "tags": ["logo", "branding", "reveal"]
+    "tags": [
+      "logo",
+      "branding",
+      "reveal"
+    ]
   },
   {
     "id": 12,
     "title": "Soul miracle intro",
-    "type":"video",
+    "type": "video",
     "description": "Advertisement video for highly nutritive sprulina algae powder",
     "thumbnail": "/motion/soul_miracle.png",
     "embedUrl": "https://drive.google.com/file/d/1_1rjkp80KLlcWGNqAmHuP1aJvJtlHu6t/preview",
     "duration": "1:20",
     "category": "motion-graphic",
     "createdDate": "2024-03-01",
-    "tags": ["logo", "branding", "reveal"]
+    "tags": [
+      "logo",
+      "branding",
+      "reveal"
+    ]
   },
-
-
-
   {
     "id": 1,
     "title": "KIWI watch",
-    "type":"3d-animation",
+    "type": "3d-animation",
     "description": "An intro video for Content Studio",
     "thumbnail": "/3D/3dThumbnails/Kiwi.png",
     "embedUrl": "https://drive.google.com/file/d/1NTHpzdMmApAV5tCBYQhK7ApKcKmnmHZ6/preview",
     "duration": "0:17",
     "category": "3D",
     "createdDate": "2024-01-15",
-    "tags": ["animation", "branding", "motion"]
+    "tags": [
+      "animation",
+      "branding",
+      "motion"
+    ]
   },
   {
     "id": 2,
     "title": "Tom got dumped",
-    "type":"3d-animation",
+    "type": "3d-animation",
     "description": "A Shivji Temple in Rajasthan",
     "thumbnail": "/3D/3dThumbnails/tom.png",
     "embedUrl": "https://drive.google.com/file/d/14VRI7cqIdnCBXC0YL8zIeuR4V6DYL1xh/preview",
     "duration": "1:52",
     "category": "3D",
     "createdDate": "2024-01-15",
-    "tags": ["animation", "branding", "motion"]
+    "tags": [
+      "animation",
+      "branding",
+      "motion"
+    ]
   },
   {
     "id": 3,
     "title": "Light Weight",
-    "type":"3d-animation",
+    "type": "3d-animation",
     "description": "User interface animation examples showcasing smooth transitions and micro-interactions",
     "thumbnail": "/3D/3dThumbnails/Weight_lifting.png",
     "embedUrl": "https://drive.google.com/file/d/1AXV0_gXNAFs8Y8jEGcchSKWajEOkXciF/preview",
     "duration": "0:43",
     "category": "3D",
     "createdDate": "2024-02-02",
-    "tags": ["ui", "animation", "web"]
+    "tags": [
+      "ui",
+      "animation",
+      "web"
+    ]
   },
   {
     "id": 4,
     "title": "PUBG special emote",
-    "type":"3d-animation",
+    "type": "3d-animation",
     "description": "2D character animation samples with personality and emotion",
     "thumbnail": "/3D/3dThumbnails/Pubg.png",
     "embedUrl": "https://drive.google.com/file/d/18rH4kLPP5T7o-9_7huONE8j5xZp7OhAi/preview",
     "duration": "1:00",
-    "category":"3D",
+    "category": "3D",
     "createdDate": "2024-01-28",
-    "tags": ["character", "2d", "storytelling"]
+    "tags": [
+      "character",
+      "2d",
+      "storytelling"
+    ]
   },
   {
     "id": 5,
     "title": "Lord Ram",
-    "type":"3d-animation",
+    "type": "3d-animation",
     "description": "Brand logo animation concepts with dynamic reveals and effects",
     "thumbnail": "/3D/3dThumbnails/Ram.png",
     "embedUrl": "https://drive.google.com/file/d/1S1O2iWjDu9dwcFlxetBqMCS4UXI2mNqL/preview",
     "duration": "3:12",
     "category": "3D",
     "createdDate": "2024-03-01",
-    "tags": ["logo", "branding", "reveal"]
+    "tags": [
+      "logo",
+      "branding",
+      "reveal"
+    ]
   },
   {
     "id": 6,
     "title": "Shiv",
-    "type":"3d-animation",
+    "type": "3d-animation",
     "description": "A video for the cure of G-Stone from ayurvedic medicine",
     "thumbnail": "/3D/3dThumbnails/Shiva.png",
     "embedUrl": "https://drive.google.com/file/d/1SVMzDaGvjmUdn3r-n7RY0WBiyWcSebji/preview",
     "duration": "0:15",
     "category": "3D",
     "createdDate": "2024-02-02",
-    "tags": ["ui", "animation", "web"]
+    "tags": [
+      "ui",
+      "animation",
+      "web"
+    ]
   },
   {
     "id": 7,
     "title": "M416",
-    "type":"3d-modeling",
+    "type": "3d-modeling",
     "imgUrl": "/3D/3dModeling/M416.jpg",
     "embedUrl": "/3D/3dModeling/M416.jpg",
-    "category":"3D"
+    "category": "3D"
   },
   {
     "id": 8,
     "title": "Obama",
-    "type":"3d-modeling",
-    "thumbnail":"/3D/3dModeling/obama.jpg",
+    "type": "3d-modeling",
+    "thumbnail": "/3D/3dModeling/obama.jpg",
     "imgUrl": "/3D/3dModeling/obama.jpg",
     "embedUrl": "/3D/3dModeling/obama.jpg",
-    "category":"3D"
+    "category": "3D"
   },
   {
     "id": 9,
     "title": "Messi",
-    "type":"3d-modeling",
+    "type": "3d-modeling",
     "imgUrl": "/3D/3dModeling/messi.jpg",
     "embedUrl": "/3D/3dModeling/messi.jpg",
-    "category":"3D"
+    "category": "3D"
   },
   {
     "id": 10,
     "title": "Baboon",
-    "type":"3d-modeling",
+    "type": "3d-modeling",
     "subtype": "3d-modeling",
     "imgUrl": "/3D/3dModeling/baboon.jpg",
     "embedUrl": "/3D/3dModeling/baboon.jpg",
-    "category":"3D"
+    "category": "3D"
   },
-
-  
   {
     "id": 1,
     "title": "Healthy Lifestyle",
-    "type":"banner",
+    "type": "banner",
     "description": "User interface animation examples showcasing smooth transitions and micro-interactions",
     "thumbnail": "/graphic/banner/appleCider.png",
     "category": "graphic-designing",
-    "tags": ["ui", "animation", "web"]
+    "tags": [
+      "ui",
+      "animation",
+      "web"
+    ]
   },
   {
     "id": 2,
     "title": "Gut Health",
-    "type":"banner",
+    "type": "banner",
     "description": "2D character animation samples with personality and emotion",
     "thumbnail": "/graphic/banner/Digestive.png",
-    "category":"graphic-designing",
-    "tags": ["character", "2d", "storytelling"]
+    "category": "graphic-designing",
+    "tags": [
+      "character",
+      "2d",
+      "storytelling"
+    ]
   },
   {
     "id": 3,
     "title": "Kidney Health",
-    "type":"banner",
+    "type": "banner",
     "description": "Brand logo animation concepts with dynamic reveals and effects",
     "thumbnail": "/graphic/banner/NephroGuard.png",
     "category": "graphic-designing",
-    "tags": ["logo", "branding", "reveal"]
+    "tags": [
+      "logo",
+      "branding",
+      "reveal"
+    ]
   },
-    {
+  {
     "id": 4,
     "title": "AKASMAAT",
-    "type":"poster",
+    "type": "poster",
     "description": "A Poster of Akasmaat movie",
     "thumbnail": "/graphic/poster/AKASMAAT_P_Poster-1.png",
     "category": "graphic-designing",
-    "tags": ["animation", "branding", "motion"]
+    "tags": [
+      "animation",
+      "branding",
+      "motion"
+    ]
   },
   {
     "id": 6,
     "title": "AKASMAAT-2",
-    "type":"poster",
+    "type": "poster",
     "description": "A Poster of Akasmaat movie",
     "thumbnail": "/graphic/poster/AKASMAAT_Poster-1 copy.png",
     "category": "graphic-designing",
-    "tags": ["ui", "animation", "web"]
+    "tags": [
+      "ui",
+      "animation",
+      "web"
+    ]
   },
   {
     "id": 7,
     "title": "Horror",
-    "type":"poster",
+    "type": "poster",
     "description": "An introduction video for client Soul Miracle",
     "thumbnail": "/graphic/poster/Horror_poster_1.png",
     "embedUrl": "https://drive.google.com/file/d/1_1rjkp80KLlcWGNqAmHuP1aJvJtlHu6t/preview",
     "duration": "3:15",
-    "category":"graphic-designing",
+    "category": "graphic-designing",
     "createdDate": "2024-01-28",
-    "tags": ["character", "2d", "storytelling"]
+    "tags": [
+      "character",
+      "2d",
+      "storytelling"
+    ]
   },
   {
     "id": 8,
     "title": "Horror",
-    "type":"poster",
+    "type": "poster",
     "description": "Advertisement video for Y-Gut IBS Sachets",
     "thumbnail": "/graphic/poster/Horror_poster_2.png",
     "embedUrl": "https://drive.google.com/file/d/1nDUg2vwR21B5elj_-l6LmOtRzfbiCN6Z/preview",
     "duration": "1:20",
     "category": "graphic-designing",
     "createdDate": "2024-03-01",
-    "tags": ["logo", "branding", "reveal"]
+    "tags": [
+      "logo",
+      "branding",
+      "reveal"
+    ]
   },
   {
     "id": 9,
-    "title": "YT-Banner",
-    "type":"youtube-banner",
+    "title": "Aman Tyagi",
+    "type": "youtube-banner",
     "description": "Cover photo for youtube channel",
-    "thumbnail": "/graphic/banner/banner1.png",
+    "thumbnail": "/graphic/banner/aman_tyagi.png",
     "category": "graphic-designing",
-    "tags": ["logo", "branding", "reveal"]
+    "tags": [
+      "logo",
+      "branding",
+      "reveal"
+    ]
   },
   {
     "id": 10,
-    "title": "Kahani Ke Peeche Ka Sach",
-    "type":"youtube-thumbnail",
-    "description": "Thumbnail for youtube video",
-    "thumbnail": "/graphic/thumbnails/HINGLISH.png",
+    "title": "Kheraj Beniwal",
+    "type": "youtube-banner",
+    "description": "Cover photo for youtube channel",
+    "thumbnail": "/graphic/banner/Kheraj_beniwal_2.jpg",
     "category": "graphic-designing",
-    "tags": ["logo", "branding", "reveal"]
+    "tags": [
+      "logo",
+      "branding",
+      "reveal"
+    ]
   },
   {
     "id": 11,
+    "title": "Kahani Ke Peeche Ka Sach",
+    "type": "youtube-thumbnail",
+    "description": "Thumbnail for youtube video",
+    "thumbnail": "/graphic/thumbnails/HINGLISH.png",
+    "category": "graphic-designing",
+    "tags": [
+      "logo",
+      "branding",
+      "reveal"
+    ]
+  },
+  {
+    "id": 12,
     "title": "RJD Politics",
-    "type":"youtube-thumbnail",
+    "type": "youtube-thumbnail",
     "description": "Advertisement video for highly nutritive sprulina algae powder",
     "thumbnail": "/graphic/thumbnails/Samajik.png",
     "category": "graphic-designing",
-    "tags": ["logo", "branding", "reveal"]
-  },  
+    "tags": [
+      "logo",
+      "branding",
+      "reveal"
+    ]
+  },
   {
-    "id": 12,
+    "id": 13,
     "title": "Furniture business",
-    "type":"youtube-thumbnail",
+    "type": "youtube-thumbnail",
     "description": "Advertisement video for highly nutritive sprulina algae powder",
     "thumbnail": "/graphic/thumbnails/EP-1.png",
     "category": "graphic-designing",
-    "tags": ["logo", "branding", "reveal"]
-  },  
+    "tags": [
+      "logo",
+      "branding",
+      "reveal"
+    ]
+  },
   {
-    "id": 11,
+    "id": 14,
     "title": "Decision Making",
-    "type":"youtube-thumbnail",
+    "type": "youtube-thumbnail",
     "description": "Advertisement video for highly nutritive sprulina algae powder",
     "thumbnail": "/graphic/thumbnails/EP-8.png",
     "category": "graphic-designing",
-    "tags": ["logo", "branding", "reveal"]
+    "tags": [
+      "logo",
+      "branding",
+      "reveal"
+    ]
   },
   {
     "id": 1,
     "title": "Mahakaal Temple",
-    "type":"banner",
+    "type": "video-Shoot",
     "description": "A Shivji Temple in Rajasthan",
     "thumbnail": "/GD.png",
-    "embedUrl": "https://drive.google.com/file/d/1imcsTtWMXvIiLwgYKdA9Y8jFbezM7Nmg/preview",
+    "embedUrl": "https://drive.google.com/file/d/1aFCrvVCToGs9QF-uymIjvQjsQBwq1DpP/preview",
     "duration": "1:52",
     "category": "camera-handling",
     "createdDate": "2024-01-15",
-    "tags": ["animation", "branding", "motion"]
+    "tags": [
+      "animation",
+      "branding",
+      "motion"
+    ]
   },
   {
     "id": 2,
     "title": "2D Character Motion",
-    "type":"banner",
+    "type": "video-Shoot",
     "description": "User interface animation examples showcasing smooth transitions and micro-interactions",
     "thumbnail": "/MG.png",
-    "embedUrl": "https://drive.google.com/file/d/16hY-pNNDvFwDb8sewwf8Lz52sDHky1p5/preview",
+    "embedUrl": "https://drive.google.com/file/d/1aFCrvVCToGs9QF-uymIjvQjsQBwq1DpP/preview",
     "duration": "0:43",
     "category": "camera-handling",
     "createdDate": "2024-02-02",
-    "tags": ["ui", "animation", "web"]
+    "tags": [
+      "ui",
+      "animation",
+      "web"
+    ]
   },
   {
     "id": 3,
     "title": "Quantun Dots Chemistry",
-    "type":"banner",
+    "type": "video-Shoot",
     "description": "2D character animation samples with personality and emotion",
     "thumbnail": "/CH.png",
-    "embedUrl": "https://drive.google.com/file/d/1gqx5fNzRvW4T--_mfPRUX_BVzpW8mLvZ/preview",
+    "embedUrl": "https://drive.google.com/file/d/1aFCrvVCToGs9QF-uymIjvQjsQBwq1DpP/preview",
     "duration": "1:00",
-    "category":"camera-handling",
+    "category": "camera-handling",
     "createdDate": "2024-01-28",
-    "tags": ["character", "2d", "storytelling"]
+    "tags": [
+      "character",
+      "2d",
+      "storytelling"
+    ]
   },
   {
     "id": 4,
     "title": "MARLBORO:Surrogate Advertising",
-    "type":"banner",
+    "type": "video-Shoot",
     "description": "Brand logo animation concepts with dynamic reveals and effects",
     "thumbnail": "/GD.png",
-    "embedUrl": "https://drive.google.com/file/d/1RyPFw9bLQ_xk887YvUIUgfwG9wMrIvwo/preview",
+    "embedUrl": "https://drive.google.com/file/d/1aFCrvVCToGs9QF-uymIjvQjsQBwq1DpP/preview",
     "duration": "3:12",
     "category": "camera-handling",
     "createdDate": "2024-03-01",
-    "tags": ["logo", "branding", "reveal"]
+    "tags": [
+      "logo",
+      "branding",
+      "reveal"
+    ]
   },
-    {
+  {
     "id": 5,
-    "title": "Content Studio Intro",
-    "type":"poster",
+    "type": "portrait",
     "description": "An intro video for Content Studio",
-    "thumbnail": "/GD.png",
-    "embedUrl": "https://drive.google.com/file/d/16_ZK4vUAAfTHweFuzMU0uzuwXCuX874v/preview",
-    "duration": "0:17",
+    "thumbnail": "/camera-handling/portrait/model1.JPG",
     "category": "camera-handling",
     "createdDate": "2024-01-15",
-    "tags": ["animation", "branding", "motion"]
+    "tags": [
+      "animation",
+      "branding",
+      "motion"
+    ]
   },
   {
     "id": 6,
-    "title": "Gallbladder stone",
-    "type":"poster",
+    "type": "portrait",
     "description": "A video for the cure of G-Stone from ayurvedic medicine",
-    "thumbnail": "/MG.png",
-    "embedUrl": "https://drive.google.com/file/d/1lrf77kj5CxOSk0nRNwphxbbPuye-pdeE/preview",
-    "duration": "0:15",
+    "thumbnail": "/camera-handling/portrait/model2.JPG",
     "category": "camera-handling",
     "createdDate": "2024-02-02",
-    "tags": ["ui", "animation", "web"]
+    "tags": [
+      "ui",
+      "animation",
+      "web"
+    ]
   },
   {
     "id": 7,
-    "title": "Intro Soul Miracle",
-    "type":"poster",
+    "type": "portrait",
     "description": "An introduction video for client Soul Miracle",
-    "thumbnail": "/CH.png",
-    "embedUrl": "https://drive.google.com/file/d/1_1rjkp80KLlcWGNqAmHuP1aJvJtlHu6t/preview",
-    "duration": "3:15",
-    "category":"camera-handling",
+    "thumbnail": "/camera-handling/portrait/model3.JPG",
+    "category": "camera-handling",
     "createdDate": "2024-01-28",
-    "tags": ["character", "2d", "storytelling"]
+    "tags": [
+      "character",
+      "2d",
+      "storytelling"
+    ]
   },
   {
     "id": 8,
-    "title": "Y-Gut IBS Sachets",
-    "type":"poster",
+    "type": "portrait",
     "description": "Advertisement video for Y-Gut IBS Sachets",
-    "thumbnail": "/GD.png",
-    "embedUrl": "https://drive.google.com/file/d/1nDUg2vwR21B5elj_-l6LmOtRzfbiCN6Z/preview",
-    "duration": "1:20",
+    "thumbnail": "/camera-handling/portrait/model4.JPG",
     "category": "camera-handling",
     "createdDate": "2024-03-01",
-    "tags": ["logo", "branding", "reveal"]
+    "tags": [
+      "logo",
+      "branding",
+      "reveal"
+    ]
+  },
+  {
+    "id": 5,
+    "type": "portrait",
+    "description": "An intro video for Content Studio",
+    "thumbnail": "/camera-handling/portrait/coffee.JPG",
+    "category": "camera-handling",
+    "createdDate": "2024-01-15",
+    "tags": [
+      "animation",
+      "branding",
+      "motion"
+    ]
+  },
+  {
+    "id": 6,
+    "type": "portrait",
+    "description": "A video for the cure of G-Stone from ayurvedic medicine",
+    "thumbnail": "/camera-handling/portrait/prod1.JPG",
+    "category": "camera-handling",
+    "createdDate": "2024-02-02",
+    "tags": [
+      "ui",
+      "animation",
+      "web"
+    ]
+  },
+  {
+    "id": 7,
+    "type": "portrait",
+    "description": "An introduction video for client Soul Miracle",
+    "thumbnail": "/camera-handling/portrait/prod2.JPG",
+    "category": "camera-handling",
+    "createdDate": "2024-01-28",
+    "tags": [
+      "character",
+      "2d",
+      "storytelling"
+    ]
+  },
+  {
+    "id": 8,
+    "type": "portrait",
+    "description": "Advertisement video for Y-Gut IBS Sachets",
+    "thumbnail": "/camera-handling/portrait/prod3.JPG",
+    "category": "camera-handling",
+    "createdDate": "2024-03-01",
+    "tags": [
+      "logo",
+      "branding",
+      "reveal"
+    ]
   },
   {
     "id": 11,
     "title": "Spirulina",
-    "type":"youtube-thumbnail",
+    "type": "landscape",
     "description": "Advertisement video for highly nutritive sprulina algae powder",
     "thumbnail": "/GD.png",
     "embedUrl": "https://drive.google.com/file/d/1Gpa8evobQLhORGJJmY7YWJrPibMvXRr_/preview",
     "duration": "1:20",
     "category": "camera-handling",
     "createdDate": "2024-03-01",
-    "tags": ["logo", "branding", "reveal"]
+    "tags": [
+      "logo",
+      "branding",
+      "reveal"
+    ]
   },
   {
     "id": 11,
     "title": "Spirulina",
-    "type":"youtube-thumbnail",
+    "type": "landscape",
     "description": "Advertisement video for highly nutritive sprulina algae powder",
     "thumbnail": "/GD.png",
     "embedUrl": "https://drive.google.com/file/d/1Gpa8evobQLhORGJJmY7YWJrPibMvXRr_/preview",
     "duration": "1:20",
     "category": "camera-handling",
     "createdDate": "2024-03-01",
-    "tags": ["logo", "branding", "reveal"]
-  },  
+    "tags": [
+      "logo",
+      "branding",
+      "reveal"
+    ]
+  },
   {
     "id": 11,
     "title": "Spirulina",
-    "type":"youtube-thumbnail",
+    "type": "landscape",
     "description": "Advertisement video for highly nutritive sprulina algae powder",
     "thumbnail": "/GD.png",
     "embedUrl": "https://drive.google.com/file/d/1Gpa8evobQLhORGJJmY7YWJrPibMvXRr_/preview",
     "duration": "1:20",
     "category": "camera-handling",
     "createdDate": "2024-03-01",
-    "tags": ["logo", "branding", "reveal"]
-  },  
+    "tags": [
+      "logo",
+      "branding",
+      "reveal"
+    ]
+  },
   {
     "id": 11,
     "title": "Spirulina",
-    "type":"youtube-thumbnail",
+    "type": "landscape",
     "description": "Advertisement video for highly nutritive sprulina algae powder",
     "thumbnail": "/GD.png",
     "embedUrl": "https://drive.google.com/file/d/1Gpa8evobQLhORGJJmY7YWJrPibMvXRr_/preview",
     "duration": "1:20",
     "category": "camera-handling",
     "createdDate": "2024-03-01",
-    "tags": ["logo", "branding", "reveal"]
+    "tags": [
+      "logo",
+      "branding",
+      "reveal"
+    ]
   }
-
 ]

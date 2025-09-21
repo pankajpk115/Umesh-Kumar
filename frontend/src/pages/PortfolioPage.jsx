@@ -113,7 +113,7 @@ const PortfolioPage = () => {
               onClick={() => handleCardClick(project.category)}
               className="relative group flex flex-col items-center 
                          w-full sm:w-[48%] lg:w-[30%] xl:w-[22%] 
-                         h-[60vh] sm:h-[70vh] lg:h-[75vh] xl:h-[80vh]
+                         h-[74vh] sm:h-[84vh] lg:h-[78vh] xl:h-[78vh]
                          p-1 rounded-3xl cursor-pointer transform transition-all duration-500 hover:scale-105"
               style={{
                 animationDelay: `${index * 0.1}s`,
@@ -123,7 +123,7 @@ const PortfolioPage = () => {
               {/* Card container */}
               <div className="relative h-full w-full rounded-3xl overflow-hidden bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-lg border border-white/20 shadow-2xl group-hover:shadow-purple-500/25 transition-all duration-500">
                 {/* Project image */}
-                <div className="absolute inset-0 overflow-hidden rounded-2xl">
+                <div className="absolute aspect-[9/16] inset-0 overflow-hidden rounded-2xl">
                   <img
                     src={project.image}
                     alt={project.title}

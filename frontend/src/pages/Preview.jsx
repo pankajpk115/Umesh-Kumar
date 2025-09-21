@@ -71,7 +71,6 @@ const Preview = () => {
   };
 
   const openVideo = (video) => setSelectedVideo(video);
-
   const closeVideo = () => {
     sendCommand("pauseVideo");
     setSelectedVideo(null);
@@ -106,7 +105,7 @@ const Preview = () => {
     };
 
     let aspect = "aspect-[16/9]";
-    const disableClick = ["banner", "poster", "youtube-thumbnail", "youtube-banner"].includes(type);
+    const disableClick = ["banner", "poster", "youtube-thumbnail", "youtube-banner","landscape","portrait"].includes(type);
 
     switch (type) {
       case "banner":
@@ -114,6 +113,7 @@ const Preview = () => {
         aspect = "aspect-[3/1]";
         break;
       case "poster":
+      case "portrait":
         gridProps.className = "grid sm:grid-cols-2 lg:grid-cols-4 gap-8";
         aspect = "aspect-[9/16]";
         break;
@@ -124,6 +124,8 @@ const Preview = () => {
       case "youtube-thumbnail":
       case "video":
       case "podcast":
+      case "video-Shoot":
+      case "landscape":
         gridProps.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-8";
         aspect = "aspect-[16/9]";
         break;

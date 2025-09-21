@@ -1,10 +1,34 @@
-import React from 'react';
+import React, { useState } from 'react';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import { Link } from 'react-router-dom';
 
 const HomePage = () => {
+  const experiences = [
+    {
+      year: 'Oct 2023 – Current',
+      title: 'Sr. Mo-graphic Artist @Content Studio',
+      desc: `Content Studio is a full-service film, video and media production company that helps tell your story in the most emphatic way possible. As a Senior Motion Graphic Artist, I lead the creation of engaging 2D motion graphics videos, combining raw footage with graphic elements to deliver cohesive and compelling visual stories. My role also includes graphic design tasks, collaborating directly with clients through calls and meetings to align creative direction with project goals. Additionally, I review and provide feedback on the work of junior team members, ensuring high-quality output and maintaining consistency across projects. Proficient in industry-standard software such as After Effects, Premiere Pro, and Photoshop, I balance creative leadership with hands-on production to meet tight deadlines and exceed client expectations.`
+    },
+    {
+      year: 'Jul 2022 – Sep 2023',
+      title: 'Mo-graphic Artist @Essence Studios',
+      desc: `Essence studios is an explainer video production company. As a Video Editor and Motion Graphics Artist, I specialize in creating engaging, dynamic content designed to capture audience attention across various platforms. My expertise spans short-form videos (Reels), long-form content (Podcasts, talking head videos), and graphic design elements to enhance visual storytelling. Proficient in industry-standard tools such as Adobe Premiere Pro, After Effects, and Photoshop, I focus on delivering high-impact videos with a polished, professional aesthetic tailored to each project's needs.`
+    },
+    {
+      year: 'Mar 2021 – Dec 2021',
+      title: 'Video Editor @Ink Digital',
+      desc: `Inks Digital is a marketing company. As a Graphic Artist, my primary role involved creating clean, high-quality PNG cutouts from images, ensuring precise and detailed results for various design applications. Additionally, I contributed to rotoscoping tasks, focusing on accurate object isolation and smooth integration into visual projects. This work required strong attention to detail, consistency, and proficiency in tools like Photoshop and After Effects to meet project deadlines and quality standards.`
+    },
+  ];
+
+  const [expandedIndex, setExpandedIndex] = useState(null);
+
+  const toggleExpand = (idx) => {
+    setExpandedIndex(expandedIndex === idx ? null : idx);
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900/50 to-slate-900 text-white px-8 lg:px-10 xl:px-14 mt-14 lg:mt-20">
 
@@ -18,9 +42,15 @@ const HomePage = () => {
             A Professional Motion Graphic Artist
           </h2>
           <p className="mt-4 text-lg text-white/70 max-w-2xl leading-relaxed">
-            I am a professional motion graphic designer with <span className="text-purple-300 font-semibold">4+ years</span> 
-            of experience in advertisement and computer-aided design. Proven ability to transform 
-            client ideas into beautiful, functional visual solutions.
+            I am a professional motion graphic designer with <span className="text-purple-300 font-semibold">4+ years </span>
+            of experience creating dynamic and engaging visuals across motion graphics, video editing, graphic design, 3D animation, 
+            and 3D modeling. I’ve had the opportunity to work on a variety of creative projects, combining technical skills with a 
+            strong artistic eye to bring ideas to life. <br />
+            Beyond the creative work, I have hands-on experience handling client communication—from leading client calls to gathering 
+            feedback and turning it into actionable results. I also manage a small team, where I mentor junior artists, review their work, 
+            and help guide projects to ensure everything meets high standards and aligns with client goals. <br />
+            I’m passionate about staying on top of new trends, tools, and techniques, always looking for ways to push creative boundaries 
+            and deliver fresh, impactful work.
           </p>
         </div>
 
@@ -64,25 +94,35 @@ const HomePage = () => {
           ))}
         </div>
 
-        {/* Experience */}
+        {/* Experience with See More */}
         <div>
           <h2 className="text-5xl font-lora font-semibold text-center mb-10 bg-gradient-to-r from-blue-400 to-purple-300 bg-clip-text text-transparent">
             Experience
           </h2>
-          {[
-            { year: 'Oct 2023 – Current', title: 'Sr. Mo-graphic Artist @Content Studio', desc: 'Full-service film, video and media production organisation.' },
-            { year: 'Jul 2022 – Sep 2023', title: 'Mo-graphic Artist @Essence Studios', desc: 'Explainer video production company. Worked under Divine Tales channel.' },
-            { year: 'Mar 2021 – Dec 2021', title: 'Video Editor @Ink Digital', desc: 'Digital marketing company with expertise in digital marketing.' },
-          ].map((exp, idx) => (
-            <div
-              key={idx}
-              className="p-6 bg-white/5 hover:bg-white/10 backdrop-blur rounded-xl transition duration-300 mb-6 shadow-md"
-            >
-              <h6 className="font-poppins font-medium text-sm tracking-wider mb-2 text-purple-300">{exp.year}</h6>
-              <h3 className="text-xl font-lora font-semibold mb-2 text-white">{exp.title}</h3>
-              <p className="text-white/70 leading-relaxed">{exp.desc}</p>
-            </div>
-          ))}
+          {experiences.map((exp, idx) => {
+            const isExpanded = expandedIndex === idx;
+            const previewText = exp.desc.slice(0, 50);
+
+            return (
+              <div
+                key={idx}
+                className="p-6 bg-white/5 hover:bg-white/10 backdrop-blur rounded-xl transition duration-300 mb-6 shadow-md"
+              >
+                <h6 className="font-poppins font-medium text-sm tracking-wider mb-2 text-purple-300">{exp.year}</h6>
+                <h3 className="text-xl font-lora font-semibold mb-2 text-white">{exp.title}</h3>
+                <p className="text-white/70 leading-relaxed">
+                  {isExpanded ? exp.desc : `${previewText}...`}
+                  <button
+                    onClick={() => toggleExpand(idx)}
+                    className="text-purple-300 hover:text-purple-100 underline text-sm font-medium"
+                  >
+                    {isExpanded ? "See Less" : "See More"}
+                  </button>
+                </p>
+
+              </div>
+            );
+          })}
         </div>
       </div>
 
