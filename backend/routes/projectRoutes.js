@@ -21,13 +21,13 @@ const router = express.Router();
 // GET all projects
 router.get("/", getProjects);
 
-// GET project by id
-router.get("/:id", getProjectById);
-
-// GET projects by category
+// GET projects by category (must be before /:id to avoid conflicts)
 router.get("/category/:category", getProjectsByCategory);
 
-// Search projects
+// Search projects (must be before /:id to avoid conflicts)
 router.get("/search/:query", searchProjects);
+
+// GET project by id (generic route comes last)
+router.get("/:id", getProjectById);
 
 export default router;

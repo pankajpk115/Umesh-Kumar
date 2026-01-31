@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import { apiService } from "../api/api";
 
 const Preview = () => {
   const { category } = useParams();
@@ -12,10 +13,6 @@ const Preview = () => {
   const [error, setError] = useState(null);
 
   const iframeRef = useRef(null);
-
-  const API_BASE_URL = import.meta.env.PROD
-    ? "https://umesh-kumar-backend.onrender.com/api"
-    : "http://localhost:5000/api";
 
   // ✅ disable scroll when modal open
   useEffect(() => {
@@ -32,10 +29,7 @@ const Preview = () => {
       setError(null);
 
       try {
-        const res = await fetch(`${API_BASE_URL}/videos`);
-        if (!res.ok) throw new Error("Failed to fetch videos");
-
-        const data = await res.json();
+        const data = await apiService.videos.getAll();
         const allVideos = data.data || [];
 
         const filtered = allVideos.filter(
@@ -105,7 +99,7 @@ const Preview = () => {
     };
 
     let aspect = "aspect-[16/9]";
-    const disableClick = ["banner", "poster", "youtube-thumbnail", "youtube-banner","landscape","portrait"].includes(type);
+    const disableClick = ["banner", "poster", "youtube-thumbnail", "youtube-banner", "landscape", "portrait"].includes(type);
 
     switch (type) {
       case "banner":
@@ -185,14 +179,14 @@ const Preview = () => {
 
       <div className="container mx-auto px-6 lg:px-12 xl:px-20 mt-24 relative text-center z-10">
         {/* Vertical Category Header */}
-        <div className="fixed top-10 left-0 z-30 bg-purple-500 backdrop-blur-lg py-4 h-full shadow-2xl border-r border-white/10 flex flex-col gap-2 justify-center">
+        <div className="fixed top-20 left-0 z-30 bg-slate-900/90 backdrop-blur-xl py-4 h-[calc(100%-5rem)] shadow-2xl border-r border-white/5 flex flex-col gap-2 justify-center">
           {[...category].map((char, index) => (
             <motion.span
               key={index}
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: index * 0.1, duration: 0.5 }}
-              className="text-lg font-bold bg-black bg-clip-text text-transparent uppercase tracking-wide px-2"
+              className="text-lg font-bold bg-gradient-to-b from-purple-400 to-pink-400 bg-clip-text text-transparent uppercase tracking-wide px-3"
             >
               {char}
             </motion.span>
@@ -250,15 +244,14 @@ const Preview = () => {
 
                 {/* Aspect ratio */}
                 <div
-                  className={`${
-                    selectedVideo.type === "poster"
-                      ? "aspect-[9/16]"
-                      : selectedVideo.type === "banner"
+                  className={`${selectedVideo.type === "poster"
+                    ? "aspect-[9/16]"
+                    : selectedVideo.type === "banner"
                       ? "aspect-[3/1]"
                       : selectedVideo.type === "youtube-banner"
-                      ? "aspect-[4/1]"
-                      : "aspect-[16/9]"
-                  } w-full h-full`}
+                        ? "aspect-[4/1]"
+                        : "aspect-[16/9]"
+                    } w-full h-full`}
                 >
                   <iframe
                     ref={iframeRef}

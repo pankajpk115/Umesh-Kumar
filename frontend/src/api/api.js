@@ -45,19 +45,19 @@ export const apiService = {
   // Projects API
   projects: {
     getAll: async () => {
-      const res = await api.get("/projects");
+      const res = await api.get("/api/projects");
       return res.data;
     },
     getById: async (id) => {
-      const res = await api.get(`/projects/${id}`);
+      const res = await api.get(`/api/projects/${id}`);
       return res.data;
     },
     getByCategory: async (category) => {
-      const res = await api.get(`/projects/category/${category}`);
+      const res = await api.get(`/api/projects/category/${category}`);
       return res.data;
     },
     search: async (query) => {
-      const res = await api.get(`/projects/search/${query}`);
+      const res = await api.get(`/api/projects/search/${query}`);
       return res.data;
     },
   },
@@ -65,15 +65,43 @@ export const apiService = {
   // Videos API
   videos: {
     getAll: async () => {
-      const res = await api.get("/videos");
+      const res = await api.get("/api/videos");
       return res.data;
     },
     getById: async (id) => {
-      const res = await api.get(`/videos/${id}`);
+      const res = await api.get(`/api/videos/${id}`);
       return res.data;
     },
     search: async (query) => {
-      const res = await api.get(`/videos/search/${query}`);
+      const res = await api.get(`/api/videos/search/${query}`);
+      return res.data;
+    },
+  },
+
+  // Testimonials API
+  testimonials: {
+    getAll: async () => {
+      const res = await api.get("/api/testimonials");
+      return res.data;
+    },
+    getById: async (id) => {
+      const res = await api.get(`/api/testimonials/${id}`);
+      return res.data;
+    },
+    create: async (testimonialData) => {
+      const res = await api.post("/api/testimonials", testimonialData);
+      return res.data;
+    },
+    update: async (id, testimonialData) => {
+      const res = await api.put(`/api/testimonials/${id}`, testimonialData);
+      return res.data;
+    },
+    delete: async (id) => {
+      const res = await api.delete(`/api/testimonials/${id}`);
+      return res.data;
+    },
+    seed: async () => {
+      const res = await api.post("/api/testimonials/seed");
       return res.data;
     },
   },

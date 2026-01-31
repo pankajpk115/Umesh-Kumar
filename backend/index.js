@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import path from "path";
+import mongoose from "mongoose";
 import corsOptions from "./middleware/cors.js";
 import { fileURLToPath } from "url";
 
@@ -9,6 +10,7 @@ import { fileURLToPath } from "url";
 import projectRoutes from "./routes/projectRoutes.js";
 import videoRoutes from "./routes/videoRoutes.js";
 import emailRoutes from "./routes/emailRoutes.js";
+import testimonialRoutes from "./routes/testimonialRoutes.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -19,31 +21,29 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // ----------------------
+// MongoDB Connection
+// ----------------------
+const connectDB = async () => {
+  try {
+    if (process.env.MONGODB_URI) {
+      await mongoose.connect(process.env.MONGODB_URI);
+      console.log("✅ MongoDB connected successfully");
+    } else {
+      console.log("⚠️ MONGODB_URI not set - testimonials will use fallback data");
+    }
+  } catch (error) {
+    console.error("❌ MongoDB connection error:", error.message);
+  }
+};
+
+connectDB();
+
+// ----------------------
 // Middleware
 // ----------------------
 
-// Custom CORS options (from your middleware)
+// CORS middleware (handles allowed origins)
 app.use(corsOptions);
-
-const allowedOrigins = [
-  "https://umesh-kumar-frontend.onrender.com", // your deployed frontend
-  "http://localhost:5173", // local dev
-  "http://localhost:5000", // another local dev
-];
-
-// Dynamic CORS setup (local + production)
-app.use(cors({
-  origin: (origin, callback) => {
-    if (!origin) return callback(null, true);
-    if (allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error("CORS not allowed"));
-    }
-  },
-  methods: ["GET", "POST"],
-  credentials: true
-}));
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -57,6 +57,7 @@ app.use("/assets", express.static(path.join(__dirname, "assets")));
 app.use("/api/projects", projectRoutes);
 app.use("/api/videos", videoRoutes);
 app.use("/api/email", emailRoutes);
+app.use("/api/testimonials", testimonialRoutes);
 
 // ----------------------
 // Health Check
@@ -96,11 +97,12 @@ app.use("*", (req, res) => {
 // Start Server (only in local dev)
 // ----------------------
 if (process.env.NODE_ENV !== "production") {
-  app.listen(PORT,"0.0.0.0", () => {
+  app.listen(PORT, "0.0.0.0", () => {
     console.log(`🚀 Server is running on http://0.0.0.0:${PORT}`);
     console.log(`📍 Health check: http://localhost:${PORT}/api/health`);
     console.log(`🎨 Projects API: http://localhost:${PORT}/api/projects`);
     console.log(`🎬 Videos API: http://localhost:${PORT}/api/videos`);
+    console.log(`💬 Testimonials API: http://localhost:${PORT}/api/testimonials`);
   });
 }
 
