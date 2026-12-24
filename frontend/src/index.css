@@ -1682,3 +1682,21 @@ video {
     line-height: 1.25;
   }
 }
+
+/* Background particles (ParticleBackground.jsx) */
+@keyframes drift{
+  50%{
+    transform: translate(var(--drift-x), var(--drift-y)) scale(var(--drift-scale));
+    opacity: var(--drift-opacity);
+  }
+}
+
+.drift{
+  animation: drift 10s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .drift{
+    animation: none;
+  }
+}

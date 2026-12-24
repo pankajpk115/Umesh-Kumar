@@ -1,30 +1,15 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import AnimatedCounter from '../components/AnimatedCounter';
+import TypewriterText from '../components/TypewriterText';
 import VideoModal from '../components/VideoModal';
 import Testimonials from '../components/Testimonials';
 import ClientMarquee from '../components/ClientMarquee';
 
 const HomePage = () => {
   const [expandedIndex, setExpandedIndex] = useState(null);
-  const [typedText, setTypedText] = useState('');
   const [videoModalOpen, setVideoModalOpen] = useState(false);
-  const fullText = "Motion Graphic Artist";
-
-  // Typewriter effect
-  useEffect(() => {
-    let index = 0;
-    const timer = setInterval(() => {
-      if (index <= fullText.length) {
-        setTypedText(fullText.slice(0, index));
-        index++;
-      } else {
-        clearInterval(timer);
-      }
-    }, 100);
-    return () => clearInterval(timer);
-  }, []);
 
   const experiences = [
     {
@@ -153,7 +138,7 @@ const HomePage = () => {
             <h2 className="font-inter font-light text-2xl lg:text-3xl xl:text-4xl text-white/70">
               A Professional{' '}
               <span className="text-purple-400 font-medium">
-                {typedText}
+                <TypewriterText text="Motion Graphic Artist" />
                 <motion.span
                   animate={{ opacity: [1, 0] }}
                   transition={{ duration: 0.5, repeat: Infinity }}

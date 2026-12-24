@@ -30,3 +30,9 @@ dist-ssr
 
 .vercel
 >>>>>>> 05d565cbd44d7bd4445280d85819443ac2614c3e
+
+# Installed skills (sources are in skills-lock.json)
+/.claude/skills/
+
+# Design skill scratch files
+/.taste-skill/

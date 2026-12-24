@@ -34,7 +34,6 @@ const Testimonials = () => {
     const [testimonials, setTestimonials] = useState(fallbackTestimonials);
     const [currentIndex, setCurrentIndex] = useState(0);
     const [direction, setDirection] = useState(1);
-    const [loading, setLoading] = useState(true);
 
     // Fetch testimonials from API
     useEffect(() => {
@@ -46,8 +45,6 @@ const Testimonials = () => {
                 }
             } catch (error) {
                 console.log('Using fallback testimonials:', error.message);
-            } finally {
-                setLoading(false);
             }
         };
 

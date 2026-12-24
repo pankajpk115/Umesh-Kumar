@@ -1,4 +1,5 @@
 import React from 'react';
+import { BsArrowsFullscreen, BsPlay } from "react-icons/bs";
 import { Link } from 'react-router-dom';
 
 const PortfolioSinglePage = () => {
@@ -61,7 +62,7 @@ const PortfolioSinglePage = () => {
           <div className="relative overflow-hidden">
             <img className="group-hover:scale-105 transition duration-500 ease-custom" src="https://via.placeholder.com/600x400?text=Project+Image+3" alt="Project showcase" />
             <div className="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 justify-center items-center flex w-[60px] h-[60px] rounded-full backdrop-blur bg-black/20 text-white">
-              <i className="bi bi-arrows-fullscreen"></i>
+              <BsArrowsFullscreen />
             </div>
           </div>
         </div>
@@ -69,7 +70,7 @@ const PortfolioSinglePage = () => {
           <div className="relative overflow-hidden">
             <img className="group-hover:scale-105 transition duration-500 ease-custom" src="https://via.placeholder.com/600x400?text=Video+Demo" alt="Project video" />
             <div className="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 justify-center items-center flex w-[60px] h-[60px] rounded-full backdrop-blur bg-black/20 text-white text-lg">
-              <i className="bi bi-play"></i>
+              <BsPlay />
             </div>
           </div>
         </div>

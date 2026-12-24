@@ -1,11 +1,16 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
+const SEEN_KEY = 'introSeen';
+
 const Preloader = () => {
-  const [isLoading, setIsLoading] = useState(true);
+  // Play the intro once per visit, not on every page reload
+  const [isLoading, setIsLoading] = useState(() => !sessionStorage.getItem(SEEN_KEY));
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
+    if (!isLoading) return;
+
     // Simulate progress
     const progressInterval = setInterval(() => {
       setProgress(prev => {
@@ -18,6 +23,7 @@ const Preloader = () => {
     }, 100);
 
     const timer = setTimeout(() => {
+      sessionStorage.setItem(SEEN_KEY, '1');
       setIsLoading(false);
     }, 2000);
 
@@ -25,7 +31,7 @@ const Preloader = () => {
       clearTimeout(timer);
       clearInterval(progressInterval);
     };
-  }, []);
+  }, [isLoading]);
 
   return (
     <AnimatePresence>
