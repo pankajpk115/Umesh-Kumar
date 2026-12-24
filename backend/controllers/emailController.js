@@ -4,6 +4,10 @@ import nodemailer from 'nodemailer';
 export const sendEmail = async (req, res) => {
   const { name, email, subject, message } = req.body;
 
+  if (!name || !email || !subject || !message) {
+    return res.status(400).json({ success: false, message: 'All fields are required' });
+  }
+
   console.log('📧 ====== EMAIL REQUEST ======');
   console.log('From (Form):', name, '<' + email + '>');
   console.log('To:', process.env.EMAIL_USER);
@@ -12,10 +16,6 @@ export const sendEmail = async (req, res) => {
   console.log('RESEND_API_KEY:', process.env.RESEND_API_KEY ? '✅ Set' : '❌ Not set');
   console.log('EMAIL_USER:', process.env.EMAIL_USER || '❌ Not set');
   console.log('==============================');
-
-  if (!name || !email || !subject || !message) {
-    return res.status(400).json({ success: false, message: 'All fields are required' });
-  }
 
   // Use Resend API (works on Render)
   if (process.env.RESEND_API_KEY) {
@@ -44,9 +44,11 @@ export const sendEmail = async (req, res) => {
         subject: emailData.subject
       });
 
-      const result = await resend.emails.send(emailData);
+      // Resend returns failures as `error` instead of throwing
+      const { data, error } = await resend.emails.send(emailData);
+      if (error) throw error;
 
-      console.log('✅ Resend response:', result);
+      console.log('✅ Resend response:', data);
       return res.json({ success: true, message: 'Email sent successfully' });
     } catch (error) {
       console.error('❌ Resend error:', error);
