@@ -1,4 +1,5 @@
 import express from 'express';
+import requireAdminKey from '../middleware/requireAdminKey.js';
 import {
     getTestimonials,
     getTestimonialById,
@@ -10,16 +11,23 @@ import {
 
 const router = express.Router();
 
+// Without a database, answer right away instead of letting every query
+// wait 10 seconds for a connection that will never come.
+router.use((req, res, next) => {
+    if (process.env.MONGODB_URI) return next();
+    res.status(503).json({ success: false, message: 'Testimonials database is not configured' });
+});
+
 // Public routes
 router.get('/', getTestimonials);
 router.get('/:id', getTestimonialById);
 
-// Admin routes (in production, add auth middleware)
-router.post('/', createTestimonial);
-router.put('/:id', updateTestimonial);
-router.delete('/:id', deleteTestimonial);
+// Admin routes (need the x-admin-key header)
+router.post('/', requireAdminKey, createTestimonial);
+router.put('/:id', requireAdminKey, updateTestimonial);
+router.delete('/:id', requireAdminKey, deleteTestimonial);
 
 // Seed route
-router.post('/seed', seedTestimonials);
+router.post('/seed', requireAdminKey, seedTestimonials);
 
 export default router;

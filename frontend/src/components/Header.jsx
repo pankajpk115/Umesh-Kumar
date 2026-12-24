@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import { BsGlobe, BsInstagram, BsLinkedin } from 'react-icons/bs';
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -34,9 +35,9 @@ const Header = () => {
   ];
 
   const socialLinks = [
-    { name: 'instagram', url: 'https://www.instagram.com/umeshkumar_69' },
-    { name: 'globe', url: 'https://www.artstation.com/umeshkumar47' },
-    { name: 'linkedin', url: 'https://www.linkedin.com/in/umesh-kumar-72204b1b4/' },
+    { name: 'instagram', Icon: BsInstagram, url: 'https://www.instagram.com/umeshkumar_69' },
+    { name: 'globe', Icon: BsGlobe, url: 'https://www.artstation.com/umeshkumar47' },
+    { name: 'linkedin', Icon: BsLinkedin, url: 'https://www.linkedin.com/in/umesh-kumar-72204b1b4/' },
   ];
 
   return (
@@ -135,7 +136,7 @@ const Header = () => {
                 rel="noopener noreferrer"
                 className="group relative w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-gradient-to-r hover:from-purple-500/30 hover:to-pink-500/30 border border-white/20 hover:border-purple-400/40 text-white/70 hover:text-white transition-all duration-300"
               >
-                <i className={`bi bi-${icon.name} text-lg`} />
+                <icon.Icon className="text-lg" />
 
                 {/* Glow effect */}
                 <div className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-lg bg-purple-500/30" />
@@ -220,7 +221,7 @@ const Header = () => {
                     rel="noopener noreferrer"
                     className="w-12 h-12 flex items-center justify-center rounded-full bg-white/10 border border-white/20 text-white/70 hover:text-white hover:bg-purple-500/20 transition-all duration-300"
                   >
-                    <i className={`bi bi-${icon.name} text-xl`} />
+                    <icon.Icon className="text-xl" />
                   </a>
                 ))}
               </motion.div>

@@ -24,10 +24,16 @@ const __dirname = path.dirname(__filename);
 const projectsPath = path.join(__dirname, "../data/projects.json");
 
 // ================== Helper ==================
+// Read once and keep in memory; the file only changes with a deploy/restart.
+let projectsCache = null;
+
 const readProjectsData = async () => {
+  if (projectsCache) return projectsCache;
+
   try {
     const data = await fs.readFile(projectsPath, "utf8");
-    return JSON.parse(data);
+    projectsCache = JSON.parse(data);
+    return projectsCache;
   } catch (error) {
     console.error("Error reading projects.json:", error);
     throw new Error("Failed to read projects data");

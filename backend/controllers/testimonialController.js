@@ -4,7 +4,8 @@ import Testimonial from '../models/Testimonial.js';
 export const getTestimonials = async (req, res) => {
     try {
         const testimonials = await Testimonial.find({ isActive: true })
-            .sort({ order: 1, createdAt: -1 });
+            .sort({ order: 1, createdAt: -1 })
+            .lean();
 
         res.status(200).json({
             success: true,

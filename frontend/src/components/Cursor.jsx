@@ -26,14 +26,9 @@ const Cursor = () => {
     const handleMouseDown = () => setIsClicking(true);
     const handleMouseUp = () => setIsClicking(false);
 
-    // Track hoverable elements
-    const addHoverListeners = () => {
-      const hoverables = document.querySelectorAll('a, button, [role="button"], input, textarea, .cursor-hover');
-      hoverables.forEach((el) => {
-        el.addEventListener('mouseenter', () => setIsHovering(true));
-        el.addEventListener('mouseleave', () => setIsHovering(false));
-      });
-    };
+    // One listener for the whole page, so elements added later work too
+    const hoverables = 'a, button, [role="button"], input, textarea, .cursor-hover';
+    const handleMouseOver = (e) => setIsHovering(Boolean(e.target.closest?.(hoverables)));
 
     window.addEventListener('mousemove', moveCursor);
     document.addEventListener('mouseenter', handleMouseEnter);
@@ -41,7 +36,7 @@ const Cursor = () => {
     document.addEventListener('mousedown', handleMouseDown);
     document.addEventListener('mouseup', handleMouseUp);
 
-    const timer = setTimeout(addHoverListeners, 500);
+    document.addEventListener('mouseover', handleMouseOver);
 
     return () => {
       window.removeEventListener('mousemove', moveCursor);
@@ -49,7 +44,7 @@ const Cursor = () => {
       document.removeEventListener('mouseleave', handleMouseLeave);
       document.removeEventListener('mousedown', handleMouseDown);
       document.removeEventListener('mouseup', handleMouseUp);
-      clearTimeout(timer);
+      document.removeEventListener('mouseover', handleMouseOver);
     };
   }, [cursorX, cursorY]);
 

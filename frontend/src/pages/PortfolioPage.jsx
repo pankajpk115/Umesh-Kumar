@@ -2,6 +2,9 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { apiService } from "../api/api";
+import ResponsiveImage from "../components/ResponsiveImage";
+
+const CARD_WIDTHS = [["(min-width: 1280px)", 25], ["(min-width: 1024px)", 33], ["(min-width: 640px)", 50], [null, 100]];
 
 const PortfolioPage = () => {
   const [projects, setProjects] = useState([]);
@@ -157,8 +160,11 @@ const PortfolioPage = () => {
               >
                 {/* Image */}
                 <div className="absolute inset-0">
-                  <img
+                  <ResponsiveImage
                     src={project.image}
+                    boxRatio={9 / 16}
+                    boxWidths={CARD_WIDTHS}
+                    loading={index === 0 ? "eager" : "lazy"}
                     alt={project.title}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />

@@ -31,8 +31,9 @@ const ContactPage = () => {
         addToast(data.message || "Failed to send message", "error");
       }
     } catch (err) {
-      setError(err.message || "Unable to connect to server. Please try again later.");
-      addToast(err.message || "Unable to connect to server", "error");
+      const reason = err.response?.data?.message || err.message;
+      setError(reason || "Unable to connect to server. Please try again later.");
+      addToast(reason || "Unable to connect to server", "error");
     } finally {
       setLoading(false);
     }

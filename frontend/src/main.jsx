@@ -2,7 +2,8 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom'; // Import BrowserRouter
 import App from './App.jsx';
-import './index.css'; // Import your main CSS file which includes Tailwind and custom styles
+import './site/site.css';
+import './site/editor/editor.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

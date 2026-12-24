@@ -8,10 +8,16 @@ const __dirname = path.dirname(__filename);
 const videosPath = path.join(__dirname, "../data/videos.json");
 
 // ✅ Helper function to read videos data
+// Read once and keep in memory; the file only changes with a deploy/restart.
+let videosCache = null;
+
 const readVideosData = async () => {
+  if (videosCache) return videosCache;
+
   try {
     const data = await fs.readFile(videosPath, "utf8");
-    return JSON.parse(data);
+    videosCache = JSON.parse(data);
+    return videosCache;
   } catch (error) {
     console.error("Error reading videos.json:", error);
     throw new Error("Failed to read videos data");

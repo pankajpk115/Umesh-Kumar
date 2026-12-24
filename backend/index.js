@@ -54,8 +54,14 @@ app.use("/assets", express.static(path.join(__dirname, "assets")));
 // ----------------------
 // API Routes
 // ----------------------
-app.use("/api/projects", projectRoutes);
-app.use("/api/videos", videoRoutes);
+// Portfolio data rarely changes, so let browsers reuse it for a minute
+const cacheBriefly = (req, res, next) => {
+  if (req.method === "GET") res.set("Cache-Control", "public, max-age=60");
+  next();
+};
+
+app.use("/api/projects", cacheBriefly, projectRoutes);
+app.use("/api/videos", cacheBriefly, videoRoutes);
 app.use("/api/email", emailRoutes);
 app.use("/api/testimonials", testimonialRoutes);
 

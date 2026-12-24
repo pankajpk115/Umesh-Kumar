@@ -1,11 +1,18 @@
 import React, { useEffect, useState, useRef } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { apiService } from "../api/api";
+import ResponsiveImage from "../components/ResponsiveImage";
+
+// Card width (in vw) per screen size, matching the grids in renderLayout
+const FULL_WIDTH = [[null, 100]];
+const TWO_COLUMNS = [["(min-width: 640px)", 50], [null, 100]];
+const THREE_COLUMNS = [["(min-width: 1024px)", 33], ["(min-width: 640px)", 50], [null, 100]];
+const FOUR_COLUMNS = [["(min-width: 1024px)", 25], ["(min-width: 640px)", 50], [null, 100]];
+const FOUR_COLUMNS_COMPACT = [["(min-width: 768px)", 25], [null, 50]];
 
 const Preview = () => {
-  const { category } = useParams();
-  const navigate = useNavigate();
+  const { category = "" } = useParams();
 
   const [groupedVideos, setGroupedVideos] = useState({});
   const [selectedVideo, setSelectedVideo] = useState(null);
@@ -21,6 +28,9 @@ const Preview = () => {
     } else {
       document.body.style.overflow = "auto";
     }
+    return () => {
+      document.body.style.overflow = "auto";
+    };
   }, [selectedVideo]);
 
   useEffect(() => {
@@ -99,21 +109,29 @@ const Preview = () => {
     };
 
     let aspect = "aspect-[16/9]";
+    let boxRatio = 16 / 9;
+    let boxWidths = THREE_COLUMNS;
     const disableClick = ["banner", "poster", "youtube-thumbnail", "youtube-banner", "landscape", "portrait"].includes(type);
 
     switch (type) {
       case "banner":
         gridProps.className = "grid grid-cols-1 gap-8";
         aspect = "aspect-[3/1]";
+        boxRatio = 3;
+        boxWidths = FULL_WIDTH;
         break;
       case "poster":
       case "portrait":
         gridProps.className = "grid sm:grid-cols-2 lg:grid-cols-4 gap-8";
         aspect = "aspect-[9/16]";
+        boxRatio = 9 / 16;
+        boxWidths = FOUR_COLUMNS;
         break;
       case "youtube-banner":
         gridProps.className = "flex flex-col gap-8";
         aspect = "aspect-[4/1]";
+        boxRatio = 4;
+        boxWidths = FULL_WIDTH;
         break;
       case "youtube-thumbnail":
       case "video":
@@ -122,6 +140,7 @@ const Preview = () => {
       case "landscape":
         gridProps.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-8";
         aspect = "aspect-[16/9]";
+        boxWidths = TWO_COLUMNS;
         break;
       case "3d-animation":
         gridProps.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8";
@@ -130,6 +149,8 @@ const Preview = () => {
       case "reel":
         gridProps.className = "grid grid-cols-2 md:grid-cols-4 gap-6";
         aspect = "aspect-[9/16]";
+        boxRatio = 9 / 16;
+        boxWidths = FOUR_COLUMNS_COMPACT;
         break;
       case "3d-modeling":
         gridProps.className = "grid grid-cols-2 md:grid-cols-4 gap-6";
@@ -140,6 +161,8 @@ const Preview = () => {
                 key={video.id}
                 image={video.imgUrl}
                 aspect="aspect-[9/16]"
+                boxRatio={9 / 16}
+                boxWidths={FOUR_COLUMNS_COMPACT}
                 delay={index * 0.1}
               />
             ))}
@@ -156,6 +179,8 @@ const Preview = () => {
             key={video.id}
             video={video}
             aspect={aspect}
+            boxRatio={boxRatio}
+            boxWidths={boxWidths}
             fullWidth={type === "youtube-banner"}
             onClick={disableClick ? null : () => openVideo(video)}
             disableHover={disableClick}
@@ -301,7 +326,7 @@ const Preview = () => {
 
 // ✅ VideoCard
 // ✅ VideoCard
-const VideoCard = ({ video, aspect, fullWidth, onClick, disableHover = false, delay = 0 }) => (
+const VideoCard = ({ video, aspect, boxRatio, boxWidths, fullWidth, onClick, disableHover = false, delay = 0 }) => (
   <motion.div
     initial={{ opacity: 0, y: 20, scale: 0.95 }}
     whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -314,10 +339,12 @@ const VideoCard = ({ video, aspect, fullWidth, onClick, disableHover = false, de
   >
     <div className="relative w-full h-full rounded-3xl overflow-hidden 
                     bg-gradient-to-br from-white/10 to-white/5 
-                    backdrop-blur-lg border border-white/20 
+                    border border-white/20 
                     shadow-2xl transition-all duration-500">
-      <img
+      <ResponsiveImage
         src={video.thumbnail}
+        boxRatio={boxRatio}
+        boxWidths={boxWidths}
         alt={video.title}
         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
       />
@@ -335,7 +362,7 @@ const VideoCard = ({ video, aspect, fullWidth, onClick, disableHover = false, de
 
 // ✅ ImageCard
 // ✅ ImageCard
-const ImageCard = ({ image, title = "", aspect = "aspect-[4/3]", fullWidth = false, delay = 0 }) => (
+const ImageCard = ({ image, title = "", aspect = "aspect-[4/3]", boxRatio, boxWidths, fullWidth = false, delay = 0 }) => (
   <motion.div
     initial={{ opacity: 0, y: 20, scale: 0.95 }}
     whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -346,10 +373,12 @@ const ImageCard = ({ image, title = "", aspect = "aspect-[4/3]", fullWidth = fal
   >
     <div className="relative w-full h-full rounded-3xl overflow-hidden 
                     bg-gradient-to-br from-white/10 to-white/5 
-                    backdrop-blur-lg border border-white/20 
+                    border border-white/20 
                     shadow-2xl transition-all duration-500">
-      <img
+      <ResponsiveImage
         src={image}
+        boxRatio={boxRatio}
+        boxWidths={boxWidths}
         alt={title || "preview"}
         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
       />

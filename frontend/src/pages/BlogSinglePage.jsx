@@ -1,4 +1,5 @@
 import React from "react";
+import { BsArrowsFullscreen, BsPlay } from "react-icons/bs";
 import { Link } from "react-router-dom";
 
 const BlogSinglePage = () => {
@@ -83,7 +84,7 @@ const BlogSinglePage = () => {
               alt="Blog content"
             />
             <div className="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 justify-center items-center flex w-[60px] h-[60px] rounded-full backdrop-blur bg-black/20 text-white">
-              <i className="bi bi-arrows-fullscreen"></i>
+              <BsArrowsFullscreen />
             </div>
           </div>
         </div>
@@ -95,7 +96,7 @@ const BlogSinglePage = () => {
               alt="Video content"
             />
             <div className="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 justify-center items-center flex w-[60px] h-[60px] rounded-full backdrop-blur bg-black/20 text-white text-lg">
-              <i className="bi bi-play"></i>
+              <BsPlay />
             </div>
           </div>
         </div>
