@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import ResponsiveImage from '../../components/ResponsiveImage';
 import { posters } from '../data';
+import { useSmallScreen } from '../useSmallScreen';
 import { useViewer } from '../Viewer';
 
 const count = posters.length;
@@ -10,6 +11,7 @@ const lean = [0, 5, -6, 9]; // how each card under the top one is turned
 const Posters = () => {
   const [top, setTop] = useState(0);
   const open = useViewer();
+  const sideways = useSmallScreen(); // leaves up and down free for scrolling the page
   const dragged = useRef(false); // a throw also ends in a tap; this tells them apart
 
   return (
@@ -25,7 +27,7 @@ const Posters = () => {
               initial={false}
               animate={{ x: depth * 26, y: depth * -6, rotate: lean[depth], scale: 1 - depth * 0.04 }}
               transition={{ type: 'spring', stiffness: 260, damping: 26 }}
-              drag={depth === 0}
+              drag={depth === 0 && (sideways ? 'x' : true)}
               dragSnapToOrigin
               dragElastic={0.9}
               whileDrag={{ cursor: 'grabbing', rotate: 4 }}
@@ -49,7 +51,7 @@ const Posters = () => {
       </div>
       <div className="posters-text">
         <h2>Posters for Eleventh Frame Studio films</h2>
-        <p>Throw the top poster aside to see the next one.</p>
+        <p>{sideways ? 'Swipe the top poster aside' : 'Throw the top poster aside'} to see the next one.</p>
         <ul>
           {posters.map((p, i) => (
             <li key={p.src}>

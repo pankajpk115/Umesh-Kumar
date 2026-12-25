@@ -2,15 +2,19 @@ import React, { useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { apiService } from '../../api/api';
-import { contact } from '../data';
+import ResponsiveImage from '../../components/ResponsiveImage';
+import { allWork, contact, slug } from '../data';
 
 const needs = ['Motion graphics', 'Video editing', '3D animation', 'Graphic design', 'Filming', 'UGC video'];
+const needFor = { motion: 'Motion graphics', '3d': '3D animation', design: 'Graphic design', camera: 'Filming' };
 const empty = { name: '', email: '', message: '' };
 
 const Enquiry = ({ as: Title = 'h2' }) => {
   const section = useRef(null);
   const [params] = useSearchParams();
-  const [picked, setPicked] = useState(() => needs.filter((n) => n === params.get('need')));
+  // The piece a visitor chose with "I want something like this"
+  const [liked, setLiked] = useState(() => allWork.find((w) => slug(w) === params.get('like')) || null);
+  const [picked, setPicked] = useState(() => (liked ? [liked.kind === 'Reel' ? 'Video editing' : needFor[liked.type]] : []));
   const [form, setForm] = useState(empty);
   const [status, setStatus] = useState({ state: 'idle' });
   const still = useReducedMotion();
@@ -24,9 +28,14 @@ const Enquiry = ({ as: Title = 'h2' }) => {
     e.preventDefault();
     setStatus({ state: 'sending' });
     try {
-      await apiService.email.send({ ...form, subject: picked.length ? picked.join(', ') : 'New project' });
+      await apiService.email.send({
+        ...form,
+        subject: picked.length ? picked.join(', ') : 'New project',
+        message: liked ? `${form.message}\n\nWants something like: ${liked.title} (${liked.kind})` : form.message,
+      });
       setForm(empty);
       setPicked([]);
+      setLiked(null);
       setStatus({ state: 'sent' });
     } catch (err) {
       setStatus({ state: 'failed', reason: err.response?.data?.message });
@@ -39,6 +48,13 @@ const Enquiry = ({ as: Title = 'h2' }) => {
         <Title>Let’s make it move</Title>
       </motion.div>
       <form onSubmit={submit}>
+        {liked && (
+          <div className="wide liked">
+            <ResponsiveImage src={liked.src} alt="" boxRatio={1.4} boxWidths={[[null, 24]]} loading="eager" referrerPolicy="no-referrer" />
+            <p>You want something like<strong>{liked.title}</strong>{liked.kind}</p>
+            <button type="button" onClick={() => setLiked(null)}>Remove</button>
+          </div>
+        )}
         <fieldset>
           <legend>What do you need?</legend>
           <div className="needs">

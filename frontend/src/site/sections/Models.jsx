@@ -1,71 +1,154 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { useInView, useReducedMotion } from 'framer-motion';
 import ResponsiveImage from '../../components/ResponsiveImage';
-import { variantPath } from '../../utils/imageWidths';
 import { models } from '../data';
+import EnquireLink from '../EnquireLink';
 import { useViewer } from '../Viewer';
 
-const ZOOM = 2.6;
 const clamp = (v) => Math.min(1, Math.max(0, v));
 
 const Models = () => {
-  const [index, setIndex] = useState(1);
-  const [spot, setSpot] = useState([0.16, 0.36]);
-  const sheet = useRef(null);
+  const stage = useRef(null);
+  const host = useRef(null);
+  const live = useRef(null);
+  const drag = useRef(null);
+  const still = useReducedMotion();
+  const [index, setIndex] = useState(2);
+  const [split, setSplit] = useState(0.5);
+  const [moving, setMoving] = useState(!still);
+  const [shown, setShown] = useState(null); // the model now on screen
+  const [state, setState] = useState('waiting'); // waiting, loading, ready or failed
+  const near = useInView(stage, { once: true, margin: '400px 0px' });
+  const visible = useInView(stage, { amount: 0.25 });
   const open = useViewer();
   const model = models[index];
 
-  const follow = (e) => {
-    const box = sheet.current.getBoundingClientRect();
-    setSpot([clamp((e.clientX - box.left) / box.width), clamp((e.clientY - box.top) / box.height)]);
+  // The 3D code and the models are only fetched when a visitor gets close
+  useEffect(() => {
+    if (!near) return;
+    let active = true;
+    setState('loading');
+    const start = async () => {
+      if (!live.current) {
+        const { createLive } = await import('../editor/live');
+        if (!active) return;
+        live.current = createLive(host.current);
+      }
+      const done = await live.current.show(model);
+      if (!active || !done) return;
+      setShown(model);
+      setState('ready');
+    };
+    start().catch(() => active && setState('failed'));
+    return () => { active = false; };
+  }, [near, model]);
+
+  useEffect(() => () => {
+    live.current?.dispose();
+    live.current = null;
+  }, []);
+
+  useEffect(() => { live.current?.setSplit(split); }, [split, state]);
+  useEffect(() => { live.current?.setMoving(moving); }, [moving, state]);
+  useEffect(() => { live.current?.setActive(visible); }, [visible, state]);
+
+  const animated = shown?.src === model.src && shown.kind.startsWith('Animated');
+
+  // Dragging the picture turns the model
+  const onPointerDown = (e) => {
+    if (e.button || state === 'failed' || !shown) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    drag.current = { x: e.clientX, y: e.clientY, t: e.timeStamp, speed: 0 };
+    live.current.fling(0);
+    if (!animated) setMoving(false);
+  };
+  const onPointerMove = (e) => {
+    const d = drag.current;
+    if (!d) return;
+    const dx = (e.clientX - d.x) * 0.009;
+    live.current.turn(dx, (e.clientY - d.y) * 0.005);
+    drag.current = { x: e.clientX, y: e.clientY, t: e.timeStamp, speed: dx / Math.max(0.008, (e.timeStamp - d.t) / 1000) };
+  };
+  const onPointerUp = (e) => {
+    const d = drag.current;
+    drag.current = null;
+    if (d && !still && e.timeStamp - d.t < 60) live.current.fling(d.speed * 0.6);
+  };
+  const onKeyDown = (e) => {
+    const by = { ArrowLeft: [-0.15, 0], ArrowRight: [0.15, 0], ArrowUp: [0, 0.08], ArrowDown: [0, -0.08] }[e.key];
+    if (!by || !shown) return;
+    e.preventDefault();
+    if (!animated) setMoving(false);
+    live.current.turn(...by);
   };
 
-  const onKeyDown = (e) => {
-    const by = { ArrowLeft: [-0.04, 0], ArrowRight: [0.04, 0], ArrowUp: [0, -0.04], ArrowDown: [0, 0.04] }[e.key];
-    if (!by) return;
+  // Dragging the line wipes between the finished surface and the wireframe
+  const wipe = (e) => {
+    const box = stage.current.getBoundingClientRect();
+    setSplit(clamp((e.clientX - box.left) / box.width));
+  };
+  const onSplitKey = (e) => {
+    const to = { ArrowLeft: split - 0.05, ArrowRight: split + 0.05, Home: 0, End: 1 }[e.key];
+    if (to === undefined) return;
     e.preventDefault();
-    setSpot(([x, y]) => [clamp(x + by[0]), clamp(y + by[1])]);
+    setSplit(clamp(to));
   };
 
   return (
     <section className="models">
       <div className="models-head">
         <h2>Look into the mesh</h2>
-        <p>Move the glass over a model to compare the wireframe with the finished surface.</p>
+        <p>Drag a model to turn it. Move the line to see how it is built.</p>
       </div>
-      <div className="sheet-wrap">
+
+      <div className="live" ref={stage} data-state={shown ? 'ready' : state}>
         <div
-          className="sheet"
-          ref={sheet}
-          style={{ '--ratio': model.ratio, '--x': spot[0], '--y': spot[1], '--zoom': ZOOM }}
-          tabIndex={0}
+          className="live-view"
+          ref={host}
           role="application"
-          aria-label={`${model.title} model sheet. Use the arrow keys to move the magnifying glass.`}
-          onPointerMove={follow}
-          onPointerDown={follow}
+          tabIndex={0}
+          aria-label={`${model.title}, a 3D model. Use the arrow keys to turn it.`}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerUp}
           onKeyDown={onKeyDown}
-        >
-          <ResponsiveImage
-            key={model.src}
-            src={model.src}
-            alt={`${model.title}: 3D model shown as wireframe and finished render`}
-            boxRatio={model.ratio}
-            boxWidths={[['(min-width: 800px)', 65], [null, 95]]}
-            draggable={false}
-          />
-          <span className="glass" aria-hidden="true">
-            <span style={{ backgroundImage: `url("${encodeURI(variantPath(model.src, 1920))}")` }} />
-          </span>
-        </div>
+        />
+        {(!shown || state === 'failed') && (
+          <ResponsiveImage src={model.src} alt={`${model.title}: 3D model shown as wireframe and finished render`} boxRatio={model.ratio} boxWidths={[[null, 80]]} className="live-sheet" />
+        )}
+        {shown && state !== 'failed' && (
+          <span
+            className="live-split"
+            role="slider"
+            tabIndex={0}
+            aria-label="Wireframe line"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(split * 100)}
+            aria-valuetext={`${Math.round(split * 100)}% finished, ${Math.round((1 - split) * 100)}% wireframe`}
+            style={{ left: `${split * 100}%` }}
+            onPointerDown={(e) => e.currentTarget.setPointerCapture(e.pointerId)}
+            onPointerMove={(e) => e.currentTarget.hasPointerCapture(e.pointerId) && wipe(e)}
+            onKeyDown={onSplitKey}
+          ><i /></span>
+        )}
+        {state === 'loading' && <p className="live-note" role="status">Loading {model.title}</p>}
       </div>
+
       <div className="models-pick" role="group" aria-label="Choose a model">
         {models.map((m, i) => (
-          <button key={m.src} type="button" aria-pressed={i === index} onClick={() => setIndex(i)}>
+          <button key={m.src} type="button" aria-pressed={i === index} onClick={() => { setIndex(i); setMoving(!still); }}>
             <ResponsiveImage src={m.src} alt="" boxRatio={1.4} boxWidths={[[null, 18]]} />
             {m.title}
           </button>
         ))}
       </div>
-      <button type="button" className="btn" onClick={() => open(model, models)}>Open {model.title} in the 3D editor</button>
+      <div className="row models-actions">
+        {shown && state !== 'failed' && <button type="button" className="btn quiet" onClick={() => setMoving(!moving)}>{moving ? 'Pause' : 'Play'}</button>}
+        <button type="button" className="btn" onClick={() => open(model, models)}>Open in the 3D editor</button>
+        <EnquireLink item={model} className="btn quiet" />
+      </div>
     </section>
   );
 };

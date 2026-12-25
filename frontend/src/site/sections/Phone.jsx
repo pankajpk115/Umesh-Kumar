@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useInView, useReducedMotion } from 'framer-motion';
 import ResponsiveImage from '../../components/ResponsiveImage';
 import { contact, reels } from '../data';
+import { useSmallScreen } from '../useSmallScreen';
 import { useViewer } from '../Viewer';
 
 /**
@@ -71,6 +72,8 @@ const Phone = () => {
   const allowed = usePlaybackAllowed();
   const inView = useInView(handset, { amount: 0.6 });
   const open = useViewer();
+  // On a real phone the reels move sideways, so swiping up still scrolls the page
+  const sideways = useSmallScreen();
 
   // Wait for the swipe to finish before loading a player
   useEffect(() => {
@@ -81,12 +84,14 @@ const Phone = () => {
   const playing = wanted && allowed && inView;
 
   const onScroll = () => {
-    const { scrollTop, clientHeight } = screen.current;
-    setIndex(Math.min(reels.length - 1, Math.max(0, Math.round(scrollTop / clientHeight))));
+    const { scrollTop, scrollLeft, clientHeight, clientWidth } = screen.current;
+    const at = sideways ? scrollLeft / clientWidth : scrollTop / clientHeight;
+    setIndex(Math.min(reels.length - 1, Math.max(0, Math.round(at))));
   };
 
   const go = (i) => {
-    screen.current.scrollTo({ top: i * screen.current.clientHeight, behavior: still ? 'auto' : 'smooth' });
+    const { clientHeight, clientWidth } = screen.current;
+    screen.current.scrollTo({ [sideways ? 'left' : 'top']: i * (sideways ? clientWidth : clientHeight), behavior: still ? 'auto' : 'smooth' });
   };
 
   const edit = () => {
@@ -98,7 +103,7 @@ const Phone = () => {
     <section className="phone">
       <div className="phone-text">
         <h2>Reels and UGC, made for a thumb</h2>
-        <p>Swipe through reels I have edited and animated. I also make UGC videos for brands. Those are on my Instagram.</p>
+        <p>{sideways ? 'Swipe sideways' : 'Swipe'} through reels I have edited and animated. I also make UGC videos for brands. Those are on my Instagram.</p>
         <a className="btn" href={contact.links[0][1]} target="_blank" rel="noopener noreferrer">Open Instagram</a>
       </div>
       <div className="phone-mid">

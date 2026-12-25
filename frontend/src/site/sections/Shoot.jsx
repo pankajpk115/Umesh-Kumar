@@ -10,7 +10,7 @@ const Shoot = () => {
     <section className="shoot">
       <div className="shoot-head">
         <h2>People and products, in focus</h2>
-        <p>Point at a photo to pull focus. Open it to try your own edit.</p>
+        <p><span className="if-mouse">Point at a photo to pull focus. </span>Open one to try your own edit.</p>
       </div>
       <div className="focus">
         {photos.map((p) => (
