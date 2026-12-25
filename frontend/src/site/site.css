@@ -543,6 +543,7 @@ html:has(dialog[open]) { overflow: hidden; }
 
 /* Phones: swipe sideways instead of scrolling past everything */
 @media (max-width: 800px) {
+  :root { --column: 26rem; }
   .posters, .models, .shoot, .career, .tube-section, .phone { padding-block: 3.5rem; }
   .curve { padding-bottom: 3.5rem; }
   .enquiry { padding-block: 3.5rem; }
@@ -577,6 +578,17 @@ html:has(dialog[open]) { overflow: hidden; }
   .films button { flex: none; width: 78vw; }
   .shoot h3 { margin-top: 2.25rem; }
 
+  /* One left edge and one right edge: text, buttons and panels share the same column */
+  .btn:not(.play) { flex: 1 1 auto; justify-content: center; width: 100%; max-width: var(--column); margin-inline: 0; text-align: center; }
+  .row { max-width: var(--column); }
+  .row > .btn:not(.play) { width: auto; }
+  .graph { justify-self: start; max-width: var(--column); }
+  .models-actions { justify-content: flex-start; }
+  .phone-mid { justify-items: start; }
+  .phone-mid > .row { width: 100%; }
+  .handset { width: min(100%, var(--column)); }
+  .phone-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; max-width: var(--column); }
+
   .work { padding-bottom: 3.5rem; }
   .work-bar { gap: 0.6rem; }
   .work-bar > div { flex-wrap: nowrap; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); overflow-x: auto; scrollbar-width: none; }
@@ -587,6 +599,15 @@ html:has(dialog[open]) { overflow: hidden; }
   .wall-name { font-size: 0.9375rem; }
 }
 
+@media (max-width: 480px) {
+  .tube-head .btn { width: 100%; }
+  .tube-head > * { flex: 1 1 100%; }
+  .needs { display: grid; grid-template-columns: 1fr 1fr; }
+  .needs button { padding-inline: 0.4rem; text-align: center; white-space: nowrap; }
+  .phone-list button { font-size: 1rem; font-stretch: 75%; white-space: nowrap; }
+  .phone-list button:is([aria-pressed="true"], :hover) { font-stretch: 75%; }
+}
+@media (max-width: 350px) { .needs button { font-size: 0.9rem; } .phone-list button { font-size: 0.9375rem; } }
 @media (max-width: 380px) { .reel-player iframe { --shrink: 0.93; } }
 @media (max-width: 350px) { .reel-player iframe { --shrink: 0.8; } }
 
