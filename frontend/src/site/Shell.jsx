@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { ViewerProvider } from './Viewer';
 import { contact } from './data';
+import { useHead } from './useHead';
 
 const Header = () => {
   const [hidden, setHidden] = useState(false);
@@ -57,6 +58,7 @@ const Shell = () => {
   const { pathname } = useLocation();
   const main = useRef(null);
   const first = useRef(true);
+  useHead(pathname);
 
   // Start each page at the top and tell screen readers it changed
   useEffect(() => {

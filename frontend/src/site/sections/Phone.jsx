@@ -10,10 +10,14 @@ import { useViewer } from '../Viewer';
  * pressed a key somewhere on the site. Google Drive's player stays black then.
  */
 const usePlaybackAllowed = () => {
-  const [allowed, setAllowed] = useState(() => navigator.userActivation?.hasBeenActive ?? false);
+  const [allowed, setAllowed] = useState(false);
 
   useEffect(() => {
     if (allowed) return;
+    if (navigator.userActivation?.hasBeenActive) {
+      setAllowed(true);
+      return;
+    }
     const check = () => {
       if (navigator.userActivation?.hasBeenActive ?? true) setAllowed(true);
     };
