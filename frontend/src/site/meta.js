@@ -1,5 +1,5 @@
-/** The live address. Change this one line when the site moves to its own domain. */
-export const SITE = 'https://umesh-kumar-frontend.onrender.com';
+/** The live address. Previews, canonical links and the sitemap all use it. */
+export const SITE = 'https://umeshkumar.online';
 
 const PREVIEW = `${SITE}/assets/link-preview.jpg`;
 
