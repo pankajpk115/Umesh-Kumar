@@ -7,10 +7,31 @@ const Opening = () => {
   const [active, setActive] = useState(0);
   const shutters = useRef(null);
   const craft = crafts[active];
+  // Closed posters are thin strips, so a small file will do until they open
+  const [opened, setOpened] = useState([0]);
+  const [rest, setRest] = useState(false);
+  if (!opened.includes(active)) setOpened([...opened, active]);
   const navigate = useNavigate();
   const leaving = useRef(null);
 
   useEffect(() => () => clearTimeout(leaving.current), []);
+
+  // The first poster is the biggest thing on screen, so it gets the connection to
+  // itself. The strips beside it follow once it is there.
+  useEffect(() => {
+    const first = shutters.current.querySelector('img');
+    const next = () => setRest(true);
+    if (first.complete) {
+      next();
+      return;
+    }
+    const timer = setTimeout(next, 4000);
+    first.addEventListener('load', next, { once: true });
+    return () => {
+      clearTimeout(timer);
+      first.removeEventListener('load', next);
+    };
+  }, []);
 
   // A mouse has already opened the poster by pointing at it. After a tap, let
   // the poster open first, then go to its page.
@@ -56,15 +77,17 @@ const Opening = () => {
             onPointerEnter={(e) => e.pointerType === 'mouse' && setActive(i)}
             onFocus={(e) => e.target.matches(':focus-visible') && setActive(i)}
           >
-            <ResponsiveImage
-              src={c.poster}
-              alt={c.alt}
-              boxRatio={9 / 16}
-              boxWidths={[['(min-width: 800px)', 40], [null, 75]]}
-              loading="eager"
-              fetchpriority={i === 0 ? 'high' : 'auto'}
-              draggable={false}
-            />
+            {(rest || opened.includes(i)) && (
+              <ResponsiveImage
+                src={c.poster}
+                alt={c.alt}
+                boxRatio={9 / 16}
+                boxWidths={opened.includes(i) ? [['(min-width: 800px)', 40], [null, 75]] : [[null, 15]]}
+                loading="eager"
+                fetchpriority={i === 0 ? 'high' : 'low'}
+                draggable={false}
+              />
+            )}
           </Link>
         ))}
       </div>
