@@ -71,7 +71,7 @@ const Work = () => {
       ) : (
         <div className="wall">
           <AnimatePresence initial={false} mode="popLayout">
-            {shown.map((w) => (
+            {shown.map((w, i) => (
               <motion.button
                 layout
                 key={w.src}
@@ -85,10 +85,16 @@ const Work = () => {
               >
                 <span className="wall-pic">
                   <ResponsiveImage
-                    src={w.src}
+                    // Google Drive sends its covers at the size asked for; the wall needs less than the viewer
+                    src={w.src.replace('sz=w1280', 'sz=w800')}
                     alt=""
                     boxRatio={w.ratio}
-                    boxWidths={[['(min-width: 800px)', Math.min(100, Math.round(w.ratio * 26))], [null, Math.min(100, Math.round(w.ratio * 70))]]}
+                    // Phones show two columns, each 44% wide. Asking for a little less picks the 480px
+                    // file, which is still sharp there, instead of one twice as wide.
+                    boxWidths={[['(min-width: 801px)', Math.min(100, Math.round(w.ratio * 26))], [null, 37]]}
+                    // The first pictures are on screen at once, so the rest wait behind them
+                    loading={i < 2 ? 'eager' : 'lazy'}
+                    fetchpriority={i < 2 ? 'high' : 'low'}
                     referrerPolicy="no-referrer"
                   />
                 </span>
