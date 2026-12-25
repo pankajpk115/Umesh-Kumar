@@ -93,7 +93,7 @@ section p { max-width: 46ch; text-wrap: pretty; }
 .head[data-top="true"] nav { background: var(--ink); color: #fff; }
 .head[data-hidden="true"]:not(:focus-within) { transform: translateY(-100%); }
 .head a { text-decoration: none; padding: 0.6rem 0; }
-.head-name { font: 750 1.2rem "Anybody", sans-serif; font-stretch: 112%; }
+.head-name { white-space: nowrap; font: 750 clamp(1.05rem, 4.6vw, 1.2rem) "Anybody", sans-serif; font-stretch: 112%; }
 .head nav { display: flex; gap: 1.5rem; font-weight: 600; padding: 0 1.15rem; margin-right: -1.15rem; border-radius: 0.5rem; }
 .head nav a:hover, .head nav a.active { text-decoration: underline 2px; text-underline-offset: 0.35em; }
 
@@ -107,7 +107,7 @@ section p { max-width: 46ch; text-wrap: pretty; }
 }
 .foot-mail { overflow-wrap: anywhere; font: 700 clamp(1.2rem, 2.2vw, 2rem) "Anybody", sans-serif; }
 .foot p { margin-top: 0.75rem; color: #bdbdbd; }
-.foot li a { display: inline-block; padding: 0.35rem 0; }
+.foot li a { display: inline-block; padding: 0.6rem 0; }
 
 /* Opening: four posters as shutters */
 .open {
@@ -211,7 +211,7 @@ section p { max-width: 46ch; text-wrap: pretty; }
 .presets button[aria-pressed="true"] { background: var(--ink); color: var(--logo); }
 .presets svg { height: 3.6rem; width: 100%; margin-bottom: 0.4rem; overflow: visible; }
 .presets path { fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; }
-.graph { position: relative; aspect-ratio: 1; background: var(--ink); border-radius: 0.75rem; padding: 0; touch-action: none; }
+.graph { position: relative; aspect-ratio: 1; background: var(--ink); border-radius: 0.75rem; padding: 0; }
 .graph svg { width: 100%; height: 100%; overflow: visible; }
 .graph :is(line, path) { fill: none; vector-effect: non-scaling-stroke; }
 .graph .guide { stroke: #4a4a4a; stroke-width: 1; }
@@ -380,7 +380,8 @@ section p { max-width: 46ch; text-wrap: pretty; }
 .screen button:focus-visible { outline-offset: -6px; }
 .screen img { width: 100%; height: 100%; object-fit: cover; }
 .phone-mid { display: grid; justify-items: center; gap: 1rem; }
-.handset .play { inset: 50% auto auto 50%; translate: -50% -50%; white-space: nowrap; }
+/* Touches pass through to the reel below, which plays on a tap and still swipes */
+.handset .play { inset: 50% auto auto 50%; translate: -50% -50%; white-space: nowrap; pointer-events: none; }
 .reel-player { position: absolute; inset: 0; opacity: 0; transition: opacity 0.5s; pointer-events: none; background: #0c0c0c; }
 .reel-player[data-ready="true"] { opacity: 1; }
 .reel-player[data-ready="true"] iframe { pointer-events: auto; } /* the player's own buttons work */
@@ -424,6 +425,7 @@ section p { max-width: 46ch; text-wrap: pretty; }
   background-repeat: no-repeat;
   filter: drop-shadow(0 0 2px rgb(0 0 0 / 0.6));
 }
+@media not all and (hover: hover) { .if-mouse { display: none; } }
 @media (hover: hover) {
   .focus:hover button:not(:hover) img { filter: blur(7px); transform: scale(1.03); }
   .focus button:hover::after { opacity: 1; scale: 1; }
@@ -505,7 +507,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .tube-device { display: none; }
   .tube-page { min-height: 0; }
   /* A short feed on phones; the chips and search still show everything */
-  .tube-grid[data-all="true"] > li:nth-child(n + 6) { display: none; }
+  .tube-grid[data-all="true"] > li:nth-child(n + 4) { display: none; }
   .open { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; min-height: 36rem; }
   .shutters { grid-row: 1; width: 100%; max-width: none; --slim: 2.75rem; }
   .shutter img { height: auto; width: calc(100vw - 8rem); min-height: 100%; object-fit: cover; }
@@ -515,36 +517,82 @@ html:has(dialog[open]) { overflow: hidden; }
   .head[data-top="true"] { background: var(--ink); color: #fff; }
   .open { padding-top: var(--head); }
 
-  .reel-sticky { grid-template-rows: auto auto minmax(0, 1fr); gap: 1.25rem; padding-top: 1.75rem; padding-bottom: 1.5rem; }
-  .reel-top { flex-direction: column; gap: 0.25rem; }
-  .reel-top p { text-align: left; }
-  .monitor { height: auto; width: calc(100% + var(--pad) * 2); max-width: none; }
-  .monitor .btn.play { left: 0.75rem; bottom: 0.75rem; }
-  .track { height: auto; }
 
   .curve-desk, .posters, .phone { grid-template-columns: minmax(0, 1fr); }
-  .graph { width: 100%; max-width: 24rem; justify-self: center; }
-  .presets button { width: calc(50% - 0.3rem); }
-  .deck { height: 118vw; min-height: 0; margin-right: 2rem; }
+  .graph { width: 100%; max-width: 20rem; justify-self: center; }
+  .presets { flex-wrap: nowrap; gap: 0.4rem; }
+  .presets button { flex: 1; width: auto; min-width: 0; padding: 0.4rem 0.35rem; font-size: 0.875rem; text-align: center; }
+  .presets svg { height: 2.6rem; }
+  .deck { height: 104vw; min-height: 0; margin-right: 2rem; }
+  .posters-text li button { min-height: 2.75rem; }
   .sheet-wrap { height: auto; }
   .sheet { height: auto; width: 100%; }
-  .models-pick { justify-content: flex-start; }
-  .handset { width: min(20rem, 78vw); }
+  .models-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem 0.6rem; }
+  .models-pick button { width: auto; }
+  .handset { width: min(23rem, 100vw - var(--pad) * 2); }
   .phone-list { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
   .phone-list button { font-stretch: 95%; }
   .phone-list button:is([aria-pressed="true"], :hover) { font-stretch: 95%; }
-  .focus button { flex-basis: calc(var(--ratio) * 52vw); }
-  .films button { flex-basis: 100%; }
   .layers { --names: 0px; }
   .layer > button { grid-template-columns: 1fr; gap: 0.75rem; }
   .layer-lane { height: 1.5rem; }
   .enquiry form { grid-template-columns: 1fr; }
   .names { grid-template-columns: 1fr; }
   .names-view { display: none; }
-  .wall button { flex-basis: calc(var(--ratio) * 13rem); }
   .foot { grid-template-columns: 1fr 1fr; }
   .foot > div { grid-column: 1 / -1; }
 }
+
+@media (max-width: 360px) { .head nav { gap: 0.9rem; padding-inline: 0.5rem; margin-right: -0.5rem; } }
+
+/* Phones: swipe sideways instead of scrolling past everything */
+@media (max-width: 800px) {
+  .posters, .models, .shoot, .career, .tube-section, .phone { padding-block: 3.5rem; }
+  .curve { padding-bottom: 3.5rem; }
+  .enquiry { padding-block: 3.5rem; }
+  main > .enquiry:first-child { padding-top: 6rem; }
+
+  .swipe, .focus, .films {
+    display: flex; flex-wrap: nowrap; gap: 0.75rem;
+    margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad);
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: none;
+  }
+  .swipe::-webkit-scrollbar, .focus::-webkit-scrollbar, .films::-webkit-scrollbar, .work-bar > div::-webkit-scrollbar { display: none; }
+  .swipe > *, .focus > *, .films > * { flex: none; scroll-snap-align: start; }
+
+  .reel-swipe { padding: 3rem var(--pad) 2.75rem; background: var(--ink); color: #fff; }
+  .reel-swipe h2 { margin-bottom: 1.25rem; }
+  .swipe > li { width: min(86vw, 30rem); }
+  .swipe button { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 0.5rem; }
+  .swipe img { width: 100%; height: 100%; object-fit: cover; }
+  .swipe .btn.play { left: 0.75rem; bottom: 0.75rem; }
+  .swipe p { display: grid; margin-top: 0.75rem; color: #c9c9c9; }
+  .swipe strong { color: #fff; font: 700 1.3rem/1.2 "Anybody", sans-serif; font-stretch: 110%; }
+  .reel-swipe .track { height: 3.5rem; margin-top: 1.5rem; touch-action: auto; }
+  .reel-swipe .playhead { transition: left 0.12s linear; }
+
+  .screen { display: flex; overflow: auto hidden; scroll-snap-type: x mandatory; overscroll-behavior: auto; overscroll-behavior-x: contain; }
+  .slide { flex: 0 0 100%; }
+  /* The phone is nearly as wide as Google's player needs (320px), so shrink the
+     player only as far as each screen requires. That keeps its buttons big. */
+  .reel-player iframe { --shrink: 1; width: calc(100% / var(--shrink)); height: calc(100% / var(--shrink)); transform: scale(var(--shrink)); }
+
+  .focus button { flex: none; height: 21rem; width: auto; max-width: 86vw; }
+  .films button { flex: none; width: 78vw; }
+  .shoot h3 { margin-top: 2.25rem; }
+
+  .work { padding-bottom: 3.5rem; }
+  .work-bar { gap: 0.6rem; }
+  .work-bar > div { flex-wrap: nowrap; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); overflow-x: auto; scrollbar-width: none; }
+  .work-bar button { flex: none; }
+  .wall { display: block; columns: 2; column-gap: 0.75rem; }
+  .wall::after { display: none; }
+  .wall button { display: block; width: 100%; max-width: none; margin-bottom: 1.1rem; break-inside: avoid; }
+  .wall-name { font-size: 0.9375rem; }
+}
+
+@media (max-width: 380px) { .reel-player iframe { --shrink: 0.93; } }
+@media (max-width: 350px) { .reel-player iframe { --shrink: 0.8; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

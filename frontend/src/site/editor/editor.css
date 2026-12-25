@@ -176,6 +176,7 @@
   .tools { flex-direction: row; border: 0; border-bottom: 1px solid var(--line); padding: 0.25rem 0.4rem; }
   .tool { flex: 1; width: auto; }
   .mini { min-height: 2.6rem; }
+  .field { font-size: 1rem; } /* smaller text makes iPhones zoom in */
   .mini.icon { width: 2.6rem; }
   .side { border: 0; }
   .presets-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 5rem; overflow-x: auto; padding: 3px 3px 0.4rem; }

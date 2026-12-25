@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import ResponsiveImage from '../../components/ResponsiveImage';
 import { reel } from '../data';
+import { useSmallScreen } from '../useSmallScreen';
 import { useViewer } from '../Viewer';
 
 const count = reel.length;
@@ -26,7 +27,7 @@ const Frame = ({ item, index, position, plain }) => {
 };
 
 /** Scrolling moves the playhead. The timeline below can also be clicked or dragged. */
-const Reel = () => {
+const ScrollReel = () => {
   const section = useRef(null);
   const track = useRef(null);
   const [index, setIndex] = useState(0);
@@ -98,5 +99,49 @@ const Reel = () => {
     </section>
   );
 };
+
+/** On phones: swipe sideways through the films. The timeline follows along. */
+const SwipeReel = () => {
+  const strip = useRef(null);
+  const [at, setAt] = useState(0); // 0 to 1 along the strip
+  const open = useViewer();
+  const index = Math.round(at * (count - 1));
+
+  const onScroll = () => {
+    const { scrollLeft, scrollWidth, clientWidth } = strip.current;
+    setAt(Math.min(1, Math.max(0, scrollLeft / (scrollWidth - clientWidth))));
+  };
+  const go = (i) => {
+    const { scrollWidth, clientWidth } = strip.current;
+    strip.current.scrollTo({ left: (i / (count - 1)) * (scrollWidth - clientWidth), behavior: 'smooth' });
+  };
+
+  return (
+    <section className="reel-swipe" aria-label="Selected films">
+      <h2>Selected films</h2>
+      <ul className="swipe" ref={strip} onScroll={onScroll}>
+        {reel.map((r) => (
+          <li key={r.src}>
+            <button type="button" onClick={() => open(r, reel)} aria-label={`Play ${r.title}`}>
+              <ResponsiveImage src={r.src} alt="" boxRatio={16 / 9} boxWidths={[[null, 86]]} />
+              <span className="btn play" aria-hidden="true">Play film</span>
+            </button>
+            <p><strong>{r.title}</strong>{r.kind}</p>
+          </li>
+        ))}
+      </ul>
+      <div className="track">
+        {reel.map((r, i) => (
+          <button key={r.src} type="button" className="clip" aria-label={`Go to ${r.title}`} aria-current={i === index} onClick={() => go(i)}>
+            <ResponsiveImage src={r.src} alt="" boxRatio={16 / 9} boxWidths={[[null, 24]]} />
+          </button>
+        ))}
+        <span className="playhead" style={{ left: `${((at * (count - 1) + 0.5) / count) * 100}%` }} aria-hidden="true" />
+      </div>
+    </section>
+  );
+};
+
+const Reel = () => (useSmallScreen() ? <SwipeReel /> : <ScrollReel />);
 
 export default Reel;
