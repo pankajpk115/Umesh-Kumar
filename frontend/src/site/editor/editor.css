@@ -11,6 +11,8 @@
 .viewer-bar p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.7rem; min-width: 0; max-width: none; }
 .viewer-bar p strong { font: 700 1.1rem "Anybody", sans-serif; font-stretch: 108%; }
 .viewer-bar p span { color: var(--soft); }
+.viewer-mid { display: flex; gap: 0.75rem; }
+.viewer-bar a.mini { text-decoration: none; }
 .viewer-nav { grid-column: 3; justify-self: end; display: flex; gap: 0.4rem; }
 .viewer :focus-visible { outline: 2px solid var(--tone); outline-offset: 2px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -153,8 +155,9 @@
   .viewer-bar { grid-template-columns: 1fr auto; gap: 0.4rem 0.6rem; padding: 0.45rem 0.6rem; }
   .viewer-bar p { flex-direction: column; }
   .viewer-nav { grid-column: 2; grid-row: 1; }
-  .viewer-bar .join { grid-column: 1 / -1; }
-  .viewer-bar .join .mini { flex: 1; }
+  .viewer-mid { grid-column: 1 / -1; gap: 0.4rem; }
+  .viewer-mid > * { flex: 1 1 auto; }
+  .viewer-bar .join .mini { flex: 1; padding-inline: 0.5rem; }
   .desk, .video-desk {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) auto auto auto minmax(0, 32dvh);

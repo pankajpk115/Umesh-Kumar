@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useInView, useReducedMotion } from 'framer-motion';
 import ResponsiveImage from '../../components/ResponsiveImage';
 import { models } from '../data';
+import EnquireLink from '../EnquireLink';
 import { useViewer } from '../Viewer';
 
 const clamp = (v) => Math.min(1, Math.max(0, v));
@@ -146,6 +147,7 @@ const Models = () => {
       <div className="row models-actions">
         {shown && state !== 'failed' && <button type="button" className="btn quiet" onClick={() => setMoving(!moving)}>{moving ? 'Pause' : 'Play'}</button>}
         <button type="button" className="btn" onClick={() => open(model, models)}>Open in the 3D editor</button>
+        <EnquireLink item={model} className="btn quiet" />
       </div>
     </section>
   );

@@ -148,3 +148,6 @@ export const contact = {
     ['LinkedIn', 'https://www.linkedin.com/in/umesh-kumar-72204b1b4/'],
   ],
 };
+
+/** Short name for a piece in a link, such as "play-with-me" */
+export const slug = ({ title }) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

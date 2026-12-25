@@ -460,6 +460,12 @@ section p { max-width: 46ch; text-wrap: pretty; }
 .enquiry .status:empty { display: none; }
 .status { font-weight: 600; max-width: 60ch; }
 
+.liked { display: flex; align-items: center; gap: 1rem; padding: 0.75rem; border-radius: 0.5rem; background: #fff; }
+.liked img { width: 7rem; aspect-ratio: 1.4; object-fit: cover; border-radius: 0.3rem; }
+.liked p { display: grid; flex: 1; max-width: none; line-height: 1.35; }
+.liked strong { font: 700 1.25rem/1.25 "Anybody", sans-serif; }
+.liked button { min-height: 2.75rem; padding: 0 0.6rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+
 /* Work page */
 .work { padding: 0 var(--pad) 6rem; min-height: 100svh; }
 .work-top { margin: 0 calc(var(--pad) * -1); padding: calc(var(--head) + 3rem) var(--pad) 1.25rem; background: var(--tone); transition: background-color 0.4s; }
@@ -514,6 +520,8 @@ html:has(dialog[open]) { overflow: hidden; }
   .presets svg { height: 2.6rem; }
   .deck { height: 104vw; min-height: 0; margin-right: 2rem; }
   .posters-text li button { min-height: 2.75rem; }
+  .liked { gap: 0.75rem; }
+  .liked img { width: 5rem; }
   .live { height: min(118vw, 66svh); min-height: 21rem; margin-inline: calc(var(--pad) * -1); border-radius: 0; }
   .models-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem 0.6rem; }
   .models-pick button { width: auto; }

@@ -1,4 +1,5 @@
 import React, { Suspense, createContext, lazy, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import EnquireLink from './EnquireLink';
 
 // The editors load only when someone opens a work
 const ImageDesk = lazy(() => import('./editor/ImageDesk'));
@@ -46,6 +47,7 @@ export const ViewerProvider = ({ children }) => {
           <div className="viewer-body" style={{ '--tone': tones[kind] }}>
             <div className="viewer-bar">
               <p><strong>{item.title}</strong><span>{item.kind}</span></p>
+              <div className="viewer-mid">
               {tabs.length > 1 && (
                 <div className="join" role="group" aria-label="Open as">
                   {tabs.map((t, i) => (
@@ -53,6 +55,8 @@ export const ViewerProvider = ({ children }) => {
                   ))}
                 </div>
               )}
+              <EnquireLink item={item} className="mini" onClick={close} />
+              </div>
               <div className="viewer-nav">
                 {view.list.length > 1 && (
                   <>
