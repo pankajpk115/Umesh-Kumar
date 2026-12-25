@@ -4,7 +4,9 @@ import cors from "cors";
 const allowedOrigins = [
   "http://localhost:5173", // local dev
   "http://localhost:5000", // another local dev
-  "https://umesh-kumar-frontend.onrender.com", // your deployed frontend
+  "https://umeshkumar.online", // your own domain
+  "https://www.umeshkumar.online",
+  "https://umesh-kumar-frontend.onrender.com", // the same site on Render
   "https://umesh-kumar-backend.onrender.com"
 ];
 const corsOptions = cors({
