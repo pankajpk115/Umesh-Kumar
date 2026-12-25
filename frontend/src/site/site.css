@@ -126,7 +126,7 @@ section p { max-width: 46ch; text-wrap: pretty; }
   gap: 1.5rem;
   padding: calc(var(--head) + 1rem) clamp(1.5rem, 3vw, 3rem) clamp(2rem, 5vh, 4rem) var(--pad);
 }
-.open h1 { font-size: clamp(3.5rem, min(8vw, 17svh), 9.5rem); font-weight: 800; line-height: 0.9; letter-spacing: -0.035em; }
+.open h1 { font-size: clamp(3.5rem, min(7.55vw, 17svh), 9.5rem); font-weight: 800; line-height: 0.9; letter-spacing: -0.035em; }
 .open h1 span { display: block; overflow: hidden; padding-bottom: 0.06em; }
 .open h1 b { display: block; font-weight: inherit; animation: stretch-in 1s var(--ease) backwards; }
 .open h1 span + span b { animation-delay: 0.1s; }
