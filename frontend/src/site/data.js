@@ -4,47 +4,36 @@ const ratioOf = (src) => {
   const size = images[src];
   return size ? size[0] / size[1] : 16 / 9;
 };
-const drive = (id) => `https://drive.google.com/file/d/${id}/preview`;
 
 /** Short name for a piece in a link or a file, such as "play-with-me" */
 export const slug = ({ title }) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-// Every film has a small copy on our own storage, named after its title. If a copy
-// cannot be loaded, the film plays from Google Drive instead.
-const MEDIA = import.meta.env.VITE_MEDIA_URL || 'https://media.umeshkumar.online';
-const copy = (title) => `${MEDIA}/${slug({ title })}.mp4`;
+// Every film is a small MP4 on our own storage, named after its title: the reel
+// "Quantum dots" is quantum-dots.mp4. Upload the file there before adding a film here.
+export const MEDIA = import.meta.env.VITE_MEDIA_URL || 'https://media.umeshkumar.online';
 
-const film = (type, kind, title, src, id) => ({ type, kind, title, src, embed: drive(id), video: copy(title), ratio: ratioOf(src) });
+const film = (type, kind, title, src) => ({ type, kind, title, src, video: `${MEDIA}/${slug({ title })}.mp4`, ratio: ratioOf(src) });
 const still = (type, kind, title, src) => ({ type, kind, title, src, ratio: ratioOf(src) });
-// Shoots without a designed cover use the frame Google Drive makes for them
-const shoot = (title, id, ratio) => ({
-  type: 'camera',
-  kind: 'Product film',
-  title,
-  src: `https://drive.google.com/thumbnail?id=${id}&sz=w1280`,
-  embed: drive(id),
-  video: copy(title),
-  ratio,
-});
+const shoot = (title) => film('camera', 'Product film', title, `/camera-handling/films/${slug({ title })}.jpg`);
 
 // The films at the top of the home page, in the order they play
 export const reel = [
-  film('motion', 'Motion graphics', 'Marlboro: surrogate advertising', '/motion/marlboro.png', '1RyPFw9bLQ_xk887YvUIUgfwG9wMrIvwo'),
-  film('motion', 'Motion graphics', 'Mahakaal Temple', '/motion/shiv_mandir.png', '1imcsTtWMXvIiLwgYKdA9Y8jFbezM7Nmg'),
-  film('motion', 'Channel intro', 'Soul Miracle', '/motion/soul_miracle.png', '1_1rjkp80KLlcWGNqAmHuP1aJvJtlHu6t'),
-  film('motion', 'Logo animation', 'Content Studio intro', '/motion/CS_intro.png', '16_ZK4vUAAfTHweFuzMU0uzuwXCuX874v'),
-  film('3d', '3D product film', 'Kiwi watch', '/3D/3dThumbnails/Kiwi.png', '1NTHpzdMmApAV5tCBYQhK7ApKcKmnmHZ6'),
-  film('motion', 'Motion graphics', 'Content Studio podcasts', '/motion/cs_podcasts.png', '1aFCrvVCToGs9QF-uymIjvQjsQBwq1DpP'),
-  film('motion', 'Motion graphics', '100 Solutions', '/motion/hundred_solutions.png', '1RhGT4GHG4rqAGKhTjR7ZceAUwEnLJ4cR'),
+  film('motion', 'Motion graphics', 'Marlboro: surrogate advertising', '/motion/marlboro.png'),
+  film('motion', 'Motion graphics', 'Mahakaal Temple', '/motion/shiv_mandir.png'),
+  film('motion', 'Channel intro', 'Soul Miracle', '/motion/soul_miracle.png'),
+  film('motion', 'Logo animation', 'Content Studio intro', '/motion/CS_intro.png'),
+  film('3d', '3D product film', 'Kiwi watch', '/3D/3dThumbnails/Kiwi.png'),
+  film('motion', 'Motion graphics', 'Content Studio podcasts', '/motion/cs_podcasts.png'),
+  film('motion', 'Motion graphics', '100 Solutions', '/motion/hundred_solutions.png'),
 ];
 const [marlboro, mahakaal, soulMiracle, studioIntro, kiwi, podcasts, solutions] = reel;
 
 const animations = [
-  film('3d', '3D animation', 'PUBG emote', '/3D/3dThumbnails/Pubg.png', '18rH4kLPP5T7o-9_7huONE8j5xZp7OhAi'),
-  film('3d', '3D animation', 'Lord Ram', '/3D/3dThumbnails/Ram.png', '1S1O2iWjDu9dwcFlxetBqMCS4UXI2mNqL'),
-  film('3d', '3D animation', 'Weight lifting', '/3D/3dThumbnails/Weight_lifting.png', '1AXV0_gXNAFs8Y8jEGcchSKWajEOkXciF'),
-  film('3d', '3D animation', 'Tom got dumped', '/3D/3dThumbnails/tom.png', '14VRI7cqIdnCBXC0YL8zIeuR4V6DYL1xh'),
-  film('3d', '3D animation', 'Shiva', '/3D/3dThumbnails/Shiva.png', '1SVMzDaGvjmUdn3r-n7RY0WBiyWcSebji'),
+  film('3d', '3D animation', 'PUBG emote', '/3D/3dThumbnails/Pubg.png'),
+  film('3d', '3D animation', 'Lord Ram', '/3D/3dThumbnails/Ram.png'),
+  film('3d', '3D animation', 'Weight lifting', '/3D/3dThumbnails/Weight_lifting.png'),
+  film('3d', '3D animation', 'Tom got dumped', '/3D/3dThumbnails/tom.png'),
+  film('3d', '3D animation', 'Shiva', '/3D/3dThumbnails/Shiva.png'),
 ];
 const [pubg, ram, weights, tom, shiva] = animations;
 
@@ -52,15 +41,15 @@ const [pubg, ram, weights, tom, shiva] = animations;
 export const channel = [soulMiracle, weights, kiwi, mahakaal];
 
 export const reels = [
-  film('motion', 'Reel', 'Mahabharat secrets', '/motion/mahabharat.png', '1rTrGKfdEwzELAfiLFiE4m2QEtu392zzF'),
+  film('motion', 'Reel', 'Mahabharat secrets', '/motion/mahabharat.png'),
   // filmRatio: only needed when the film has another shape than its cover
-  { ...film('motion', 'Reel', '2D character motion', '/motion/2d_character_animation.png', '16hY-pNNDvFwDb8sewwf8Lz52sDHky1p5'), filmRatio: 0.77 },
-  film('motion', 'Reel', 'Ghar ka khana', '/motion/ghar_ka_khana.png', '1KdVHB1y21k-TNfeTlmtK7XNbirinlyKH'),
-  film('motion', 'Reel', 'Quantum dots', '/motion/Quantum_dots.png', '1gqx5fNzRvW4T--_mfPRUX_BVzpW8mLvZ'),
-  film('motion', 'Reel', 'Fitoja app', '/motion/FITOJA_app.png', '1FHVaar5inmGt_RXEDoO8xO6XkOdfTCrL'),
-  film('motion', 'Reel', 'Y-Gut IBS sachets', '/motion/y-gut.png', '1nDUg2vwR21B5elj_-l6LmOtRzfbiCN6Z'),
-  film('motion', 'Reel', 'Spirulina', '/motion/spirulina_2.png', '1Gpa8evobQLhORGJJmY7YWJrPibMvXRr_'),
-  film('motion', 'Reel', 'Gallbladder stone', '/motion/Gallbladder_stone.png', '1lrf77kj5CxOSk0nRNwphxbbPuye-pdeE'),
+  { ...film('motion', 'Reel', '2D character motion', '/motion/2d_character_animation.png'), filmRatio: 0.77 },
+  film('motion', 'Reel', 'Ghar ka khana', '/motion/ghar_ka_khana.png'),
+  film('motion', 'Reel', 'Quantum dots', '/motion/Quantum_dots.png'),
+  film('motion', 'Reel', 'Fitoja app', '/motion/FITOJA_app.png'),
+  film('motion', 'Reel', 'Y-Gut IBS sachets', '/motion/y-gut.png'),
+  film('motion', 'Reel', 'Spirulina', '/motion/spirulina_2.png'),
+  film('motion', 'Reel', 'Gallbladder stone', '/motion/Gallbladder_stone.png'),
 ];
 
 export const posters = [
@@ -85,10 +74,11 @@ const banners = [
   still('design', 'Channel cover', 'Kheraj Beniwal', '/graphic/banner/Kheraj_beniwal_2.jpg'),
 ];
 
+// The 3D files are on our own storage too; model-originals/ keeps a copy of each.
 // `model` is the real 3D file the editor opens; `floats` keeps it off the floor, `turn` faces it forward,
 // `follow` keeps one that runs around in the middle,
 // `backdrop` is the colour behind it on the home page, taken from its sheet
-const model = (title, src, file, faces, more) => ({ ...still('3d', '3D model', title, src), model: `/models/${file}.glb`, faces, ...more });
+const model = (title, src, file, faces, more) => ({ ...still('3d', '3D model', title, src), model: `${MEDIA}/${file}.glb`, faces, ...more });
 
 export const models = [
   model('M416', '/3D/3dModeling/M416.jpg', 'm416', 18171, { backdrop: '#c3cad1', floats: true }),
@@ -111,10 +101,10 @@ export const photos = [
 ];
 
 export const shoots = [
-  shoot('Cycle rickshaw', '1bQroDG569dF_GLTePZzjuRuGOj_41B7j', 16 / 9),
-  shoot('Yogveda juice and tablets', '181oXyZ23iJ9fPoidpP24Yxz60U3LD_Gm', 1280 / 675),
-  shoot('Neem Karela and Jamun', '1XM5ufaGz2NLvfXGIAxiRZVSbR5wnt6CO', 1280 / 595),
-  shoot('Kidney care', '1jh-QbewT336BYE_ZLvHx_I2WBoprI0L-', 1280 / 595),
+  shoot('Cycle rickshaw'),
+  shoot('Yogveda juice and tablets'),
+  shoot('Neem Karela and Jamun'),
+  shoot('Kidney care'),
 ];
 
 export const allWork = [

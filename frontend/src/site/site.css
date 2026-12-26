@@ -384,14 +384,9 @@ section p { max-width: 46ch; text-wrap: pretty; }
 /* A film playing in place, over its cover */
 .film-player { position: absolute; inset: 0; overflow: hidden; opacity: 0; transition: opacity 0.5s; pointer-events: none; background: #0c0c0c; }
 .film-player[data-ready="true"] { opacity: 1; }
-.film-player[data-ready="true"] :is(iframe, video, .film-bar) { pointer-events: auto; } /* the player's own buttons work */
-.film-player :is(iframe, video) { position: relative; display: block; border: 0; clip-path: inset(var(--bar) 0); }
+.film-player[data-ready="true"] :is(video, .film-bar) { pointer-events: auto; } /* the player's own buttons work */
+.film-player video { position: relative; display: block; border: 0; clip-path: inset(var(--bar) 0); }
 .film-player video { width: 100%; height: 100%; object-fit: contain; cursor: pointer; }
-/* Google's buttons are large, so its player is drawn bigger and scaled down. Every film on the site uses this. */
-iframe.compact { width: 160%; height: 160%; max-width: none; transform: scale(0.625); transform-origin: 0 0; }
-/* In a small wide box that would still cut off the button row */
-.film-player { container-type: size; }
-@container (max-width: 340px) and (min-aspect-ratio: 1) { .film-player iframe.compact { width: 200%; height: 200%; transform: scale(0.5); } }
 .film-bar {
   position: absolute; z-index: 1; inset: auto 0 0; display: flex; align-items: center; gap: 0.15rem;
   padding: 2rem 0.5rem 0.4rem; color: #fff; background: linear-gradient(transparent, rgb(0 0 0 / 0.65)); transition: opacity 0.3s;
@@ -420,6 +415,8 @@ iframe.compact { width: 160%; height: 160%; max-width: none; transform: scale(0.
 }
 .film-player i[data-side="top"] { top: 0; --to: to bottom; }
 .film-player i[data-side="bottom"] { bottom: 0; --to: to top; }
+.film-failed { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 0.5rem; padding: 1rem; text-align: center; color: #fff; background: rgb(12 12 12 / 0.82); }
+.film-failed button { width: auto; height: auto; min-height: 2.75rem; padding: 0 0.75rem; font-weight: 650; text-decoration: underline; text-underline-offset: 0.2em; }
 .film-wait { pointer-events: none; position: absolute; left: 0; right: 0; top: 0; height: 4px; overflow: hidden; }
 .film-wait::before { content: ""; display: block; width: 40%; height: 100%; background: #fff; animation: film-wait 1.1s ease-in-out infinite alternate; }
 @keyframes film-wait { from { transform: translateX(0); } to { transform: translateX(150%); } }

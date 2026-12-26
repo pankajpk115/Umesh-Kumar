@@ -82,7 +82,6 @@ const Work = () => {
               boxRatio={(hover || shown[0]).ratio}
               boxWidths={[[null, 40]]}
               loading="eager"
-              referrerPolicy="no-referrer"
             />
           </div>
         </div>
@@ -103,8 +102,7 @@ const Work = () => {
               >
                 <span className="wall-pic">
                   <ResponsiveImage
-                    // Google Drive sends its covers at the size asked for; the wall needs less than the viewer
-                    src={w.src.replace('sz=w1280', 'sz=w800')}
+                    src={w.src}
                     alt=""
                     boxRatio={w.ratio}
                     // Phones show two columns, each 44% wide. Asking for a little less picks the 480px
@@ -113,7 +111,6 @@ const Work = () => {
                     // The first pictures are on screen at once, so the rest wait behind them
                     loading={i < 2 ? 'eager' : 'lazy'}
                     fetchpriority={i < 2 ? 'high' : 'low'}
-                    referrerPolicy="no-referrer"
                   />
                 </span>
                 <span className="wall-name">

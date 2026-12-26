@@ -41,7 +41,7 @@ const Shoot = () => {
           <div key={s.src} style={{ '--ratio': s.ratio }}>
             <div className="film-pic">
               <button type="button" onClick={() => setPlaying(s)} aria-label={`Play ${s.title}`}>
-                <img src={s.src} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+                <ResponsiveImage src={s.src} alt="" boxRatio={s.ratio} boxWidths={[['(min-width: 800px)', 48], [null, 78]]} />
                 <span className="btn play" aria-hidden="true">Play film</span>
               </button>
               {playing === s && <Player film={s} onLeave={() => setPlaying((now) => (now === s ? null : now))} />}

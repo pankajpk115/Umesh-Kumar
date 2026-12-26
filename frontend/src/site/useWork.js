@@ -1,24 +1,26 @@
 import { useEffect, useState } from 'react';
 import { apiService } from '../api/api';
 import images from '../data/images.json';
-import { allWork } from './data';
+import { MEDIA, allWork } from './data';
 
 const TYPES = { 'motion-graphic': 'motion', '3d': '3d', 'graphic-designing': 'design', 'camera-handling': 'camera' };
 const KINDS = { motion: 'Motion graphics', '3d': '3D', design: 'Graphic design', camera: 'Camera work' };
 
-const known = new Set(allWork.flatMap((w) => [w.src, w.embed]).filter(Boolean));
+const known = new Set(allWork.flatMap((w) => [w.src, w.video]).filter(Boolean));
 
 const fromApi = (item) => {
   const src = item.thumbnail || item.imgUrl;
   const type = TYPES[item.category?.toLowerCase()];
-  if (!src || !type || known.has(src) || known.has(item.embedUrl)) return null;
+  const film = item.embedUrl;
+  if (!src || !type || known.has(src) || known.has(film)) return null;
+  if (film && !film.startsWith(MEDIA)) return null; // only films from our own storage
   const size = images[src];
   return {
     type,
     kind: KINDS[type],
     title: item.title || KINDS[type],
     src,
-    embed: item.embedUrl,
+    ...(film && { video: film }),
     ratio: size ? size[0] / size[1] : 16 / 9,
   };
 };
