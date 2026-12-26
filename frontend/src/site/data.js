@@ -18,16 +18,29 @@ const shoot = (title, id, ratio) => ({
   ratio,
 });
 
+// The films at the top of the home page, in the order they play
 export const reel = [
+  film('motion', 'Motion graphics', 'Marlboro: surrogate advertising', '/motion/marlboro.png', '1RyPFw9bLQ_xk887YvUIUgfwG9wMrIvwo'),
   film('motion', 'Motion graphics', 'Mahakaal Temple', '/motion/shiv_mandir.png', '1imcsTtWMXvIiLwgYKdA9Y8jFbezM7Nmg'),
-  film('3d', '3D animation', 'PUBG emote', '/3D/3dThumbnails/Pubg.png', '18rH4kLPP5T7o-9_7huONE8j5xZp7OhAi'),
   film('motion', 'Channel intro', 'Soul Miracle', '/motion/soul_miracle.png', '1_1rjkp80KLlcWGNqAmHuP1aJvJtlHu6t'),
+  film('motion', 'Logo animation', 'Content Studio intro', '/motion/CS_intro.png', '16_ZK4vUAAfTHweFuzMU0uzuwXCuX874v'),
+  film('3d', '3D product film', 'Kiwi watch', '/3D/3dThumbnails/Kiwi.png', '1NTHpzdMmApAV5tCBYQhK7ApKcKmnmHZ6'),
+  film('motion', 'Motion graphics', 'Content Studio podcasts', '/motion/cs_podcasts.png', '1aFCrvVCToGs9QF-uymIjvQjsQBwq1DpP'),
+  film('motion', 'Motion graphics', '100 Solutions', '/motion/hundred_solutions.png', '1RhGT4GHG4rqAGKhTjR7ZceAUwEnLJ4cR'),
+];
+const [marlboro, mahakaal, soulMiracle, studioIntro, kiwi, podcasts, solutions] = reel;
+
+const animations = [
+  film('3d', '3D animation', 'PUBG emote', '/3D/3dThumbnails/Pubg.png', '18rH4kLPP5T7o-9_7huONE8j5xZp7OhAi'),
   film('3d', '3D animation', 'Lord Ram', '/3D/3dThumbnails/Ram.png', '1S1O2iWjDu9dwcFlxetBqMCS4UXI2mNqL'),
   film('3d', '3D animation', 'Weight lifting', '/3D/3dThumbnails/Weight_lifting.png', '1AXV0_gXNAFs8Y8jEGcchSKWajEOkXciF'),
-  film('3d', '3D product film', 'Kiwi watch', '/3D/3dThumbnails/Kiwi.png', '1NTHpzdMmApAV5tCBYQhK7ApKcKmnmHZ6'),
   film('3d', '3D animation', 'Tom got dumped', '/3D/3dThumbnails/tom.png', '14VRI7cqIdnCBXC0YL8zIeuR4V6DYL1xh'),
   film('3d', '3D animation', 'Shiva', '/3D/3dThumbnails/Shiva.png', '1SVMzDaGvjmUdn3r-n7RY0WBiyWcSebji'),
 ];
+const [pubg, ram, weights, tom, shiva] = animations;
+
+/** The films mixed in with the thumbnails in the YouTube section */
+export const channel = [soulMiracle, weights, kiwi, mahakaal];
 
 export const reels = [
   film('motion', 'Reel', 'Mahabharat secrets', '/motion/mahabharat.png', '1rTrGKfdEwzELAfiLFiE4m2QEtu392zzF'),
@@ -95,18 +108,13 @@ export const shoots = [
   shoot('Kidney care', '1jh-QbewT336BYE_ZLvHx_I2WBoprI0L-', 1280 / 595),
 ];
 
-const more = [
-  film('motion', 'Motion graphics', 'Marlboro: surrogate advertising', '/motion/marlboro.png', '1RyPFw9bLQ_xk887YvUIUgfwG9wMrIvwo'),
-  film('motion', 'Logo animation', 'Content Studio intro', '/motion/CS_intro.png', '16_ZK4vUAAfTHweFuzMU0uzuwXCuX874v'),
-];
-
 export const allWork = [
-  reel[0], reels[0], posters[0], reel[1], photos[0], reels[1], reel[2], photos[1], posters[1],
-  ...shoots.slice(0, 2), reels[2], reel[3], banners[0], reels[3], photos[2], reel[4], posters[2],
-  thumbnails[0], models[0], reel[5], reels[4], photos[3], reel[6], banners[1], ...shoots.slice(2),
-  posters[3], reels[5], photos[4], thumbnails[1], reel[7], models[1], reels[6], photos[5], more[0],
+  mahakaal, reels[0], posters[0], pubg, photos[0], reels[1], soulMiracle, photos[1], posters[1],
+  ...shoots.slice(0, 2), podcasts, reels[2], ram, banners[0], reels[3], photos[2], weights, posters[2],
+  thumbnails[0], models[0], kiwi, reels[4], photos[3], tom, banners[1], ...shoots.slice(2), solutions,
+  posters[3], reels[5], photos[4], thumbnails[1], shiva, models[1], reels[6], photos[5], marlboro,
   thumbnails[2], models[2], reels[7], photos[6], banners[2], thumbnails[3], models[3], photos[7],
-  more[1], models[4], models[5], ...banners.slice(3),
+  studioIntro, models[4], models[5], ...banners.slice(3),
 ];
 
 // `poster` stars Umesh; `tone` is the main light colour in that poster

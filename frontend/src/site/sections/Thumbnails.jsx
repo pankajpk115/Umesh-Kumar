@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { LuHouse, LuMonitor, LuMoon, LuPlay, LuSearch, LuSmartphone, LuSun } from 'react-icons/lu';
 import ResponsiveImage from '../../components/ResponsiveImage';
-import { reel, thumbnails } from '../data';
+import { channel, thumbnails } from '../data';
 import { useViewer } from '../Viewer';
 
 // Full titles as they are printed on each thumbnail
@@ -13,7 +13,7 @@ const titles = [
   'Decision-making like a leader: thinking 2 steps ahead',
 ];
 const designs = thumbnails.map((t, i) => ({ ...t, title: titles[i], kind: 'Thumbnail design', group: 'Thumbnails', source: t }));
-const films = [2, 4, 5, 0].map((i) => ({ ...reel[i], group: 'Films', source: reel[i] }));
+const films = channel.map((film) => ({ ...film, group: 'Films', source: film }));
 // Mixed, the way a real feed is
 const videos = [designs[0], films[0], designs[1], films[1], designs[2], films[2], designs[3], films[3]];
 const chips = ['All', 'Thumbnails', 'Films'];

@@ -177,7 +177,9 @@ section p { max-width: 46ch; text-wrap: pretty; }
   padding: clamp(1rem, 3vh, 2rem) var(--pad);
 }
 .reel-top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
-.reel-top p { color: #c9c9c9; text-align: right; }
+.reel-top p { flex: none; color: #c9c9c9; text-align: right; }
+/* Keeps the button visible on white covers */
+.monitor .btn.play, .swipe .btn.play { border-color: var(--ink); }
 .monitor { position: relative; justify-self: center; height: 100%; max-width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
 .frame { position: absolute; inset: 0; overflow: hidden; background: #000; }
 .frame > div { height: 100%; }
