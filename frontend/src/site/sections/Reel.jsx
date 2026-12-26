@@ -3,7 +3,6 @@ import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform 
 import ResponsiveImage from '../../components/ResponsiveImage';
 import { reel } from '../data';
 import Player from '../Player';
-import { useOnScreen } from '../useOnScreen';
 import { useSmallScreen } from '../useSmallScreen';
 import { useViewer } from '../Viewer';
 
@@ -12,12 +11,11 @@ const CUT = 0.3; // how much of a clip's length the wipe takes
 
 /**
  * Plays the film on screen, right here. Once started, moving to another film
- * plays that one next, and it pauses while the section is out of view.
+ * plays that one next, until the visitor leaves the section.
  */
-const usePlayback = (box, index) => {
+const usePlayback = (index) => {
   const [wanted, setWanted] = useState(false);
   const [settled, setSettled] = useState(0); // the film the visitor stopped on
-  const inView = useOnScreen(box);
   const open = useViewer();
 
   // Wait until they stop moving before loading a player
@@ -28,7 +26,7 @@ const usePlayback = (box, index) => {
 
   return {
     wanted,
-    playing: wanted && inView && settled === index,
+    playing: wanted && settled === index,
     play: () => setWanted(true),
     stop: () => setWanted(false),
     edit: () => {
@@ -67,9 +65,8 @@ const Frame = ({ item, index, position, plain }) => {
 const ScrollReel = () => {
   const section = useRef(null);
   const track = useRef(null);
-  const monitor = useRef(null);
   const [index, setIndex] = useState(0);
-  const film = usePlayback(monitor, index);
+  const film = usePlayback(index);
   const plain = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end end'] });
   const position = useTransform(scrollYProgress, (p) => p * count);
@@ -101,7 +98,7 @@ const ScrollReel = () => {
           <p>{item.kind}</p>
           <Actions film={film} />
         </div>
-        <div className="monitor" ref={monitor}>
+        <div className="monitor">
           {reel.map((r, i) => (
             <Frame key={r.src} item={r} index={i} position={position} plain={plain} />
           ))}
@@ -110,7 +107,7 @@ const ScrollReel = () => {
               Play film
             </button>
           )}
-          {film.playing && <Player key={item.src} film={item} />}
+          {film.playing && <Player key={item.src} film={item} onLeave={film.stop} />}
         </div>
         <div
           className="track"
@@ -147,7 +144,7 @@ const SwipeReel = () => {
   const strip = useRef(null);
   const [at, setAt] = useState(0); // 0 to 1 along the strip
   const index = Math.round(at * (count - 1));
-  const film = usePlayback(strip, index);
+  const film = usePlayback(index);
   const scrubbed = useRef(null);
 
   const onScroll = () => {
@@ -179,7 +176,7 @@ const SwipeReel = () => {
                 <ResponsiveImage src={r.src} alt="" boxRatio={16 / 9} boxWidths={[[null, 86]]} />
                 {!(film.wanted && i === index) && <span className="btn play" aria-hidden="true">Play film</span>}
               </button>
-              {film.playing && i === index && <Player film={r} />}
+              {film.playing && i === index && <Player film={r} onLeave={film.stop} />}
             </div>
             <p><strong>{r.title}</strong>{r.kind}</p>
           </li>

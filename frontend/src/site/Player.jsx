@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { LuMaximize, LuPause, LuPlay, LuVolume2, LuVolumeX } from 'react-icons/lu';
-import { useOnScreen } from './useOnScreen';
+import { useLeave } from './useLeave';
 
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 let quiet = false; // a visitor who mutes one film wants the next one muted too
+const places = new Map(); // where each film was left, so it goes on from there
 
 /** The film itself, with small controls */
 const Film = ({ film, ready, onReady, onFail, onEnd }) => {
@@ -29,8 +30,10 @@ const Film = ({ film, ready, onReady, onFail, onEnd }) => {
     return () => {
       active = false;
       el.pause();
+      if (el.ended) places.delete(film.video);
+      else if (el.currentTime) places.set(film.video, el.currentTime);
     };
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     setAwake(true);
@@ -68,7 +71,10 @@ const Film = ({ film, ready, onReady, onFail, onEnd }) => {
         onPlaying={onReady}
         onPlay={() => setPaused(false)}
         onPause={() => setPaused(true)}
-        onLoadedMetadata={(e) => setLength(e.currentTarget.duration)}
+        onLoadedMetadata={(e) => {
+          setLength(e.currentTarget.duration);
+          if (places.has(film.video)) e.currentTarget.currentTime = places.get(film.video);
+        }}
         onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
         onError={onFail}
       />
@@ -99,24 +105,19 @@ const Film = ({ film, ready, onReady, onFail, onEnd }) => {
  *
  * boxRatio: only for a film wider than its box; see `bar`
  * onEnd: called when the film is over; without it the film starts again
- * onLeave: called when the film scrolls out of view, so two never play at once
+ * onLeave: called when the visitor scrolls on to something else; stop showing the player then
  */
 const Player = ({ film, boxRatio, onLeave, onEnd }) => {
   const box = useRef(null);
-  const seen = useRef(false);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
-  const onScreen = useOnScreen(box, 0.3);
   const wide = boxRatio && film.filmRatio > boxRatio;
   // A film wider than the box has black bars above and below it. They are cut
   // off, and frosted glass over the film's edge spreads its colours there.
   // This is one bar's share of the height, plus a hair so no black line is left.
   const bar = wide ? (1 - boxRatio / film.filmRatio) / 2 + 0.002 : 0;
 
-  useEffect(() => {
-    if (onScreen) seen.current = true;
-    else if (seen.current) onLeave?.();
-  }, [onScreen]); // eslint-disable-line react-hooks/exhaustive-deps
+  useLeave(box, onLeave);
 
   return (
     <>

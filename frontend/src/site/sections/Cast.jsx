@@ -4,7 +4,6 @@ import { Link } from 'react-router';
 import ResponsiveImage from '../../components/ResponsiveImage';
 import { ugc } from '../data';
 import Player from '../Player';
-import { useOnScreen } from '../useOnScreen';
 import { useSmallOrShortScreen } from '../useSmallScreen';
 import { useViewer } from '../Viewer';
 
@@ -26,7 +25,7 @@ const BEHIND = 0.5 + PEEK * SIZE - SIZE / 2; // how far from the middle that put
 const places = [-1.6, -1, -0.5, 0, 0.5, 1, 1.6];
 const spots = [0, -BEHIND, -0.54, 0, 0.54, BEHIND, 0];
 
-const Face = ({ film, i, at, strip, front, playing, onPick, onEnd }) => {
+const Face = ({ film, i, at, strip, front, playing, onPick, onLeave, onEnd }) => {
   // The last presenter stands next to the first, so there is always one on each side
   const off = useTransform(at, (p) => {
     const n = ugc.length;
@@ -51,7 +50,7 @@ const Face = ({ film, i, at, strip, front, playing, onPick, onEnd }) => {
           <ResponsiveImage src={film.src} alt="" boxRatio={9 / 16} boxWidths={[['(min-width: 801px)', 26], [null, 64]]} draggable={false} />
           {front && !playing && <span className="btn play" aria-hidden="true">Hear the pitch</span>}
         </button>
-        {playing && <Player film={film} onEnd={onEnd} />}
+        {playing && <Player film={film} onLeave={onLeave} onEnd={onEnd} />}
       </motion.div>
     </li>
   );
@@ -66,7 +65,6 @@ const Cast = () => {
   const still = useReducedMotion();
   const open = useViewer();
   const said = useInView(title, { once: true, amount: 0.6 });
-  const visible = useOnScreen(stage, 0.5);
   const [index, setIndex] = useState(0);
   const [settled, setSettled] = useState(0); // the one a visitor stopped on
   const [wanted, setWanted] = useState(false); // once started, the next in front talks too
@@ -135,8 +133,9 @@ const Cast = () => {
               at={at}
               strip={small}
               front={i === index}
-              playing={wanted && visible && i === index && i === settled}
+              playing={wanted && i === index && i === settled}
               onPick={pick}
+              onLeave={() => setWanted(false)}
               onEnd={() => (i < last ? go(i + 1) : setWanted(false))}
             />
           ))}
