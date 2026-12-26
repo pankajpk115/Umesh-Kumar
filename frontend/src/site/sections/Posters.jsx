@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import ResponsiveImage from '../../components/ResponsiveImage';
+import { altFor } from '../alts';
 import { posters } from '../data';
 import { useSmallScreen } from '../useSmallScreen';
 import { useViewer } from '../Viewer';
@@ -62,7 +63,7 @@ const Posters = () => {
             >
               <ResponsiveImage
                 src={p.src}
-                alt={depth === 0 ? `Film poster: ${p.title}` : ''}
+                alt={depth === 0 ? altFor(p) : ''}
                 boxRatio={p.ratio}
                 boxWidths={[['(min-width: 800px)', 32], [null, 70]]}
                 draggable={false}

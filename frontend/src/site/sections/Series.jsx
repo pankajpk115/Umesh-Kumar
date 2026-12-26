@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router';
 import ResponsiveImage from '../../components/ResponsiveImage';
+import { altFor } from '../alts';
 import { aiFilms } from '../data';
 import Player from '../Player';
 import { useViewer } from '../Viewer';
@@ -65,7 +66,7 @@ const Series = () => {
               <ResponsiveImage className="series-behind" src={f.src} alt="" boxRatio={f.ratio} boxWidths={[[null, 10]]} />
               <div className="series-screen" style={{ '--ratio': f.ratio }}>
                 <button type="button" onClick={() => setPlaying(true)} aria-label={`Play ${f.title}`}>
-                  <ResponsiveImage src={f.src} alt="" boxRatio={f.ratio} boxWidths={[['(min-width: 600px)', f.ratio > 1 ? 48 : 28], [null, f.ratio > 1 ? 100 : 68]]} />
+                  <ResponsiveImage src={f.src} alt={altFor(f)} boxRatio={f.ratio} boxWidths={[['(min-width: 600px)', f.ratio > 1 ? 48 : 28], [null, f.ratio > 1 ? 100 : 68]]} />
                   {!(on && playing) && <span className="btn play" aria-hidden="true">Play film</span>}
                 </button>
                 {on && playing && <Player film={f} onLeave={() => setPlaying(false)} onEnd={() => show(index + 1)} />}
@@ -81,7 +82,7 @@ const Series = () => {
           {aiFilms.map((f, i) => (
             <li key={f.src}>
               <button type="button" aria-pressed={i === index} onClick={() => show(i)} aria-label={`Play ${f.title}`}>
-                <span><ResponsiveImage src={f.src} alt="" boxRatio={1} boxWidths={[['(min-width: 600px)', 12], [null, 26]]} /></span>
+                <span><ResponsiveImage src={f.src} alt={altFor(f)} boxRatio={1} boxWidths={[['(min-width: 600px)', 12], [null, 26]]} /></span>
                 {f.short}
               </button>
             </li>

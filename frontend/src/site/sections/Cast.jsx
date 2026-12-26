@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Link } from 'react-router';
 import ResponsiveImage from '../../components/ResponsiveImage';
+import { altFor } from '../alts';
 import { ugc } from '../data';
 import Player from '../Player';
 import { useSmallOrShortScreen } from '../useSmallScreen';
@@ -47,7 +48,7 @@ const Face = ({ film, i, at, strip, front, playing, onPick, onLeave, onEnd }) =>
     <li>
       <motion.div className="face" style={{ x, scale, rotateY, filter, zIndex, visibility }} data-front={front}>
         <button type="button" tabIndex={front ? 0 : -1} onClick={() => onPick(i)} aria-label={`Play ${film.title}`}>
-          <ResponsiveImage src={film.src} alt="" boxRatio={9 / 16} boxWidths={[['(min-width: 801px)', 26], [null, 64]]} draggable={false} />
+          <ResponsiveImage src={film.src} alt={altFor(film)} boxRatio={9 / 16} boxWidths={[['(min-width: 801px)', 26], [null, 64]]} draggable={false} />
           {front && !playing && <span className="btn play" aria-hidden="true">Hear the pitch</span>}
         </button>
         {playing && <Player film={film} onLeave={onLeave} onEnd={onEnd} />}

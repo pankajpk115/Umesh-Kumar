@@ -10,7 +10,7 @@ const PREVIEW = `${SITE}/assets/link-preview.jpg`;
 export const pages = {
   '/': {
     title: 'Umesh Kumar | Motion Graphics Artist & Video Editor, Gurugram',
-    description: 'Umesh Kumar is a motion graphics artist and video editor in Gurugram, Delhi NCR. See ads, reels, posters, 3D and AI video, and start a project.',
+    description: 'Umesh Kumar is a motion graphics artist and video editor in Gurugram, working since 2021. Tools: After Effects, Premiere Pro, Photoshop, Maya and generative AI.',
   },
   '/portfolio': {
     title: 'Work: motion graphics, 3D, design and film | Umesh Kumar',

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import ResponsiveImage from '../../components/ResponsiveImage';
+import { altFor } from '../alts';
 import { contact, reels } from '../data';
 import Player from '../Player';
 import { useOnScreen } from '../useOnScreen';
@@ -63,7 +64,7 @@ const Phone = () => {
                   onClick={() => setWanted(!playing)}
                   aria-label={`${playing && i === index ? 'Stop' : 'Play'} ${r.title}`}
                 >
-                  <ResponsiveImage src={r.src} alt="" boxRatio={9 / 16} boxWidths={[['(min-width: 800px)', 25], [null, 75]]} />
+                  <ResponsiveImage src={r.src} alt={altFor(r)} boxRatio={9 / 16} boxWidths={[['(min-width: 800px)', 25], [null, 75]]} />
                 </button>
                 {playing && i === settled && i === index && <Player film={r} boxRatio={SCREEN} />}
               </div>

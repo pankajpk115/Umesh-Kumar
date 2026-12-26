@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import ResponsiveImage from '../../components/ResponsiveImage';
+import { altFor } from '../alts';
 import { reel } from '../data';
 import Player from '../Player';
 import { useSmallScreen } from '../useSmallScreen';
@@ -55,7 +56,7 @@ const Frame = ({ item, index, position, plain }) => {
   return (
     <motion.div className="frame" style={{ clipPath }}>
       <motion.div style={{ x }}>
-        <ResponsiveImage src={item.src} alt="" boxRatio={16 / 9} boxWidths={[[null, 100]]} loading={index < 2 ? 'eager' : 'lazy'} />
+        <ResponsiveImage src={item.src} alt={altFor(item)} boxRatio={16 / 9} boxWidths={[[null, 100]]} loading={index < 2 ? 'eager' : 'lazy'} />
       </motion.div>
     </motion.div>
   );
@@ -129,7 +130,7 @@ const ScrollReel = () => {
               // Keyboard only: a pointer press is already handled by the track
               onClick={(e) => e.detail === 0 && seek((i + 0.35) / count)}
             >
-              <ResponsiveImage src={r.src} alt="" boxRatio={16 / 9} boxWidths={[[null, 13]]} draggable={false} />
+              <ResponsiveImage src={r.src} alt={altFor(r)} boxRatio={16 / 9} boxWidths={[[null, 13]]} draggable={false} />
             </button>
           ))}
           <motion.span className="playhead" style={{ left: playhead }} aria-hidden="true" />
@@ -173,7 +174,7 @@ const SwipeReel = () => {
           <li key={r.src}>
             <div className="swipe-pic">
               <button type="button" onClick={() => { go(i); film.play(); }} aria-label={`Play ${r.title}`}>
-                <ResponsiveImage src={r.src} alt="" boxRatio={16 / 9} boxWidths={[[null, 86]]} />
+                <ResponsiveImage src={r.src} alt={altFor(r)} boxRatio={16 / 9} boxWidths={[[null, 86]]} />
                 {!(film.wanted && i === index) && <span className="btn play" aria-hidden="true">Play film</span>}
               </button>
               {film.playing && i === index && <Player film={r} onLeave={film.stop} />}
