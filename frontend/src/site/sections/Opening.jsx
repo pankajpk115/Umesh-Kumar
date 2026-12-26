@@ -57,7 +57,7 @@ const Opening = () => {
     <section className="open" style={{ '--tone': craft.tone }}>
       <div className="open-text">
         <h1>
-          <span><b>Umesh</b></span>
+          <span><b>Umesh</b></span>{' '}
           <span><b>Kumar</b></span>
         </h1>
         <p>I film, design, animate and edit ads, reels, posters, 3D scenes and AI video.</p>

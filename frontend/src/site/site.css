@@ -593,7 +593,7 @@ section p { max-width: 46ch; text-wrap: pretty; }
 /* Enquiry */
 .enquiry { padding: clamp(6.5rem, 9vw, 8rem) var(--pad) clamp(5rem, 9vw, 8rem); background: var(--logo); overflow: hidden; }
 .enquiry-title :is(h1, h2) { font-size: clamp(1.3rem, 7.2vw, 11rem); font-stretch: inherit; font-weight: 820; white-space: nowrap; }
-.title-word, .title-word > span { display: inline-block; }
+.title-word, .title-word > span { display: inline-block; font-kerning: none; font-variant-ligatures: none; }
 /* The title stands beside the form, in view while a visitor picks what they need */
 @media (min-width: 1000px) {
   .enquiry { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; gap: clamp(2rem, 4vw, 5rem); overflow: clip; }
