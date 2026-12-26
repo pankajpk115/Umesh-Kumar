@@ -6,7 +6,7 @@ const PREVIEW = `${SITE}/assets/link-preview.jpg`;
 export const pages = {
   '/': {
     title: 'Umesh Kumar | Motion Graphics Artist & Video Editor',
-    description: 'Umesh Kumar films, designs, animates and edits ads, reels, posters and 3D scenes. See the work and start a project.',
+    description: 'Umesh Kumar is a motion graphics artist and video editor in Gurugram, Delhi NCR. See ads, reels, posters, 3D and AI video, and start a project.',
   },
   '/portfolio': {
     title: 'Work: motion graphics, 3D, design and film | Umesh Kumar',
@@ -58,6 +58,13 @@ export const person = (links) => ({
     url: `${SITE}/`,
     image: `${SITE}/assets/images/MG-1080.webp`,
     worksFor: { '@type': 'Organization', name: 'Ozone Overseas Private Limited' },
+    homeLocation: {
+      '@type': 'Place',
+      name: 'Gurugram, Delhi NCR',
+      address: { '@type': 'PostalAddress', addressLocality: 'Gurugram', addressRegion: 'Haryana', addressCountry: 'IN' },
+    },
+    knowsLanguage: ['hi', 'en'],
+    alumniOf: { '@type': 'EducationalOrganization', name: 'MAAC' },
     knowsAbout: ['Motion graphics', 'Video editing', '3D animation', 'Graphic design', 'Filming', 'AI video', 'UGC video'],
     sameAs: links.map(([, url]) => url),
   },
