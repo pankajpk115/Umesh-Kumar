@@ -6,6 +6,8 @@ import Posters from '../sections/Posters';
 import Thumbnails from '../sections/Thumbnails';
 import Models from '../sections/Models';
 import Phone from '../sections/Phone';
+import Series from '../sections/Series';
+import Cast from '../sections/Cast';
 import Shoot from '../sections/Shoot';
 import Career from '../sections/Career';
 import Enquiry from '../sections/Enquiry';
@@ -15,6 +17,8 @@ const Home = () => (
     <Opening />
     <Reel />
     <Curve />
+    <Series />
+    <Cast />
     <Posters />
     <Thumbnails />
     <Models />

@@ -17,7 +17,15 @@ const Work = () => {
   const names = params.get('view') === 'names';
   const shown = type === 'all' ? work : work.filter((w) => w.type === type);
   const list = useRef(null);
+  const filters = useRef(null);
   const small = useSmallScreen();
+
+  // On phones the filters scroll sideways: keep the chosen one in sight
+  useEffect(() => {
+    const row = filters.current;
+    const chosen = row.querySelector('[aria-pressed="true"]');
+    row.scrollLeft = chosen.offsetLeft - (row.clientWidth - chosen.offsetWidth) / 2;
+  }, [type]);
 
   // Without a mouse to point with, the preview follows the name near the middle of the screen
   useEffect(() => {
@@ -48,7 +56,7 @@ const Work = () => {
       <div className="work-top">
       <h1>Work</h1>
       <div className="work-bar">
-        <div role="group" aria-label="Filter by craft">
+        <div role="group" aria-label="Filter by craft" ref={filters}>
           {[{ id: 'all', name: 'All' }, ...crafts].map((c) => (
             <button key={c.id} type="button" aria-pressed={type === c.id} onClick={() => update('type', c.id, 'all')}>
               {c.name} <span>{c.id === 'all' ? work.length : work.filter((w) => w.type === c.id).length}</span>

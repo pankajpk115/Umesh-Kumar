@@ -11,6 +11,7 @@ export const createLive = (host) => {
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.shadowMap.autoUpdate = false; // once per frame is enough for both halves
   renderer.setScissorTest(true);
+  renderer.debug.checkShaderErrors = false; // the check makes the page wait for the graphics card
   host.append(renderer.domElement);
 
   const scene = new THREE.Scene();
@@ -28,6 +29,49 @@ export const createLive = (host) => {
   const table = new THREE.Group();
   scene.add(new THREE.HemisphereLight('#ffffff', '#9a9a9a', 2.3), light, floor, table);
 
+  // Draws a new model part by part where nobody sees it, a little in each frame, because
+  // the first picture of a part takes far longer than the ones after it
+  const rehearse = async (next) => {
+    const all = [];
+    next.holder.traverse((o) => (o.isMesh || o.isLine) && all.push(o));
+    let started = performance.now();
+    for (const shading of ['picture', 'wire']) {
+      for (const part of all) {
+        if (gone) return;
+        next.show(shading);
+        if (part.visible) {
+          all.forEach((o) => o.layers.set(o === part ? 0 : 1)); // the camera only sees layer 0
+          if (model) table.remove(model.holder);
+          table.add(next.holder);
+          floor.visible = shading === 'picture';
+          renderer.shadowMap.needsUpdate = floor.visible;
+          renderer.setScissor(0, 0, 0, 0);
+          renderer.render(scene, camera);
+          table.remove(next.holder);
+          if (model) table.add(model.holder);
+          all.forEach((o) => o.layers.set(0));
+          draw();
+        }
+        if (performance.now() - started > 6) {
+          await new Promise(requestAnimationFrame);
+          started = performance.now();
+        }
+      }
+    }
+  };
+
+  // The graphics card prepares every material in the background. Without this the page
+  // stands still for the first picture of a model.
+  const load = async (item) => {
+    const next = await loadModel(item.model, { ...item, wire: '#f9d63a' });
+    for (const shading of ['picture', 'wire']) {
+      next.show(shading);
+      await renderer.compileAsync(next.holder, camera, scene);
+    }
+    await rehearse(next);
+    return next;
+  };
+
   const loaded = new Map();
   let model = null;
   let wanted = null;
@@ -40,6 +84,7 @@ export const createLive = (host) => {
   let active = false;
   let time = 0;
   let needs = true;
+  let gone = false;
   let width = 0;
   let height = 0;
 
@@ -110,7 +155,7 @@ export const createLive = (host) => {
     /** Resolves to true once the model is on screen, or false if another was asked for meanwhile */
     async show(item) {
       wanted = item.model;
-      if (!loaded.has(item.model)) loaded.set(item.model, loadModel(item.model, { ...item, wire: '#f9d63a' }));
+      if (!loaded.has(item.model)) loaded.set(item.model, load(item));
       let next;
       try {
         next = await loaded.get(item.model);
@@ -142,6 +187,7 @@ export const createLive = (host) => {
     },
     fling(speed) { spin = Math.max(-7, Math.min(7, speed)); },
     dispose() {
+      gone = true;
       cancelAnimationFrame(raf);
       resize.disconnect();
       loaded.forEach((p) => p.then((m) => m.dispose(), () => {}));

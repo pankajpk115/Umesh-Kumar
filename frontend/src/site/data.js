@@ -107,7 +107,36 @@ export const shoots = [
   shoot('Kidney care'),
 ];
 
-export const allWork = [
+// Ads fronted by presenters who were generated with AI. `who` is the word for each in the headline.
+const presenter = (who, title) => ({ ...film('ugc', 'UGC ad with an AI presenter', title, `/ugc/${slug({ title })}.jpg`), who });
+export const ugc = [
+  presenter('man', 'One pen, every day'),
+  presenter('woman', 'Help for first-time buyers'),
+  presenter('man', 'Don’t give up on home buying'),
+  presenter('woman', 'Closer to your own home'),
+  presenter('woman', 'New Jersey home buying mistakes'),
+  presenter('man', 'Your first home in Florida'),
+  presenter('woman', 'Home equity for a new kitchen'),
+  presenter('woman', 'DSCR loans for investors'),
+  presenter('woman', 'VA loan, zero down payment'),
+];
+
+// `short` is the name under its small picture
+const ai = (kind, title, short = title) => ({ ...film('ai', kind, title, `/ai/${slug({ title })}.jpg`), short });
+/** The home page shows one film from each project; the Work page has them all */
+export const aiFilms = [
+  ai('AI film', 'Jhansi ki Rani: She was Manu', 'Jhansi ki Rani'),
+  ai('AI film', 'The Billionaire’s Challenge: The offer', 'Billionaire’s Challenge'),
+  ai('AI product film', '3TENX Hydrify gloss mist', '3TENX gloss mist'),
+  ai('AI product film', 'TVS motorcycle'),
+  ai('AI teaser', 'Samurai Jack teaser', 'Samurai Jack'),
+  ai('AI product film', 'Ozone smart lock'),
+  ai('AI product film', 'Patterned glass'),
+  ai('AI explainer', 'Envigo'),
+];
+const moreAi = [ai('AI explainer', 'CitiusTech'), ai('AI product swap', 'Ozone product swap')];
+
+const made = [
   mahakaal, reels[0], posters[0], pubg, photos[0], reels[1], soulMiracle, photos[1], posters[1],
   ...shoots.slice(0, 2), podcasts, reels[2], ram, banners[0], reels[3], photos[2], weights, posters[2],
   thumbnails[0], models[0], kiwi, reels[4], photos[3], tom, banners[1], ...shoots.slice(2), solutions,
@@ -116,12 +145,22 @@ export const allWork = [
   studioIntro, models[4], models[5], ...banners.slice(3),
 ];
 
-// `poster` stars Umesh; `tone` is the main light colour in that poster
+// The Work page mixes the newer AI pieces in between the rest
+const newer = [
+  aiFilms[0], ugc[0], aiFilms[2], ugc[1], aiFilms[1], aiFilms[3], ugc[2], aiFilms[4], ugc[3], aiFilms[5],
+  ugc[4], aiFilms[6], ugc[5], aiFilms[7], ugc[6], moreAi[0], ugc[7], moreAi[1], ugc[8],
+];
+export const allWork = made.flatMap((item, i) => (i % 2 && newer[(i - 1) / 2] ? [item, newer[(i - 1) / 2]] : [item])).concat(newer.slice(Math.floor(made.length / 2)));
+
+// The cards on the first slide and the tabs on the Work page. `tone` is the main
+// light colour in that poster.
 export const crafts = [
   { id: 'motion', name: 'Motion graphics', poster: '/assets/images/MG.png', tone: '#7ad0c8', alt: 'Umesh with a glowing green drawn-on mask, arms crossed, over red and teal lettering' },
   { id: '3d', name: '3D', poster: '/assets/images/3d_artist.png', tone: '#f2716b', alt: 'Umesh in a red T-shirt holding a glowing 3D object beside a wireframe head' },
   { id: 'design', name: 'Graphic design', poster: '/assets/images/GD.png', tone: '#f3a4dd', alt: 'Umesh sitting on a grey sofa with a Photoshop cushion, in front of pink lettering' },
   { id: 'camera', name: 'Camera work', poster: '/assets/images/CH.png', tone: '#f8a91c', alt: 'Umesh with a camera on his shoulder, in front of orange lettering' },
+  { id: 'ai', name: 'AI video', poster: '/assets/images/AI.png', tone: '#ffc04d', alt: 'An illustrated Rani of Jhansi in a red sari, in front of tall yellow lettering' },
+  { id: 'ugc', name: 'UGC', poster: '/assets/images/UGC.png', tone: '#b5e550', alt: 'An AI-generated presenter in a dark jacket pointing at you, in front of green lettering' },
 ];
 
 export const layers = [

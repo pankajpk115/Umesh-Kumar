@@ -48,8 +48,8 @@ const Phone = () => {
   return (
     <section className="phone">
       <div className="phone-text">
-        <h2>Reels and UGC, made for a thumb</h2>
-        <p>{sideways ? 'Swipe sideways' : 'Swipe'} through reels I have edited and animated. I also make UGC videos for brands. Those are on my Instagram.</p>
+        <h2>Reels, made for a thumb</h2>
+        <p>{sideways ? 'Swipe sideways' : 'Swipe'} through reels I have edited and animated. There are more on my Instagram.</p>
         <a className="btn" href={contact.links[0][1]} target="_blank" rel="noopener noreferrer">Open Instagram</a>
       </div>
       <div className="phone-mid">
