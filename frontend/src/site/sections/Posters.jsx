@@ -54,7 +54,7 @@ const Posters = () => {
               drag={depth === 0 && (sideways ? 'x' : true)}
               dragSnapToOrigin
               dragElastic={0.9}
-              whileDrag={{ cursor: 'grabbing', rotate: 4 }}
+              whileDrag={{ rotate: 4 }}
               onPointerDown={() => { dragged.current = false; }}
               onDragStart={() => { dragged.current = true; }}
               onDragEnd={(e, info) => onDragEnd(i, deck.current.children[i], info)}

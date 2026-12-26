@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { MotionConfig } from 'framer-motion';
+import Cursor from './Cursor';
 import { ViewerProvider } from './Viewer';
 import { contact } from './data';
 import { useHead } from './useHead';
@@ -80,6 +81,7 @@ const Shell = () => {
         </main>
         <Footer />
       </ViewerProvider>
+      <Cursor />
     </MotionConfig>
   );
 };

@@ -20,9 +20,9 @@ const Home = () => (
     <Series />
     <Cast />
     <Posters />
-    <Thumbnails />
     <Models />
     <Phone />
+    <Thumbnails />
     <Shoot />
     <Career />
     <Enquiry />

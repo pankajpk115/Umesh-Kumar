@@ -811,6 +811,31 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 350px) { .needs button { font-size: 0.9rem; } .phone-list button { font-size: 0.9375rem; } }
 
+/* Cursors, for a mouse only: an editor's selection arrow, yellow over anything to click, and
+   handles that show which way a thing can be dragged. White edges keep them clear on every colour. */
+@media (hover: hover) and (pointer: fine) {
+  :root {
+    --arrow: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22%3E%3Cg stroke-linejoin=%22round%22 paint-order=%22stroke%22%3E%3Cpath d=%22M5 4V24L10.6 18.6H19Z%22 fill=%22%23141414%22 stroke=%22%23fff%22 stroke-width=%225%22/%3E%3Cpath d=%22M5 4V24L10.6 18.6H19Z%22 fill=%22%23141414%22 stroke=%22%23141414%22 stroke-width=%222%22/%3E%3C/g%3E%3C/svg%3E") 5 4, auto;
+    --arrow-on: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22%3E%3Cg stroke-linejoin=%22round%22 paint-order=%22stroke%22%3E%3Cpath d=%22M5 4V24L10.6 18.6H19Z%22 fill=%22%23f9d63a%22 stroke=%22%23fff%22 stroke-width=%225%22/%3E%3Cpath d=%22M5 4V24L10.6 18.6H19Z%22 fill=%22%23f9d63a%22 stroke=%22%23141414%22 stroke-width=%222%22/%3E%3C/g%3E%3C/svg%3E") 5 4, pointer;
+    --slide: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22%3E%3Cg stroke-linejoin=%22round%22 paint-order=%22stroke%22%3E%3Cpath d=%22M2.5 16L10 10V22ZM29.5 16L22 10V22ZM15 7H17V25H15Z%22 fill=%22%23141414%22 stroke=%22%23fff%22 stroke-width=%225%22/%3E%3Cpath d=%22M2.5 16L10 10V22ZM29.5 16L22 10V22ZM15 7H17V25H15Z%22 fill=%22%23141414%22 stroke=%22%23141414%22 stroke-width=%222%22/%3E%3C/g%3E%3C/svg%3E") 16 16, ew-resize;
+    --slide-on: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22%3E%3Cg stroke-linejoin=%22round%22 paint-order=%22stroke%22%3E%3Cpath d=%22M2.5 16L10 10V22ZM29.5 16L22 10V22ZM15 7H17V25H15Z%22 fill=%22%23f9d63a%22 stroke=%22%23fff%22 stroke-width=%225%22/%3E%3Cpath d=%22M2.5 16L10 10V22ZM29.5 16L22 10V22ZM15 7H17V25H15Z%22 fill=%22%23f9d63a%22 stroke=%22%23141414%22 stroke-width=%222%22/%3E%3C/g%3E%3C/svg%3E") 16 16, ew-resize;
+    --move: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22%3E%3Cg stroke-linejoin=%22round%22 paint-order=%22stroke%22%3E%3Cpath d=%22M16 2.5L20.5 8H11.5ZM16 29.5L20.5 24H11.5ZM2.5 16L8 11.5V20.5ZM29.5 16L24 11.5V20.5ZM16 12.5L19.5 16L16 19.5L12.5 16Z%22 fill=%22%23141414%22 stroke=%22%23fff%22 stroke-width=%225%22/%3E%3Cpath d=%22M16 2.5L20.5 8H11.5ZM16 29.5L20.5 24H11.5ZM2.5 16L8 11.5V20.5ZM29.5 16L24 11.5V20.5ZM16 12.5L19.5 16L16 19.5L12.5 16Z%22 fill=%22%23141414%22 stroke=%22%23141414%22 stroke-width=%222%22/%3E%3C/g%3E%3C/svg%3E") 16 16, grab;
+    --move-on: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22%3E%3Cg stroke-linejoin=%22round%22 paint-order=%22stroke%22%3E%3Cpath d=%22M16 2.5L20.5 8H11.5ZM16 29.5L20.5 24H11.5ZM2.5 16L8 11.5V20.5ZM29.5 16L24 11.5V20.5ZM16 12.5L19.5 16L16 19.5L12.5 16Z%22 fill=%22%23f9d63a%22 stroke=%22%23fff%22 stroke-width=%225%22/%3E%3Cpath d=%22M16 2.5L20.5 8H11.5ZM16 29.5L20.5 24H11.5ZM2.5 16L8 11.5V20.5ZM29.5 16L24 11.5V20.5ZM16 12.5L19.5 16L16 19.5L12.5 16Z%22 fill=%22%23f9d63a%22 stroke=%22%23141414%22 stroke-width=%222%22/%3E%3C/g%3E%3C/svg%3E") 16 16, grabbing;
+  }
+  html { cursor: var(--arrow); }
+  :is(a, button, label, summary), .film-player video, .film-bar input { cursor: var(--arrow-on); }
+  input:not([type="range"], [type="file"], [type="color"]), textarea { cursor: text; }
+  .btn:disabled { cursor: wait; }
+  .clip { cursor: inherit; }
+  .track, .ruler, .layer-lane, .live-split { cursor: var(--slide); }
+  :is(.track, .ruler, .layer-lane, .live-split):active { cursor: var(--slide-on); }
+  .card, .live-view, .handle { cursor: var(--move); }
+  :is(.card, .live-view, .handle):active { cursor: var(--move-on); }
+}
+/* The keyframe that trails the arrow (Cursor.jsx) */
+.keyframe { position: fixed; z-index: 90; top: 0; left: 0; width: 1.7rem; height: 1.7rem; overflow: visible; pointer-events: none; transform: scale(0); will-change: transform; }
+.keyframe polygon { fill: var(--logo); stroke: var(--ink); stroke-width: 12; stroke-linejoin: round; paint-order: stroke; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
