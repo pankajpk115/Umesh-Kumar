@@ -11,6 +11,7 @@ const Opening = () => {
   const shutters = useRef(null);
   const from = useRef(0); // where the finger went down
   const craft = crafts[active];
+  // Very dense phone screens ask for less than their full width, or they would load the computer size.
   // Closed posters are thin strips, so a small file will do until they open
   const [opened, setOpened] = useState([0]);
   const [rest, setRest] = useState(false);
@@ -85,7 +86,7 @@ const Opening = () => {
                 src={c.poster}
                 alt={c.alt}
                 boxRatio={9 / 16}
-                boxWidths={opened.includes(i) ? [['(min-width: 800px)', 40], [null, 75]] : [[null, 15]]}
+                boxWidths={opened.includes(i) ? [['(min-width: 800px)', 40], ['(min-resolution: 2.5dppx)', 50], [null, 75]] : [[null, 15]]}
                 loading="eager"
                 fetchpriority={i === 0 ? 'high' : 'low'}
                 draggable={false}
