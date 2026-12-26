@@ -1,20 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import ResponsiveImage from '../../components/ResponsiveImage';
 import { crafts } from '../data';
 
 const Opening = () => {
   const [active, setActive] = useState(0);
   const shutters = useRef(null);
+  const from = useRef(0); // where the finger went down
   const craft = crafts[active];
   // Closed posters are thin strips, so a small file will do until they open
   const [opened, setOpened] = useState([0]);
   const [rest, setRest] = useState(false);
   if (!opened.includes(active)) setOpened([...opened, active]);
-  const navigate = useNavigate();
-  const leaving = useRef(null);
-
-  useEffect(() => () => clearTimeout(leaving.current), []);
 
   // The first poster is the biggest thing on screen, so it gets the connection to
   // itself. The strips beside it follow once it is there.
@@ -33,19 +30,22 @@ const Opening = () => {
     };
   }, []);
 
-  // A mouse has already opened the poster by pointing at it. After a tap, let
-  // the poster open first, then go to its page.
-  const onClick = (e, i, to) => {
+  // A mouse has already opened the poster by pointing at it. On a touch screen the
+  // first tap opens the poster and a second one goes to its page.
+  const onClick = (e, i) => {
     if (i === active || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     setActive(i);
-    clearTimeout(leaving.current);
-    leaving.current = setTimeout(() => navigate(to), 450);
   };
 
-  // The open poster drifts a little against the pointer
+  // The open poster drifts a little against the pointer. A finger sliding across opens each one.
   const onPointerMove = (e) => {
-    if (e.pointerType !== 'mouse') return;
+    if (e.pointerType !== 'mouse') {
+      const under = document.elementFromPoint(e.clientX, e.clientY)?.closest('.shutter');
+      const i = [...shutters.current.children].indexOf(under);
+      if (i >= 0 && Math.abs(e.clientX - from.current) > 12) setActive(i);
+      return;
+    }
     const box = shutters.current.getBoundingClientRect();
     shutters.current.style.setProperty('--drift', ((e.clientX - box.left) / box.width - 0.5).toFixed(3));
   };
@@ -63,7 +63,7 @@ const Opening = () => {
           <Link to={`/portfolio?type=${craft.id}`} className="btn quiet">See {craft.name === '3D' ? '3D' : craft.name.toLowerCase()}</Link>
         </div>
       </div>
-      <div className="shutters" ref={shutters} role="group" aria-label="Work by craft" onPointerMove={onPointerMove}>
+      <div className="shutters" ref={shutters} role="group" aria-label="Work by craft" onPointerDown={(e) => { from.current = e.clientX; }} onPointerMove={onPointerMove}>
         {crafts.map((c, i) => (
           <Link
             key={c.id}
@@ -73,7 +73,7 @@ const Opening = () => {
             data-open={i === active}
             aria-label={`See ${c.name === '3D' ? '3D' : c.name.toLowerCase()}`}
             draggable={false}
-            onClick={(e) => onClick(e, i, `/portfolio?type=${c.id}`)}
+            onClick={(e) => onClick(e, i)}
             onPointerEnter={(e) => e.pointerType === 'mouse' && setActive(i)}
             onFocus={(e) => e.target.matches(':focus-visible') && setActive(i)}
           >

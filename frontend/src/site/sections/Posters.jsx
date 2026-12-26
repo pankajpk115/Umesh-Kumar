@@ -34,7 +34,7 @@ const Posters = () => {
               onPointerDown={() => { dragged.current = false; }}
               onDragStart={() => { dragged.current = true; }}
               onDragEnd={(_, { offset, velocity }) => {
-                if (Math.hypot(offset.x, offset.y) > 110 || Math.abs(velocity.x) > 600) setTop((top + 1) % count);
+                if (Math.hypot(offset.x, offset.y) > (sideways ? 60 : 110) || Math.abs(velocity.x) > (sideways ? 300 : 600)) setTop((top + 1) % count);
               }}
               onTap={() => depth === 0 && !dragged.current && open(p, posters)}
             >

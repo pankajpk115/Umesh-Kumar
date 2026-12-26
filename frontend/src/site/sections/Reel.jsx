@@ -1,12 +1,49 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import ResponsiveImage from '../../components/ResponsiveImage';
 import { reel } from '../data';
+import Player from '../Player';
+import { useOnScreen } from '../useOnScreen';
 import { useSmallScreen } from '../useSmallScreen';
 import { useViewer } from '../Viewer';
 
 const count = reel.length;
 const CUT = 0.3; // how much of a clip's length the wipe takes
+
+/**
+ * Plays the film on screen, right here. Once started, moving to another film
+ * plays that one next, and it pauses while the section is out of view.
+ */
+const usePlayback = (box, index) => {
+  const [wanted, setWanted] = useState(false);
+  const [settled, setSettled] = useState(0); // the film the visitor stopped on
+  const inView = useOnScreen(box);
+  const open = useViewer();
+
+  // Wait until they stop moving before loading a player
+  useEffect(() => {
+    const timer = setTimeout(() => setSettled(index), 350);
+    return () => clearTimeout(timer);
+  }, [index]);
+
+  return {
+    wanted,
+    playing: wanted && inView && settled === index,
+    play: () => setWanted(true),
+    stop: () => setWanted(false),
+    edit: () => {
+      setWanted(false);
+      open(reel[index], reel);
+    },
+  };
+};
+
+const Actions = ({ film }) => (
+  <div className="row reel-actions">
+    {film.wanted && <button type="button" className="btn quiet" onClick={film.stop}>Stop</button>}
+    <button type="button" className="btn quiet" onClick={film.edit}>Open in the editor</button>
+  </div>
+);
 
 const Frame = ({ item, index, position, plain }) => {
   const shown = useTransform(position, (p) => {
@@ -30,8 +67,9 @@ const Frame = ({ item, index, position, plain }) => {
 const ScrollReel = () => {
   const section = useRef(null);
   const track = useRef(null);
+  const monitor = useRef(null);
   const [index, setIndex] = useState(0);
-  const open = useViewer();
+  const film = usePlayback(monitor, index);
   const plain = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end end'] });
   const position = useTransform(scrollYProgress, (p) => p * count);
@@ -61,14 +99,18 @@ const ScrollReel = () => {
         <div className="reel-top">
           <h2>{item.title}</h2>
           <p>{item.kind}</p>
+          <Actions film={film} />
         </div>
-        <div className="monitor">
+        <div className="monitor" ref={monitor}>
           {reel.map((r, i) => (
             <Frame key={r.src} item={r} index={i} position={position} plain={plain} />
           ))}
-          <button type="button" className="btn play" onClick={() => open(item, reel)} aria-label={`Play ${item.title}`}>
-            Play film
-          </button>
+          {!film.wanted && (
+            <button type="button" className="btn play" onClick={film.play} aria-label={`Play ${item.title}`}>
+              Play film
+            </button>
+          )}
+          {film.playing && <Player key={item.src} film={item} />}
         </div>
         <div
           className="track"
@@ -104,8 +146,9 @@ const ScrollReel = () => {
 const SwipeReel = () => {
   const strip = useRef(null);
   const [at, setAt] = useState(0); // 0 to 1 along the strip
-  const open = useViewer();
   const index = Math.round(at * (count - 1));
+  const film = usePlayback(strip, index);
+  const scrubbed = useRef(null);
 
   const onScroll = () => {
     const { scrollLeft, scrollWidth, clientWidth } = strip.current;
@@ -115,22 +158,34 @@ const SwipeReel = () => {
     const { scrollWidth, clientWidth } = strip.current;
     strip.current.scrollTo({ left: (i / (count - 1)) * (scrollWidth - clientWidth), behavior: 'smooth' });
   };
+  // Sliding a finger along the timeline runs through the films
+  const scrub = (e) => {
+    if (!e.buttons) return;
+    const box = e.currentTarget.getBoundingClientRect();
+    const i = Math.min(count - 1, Math.max(0, Math.floor(((e.clientX - box.left) / box.width) * count)));
+    if (i === scrubbed.current) return;
+    scrubbed.current = i;
+    go(i);
+  };
 
   return (
     <section className="reel-swipe" aria-label="Selected films">
       <h2>Selected films</h2>
       <ul className="swipe" ref={strip} onScroll={onScroll}>
-        {reel.map((r) => (
+        {reel.map((r, i) => (
           <li key={r.src}>
-            <button type="button" onClick={() => open(r, reel)} aria-label={`Play ${r.title}`}>
-              <ResponsiveImage src={r.src} alt="" boxRatio={16 / 9} boxWidths={[[null, 86]]} />
-              <span className="btn play" aria-hidden="true">Play film</span>
-            </button>
+            <div className="swipe-pic">
+              <button type="button" onClick={() => { go(i); film.play(); }} aria-label={`Play ${r.title}`}>
+                <ResponsiveImage src={r.src} alt="" boxRatio={16 / 9} boxWidths={[[null, 86]]} />
+                {!(film.wanted && i === index) && <span className="btn play" aria-hidden="true">Play film</span>}
+              </button>
+              {film.playing && i === index && <Player film={r} />}
+            </div>
             <p><strong>{r.title}</strong>{r.kind}</p>
           </li>
         ))}
       </ul>
-      <div className="track">
+      <div className="track" onPointerDown={() => { scrubbed.current = index; }} onPointerMove={scrub}>
         {reel.map((r, i) => (
           <button key={r.src} type="button" className="clip" aria-label={`Go to ${r.title}`} aria-current={i === index} onClick={() => go(i)}>
             <ResponsiveImage src={r.src} alt="" boxRatio={16 / 9} boxWidths={[[null, 24]]} />
@@ -138,6 +193,7 @@ const SwipeReel = () => {
         ))}
         <span className="playhead" style={{ left: `${((at * (count - 1) + 0.5) / count) * 100}%` }} aria-hidden="true" />
       </div>
+      <Actions film={film} />
     </section>
   );
 };

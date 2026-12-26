@@ -133,7 +133,7 @@ export const createScene = (host, { ratio, onPick }) => {
   let down = null;
   const onDown = (e) => { down = [e.clientX, e.clientY]; };
   const onUp = (e) => {
-    if (!down || gizmo.dragging || gizmo.axis || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
+    if (!down || gizmo.dragging || gizmo.axis || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > (e.pointerType === 'mouse' ? 5 : 12)) return;
     const box = renderer.domElement.getBoundingClientRect();
     ray.setFromCamera(new THREE.Vector2(((e.clientX - box.left) / box.width) * 2 - 1, 1 - ((e.clientY - box.top) / box.height) * 2), camera);
     onPick(ray.intersectObject(mesh, Boolean(model)).length > 0);
