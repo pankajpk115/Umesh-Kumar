@@ -1,5 +1,12 @@
 import Testimonial from '../models/Testimonial.js';
 
+// A wrong id or a missing field is the sender's mistake; the details go to the log only
+const fail = (res, error, message) => {
+    const bad = error.name === 'CastError' || error.name === 'ValidationError';
+    if (!bad) console.error(`❌ ${message}:`, error.message);
+    res.status(bad ? 400 : 500).json({ success: false, message });
+};
+
 // Get all active testimonials
 export const getTestimonials = async (req, res) => {
     try {
@@ -12,11 +19,7 @@ export const getTestimonials = async (req, res) => {
             data: testimonials
         });
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: 'Error fetching testimonials',
-            error: error.message
-        });
+        fail(res, error, 'Error fetching testimonials');
     }
 };
 
@@ -37,11 +40,7 @@ export const getTestimonialById = async (req, res) => {
             data: testimonial
         });
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: 'Error fetching testimonial',
-            error: error.message
-        });
+        fail(res, error, 'Error fetching testimonial');
     }
 };
 
@@ -50,7 +49,7 @@ export const createTestimonial = async (req, res) => {
     try {
         const { name, role, company, avatar, text, rating, order } = req.body;
 
-        const avatarInitials = avatar || name.split(' ').map(n => n[0]).join('').toUpperCase();
+        const avatarInitials = avatar || String(name || '').split(' ').map(n => n[0]).join('').toUpperCase();
 
         const testimonial = await Testimonial.create({
             name,
@@ -67,11 +66,7 @@ export const createTestimonial = async (req, res) => {
             data: testimonial
         });
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: 'Error creating testimonial',
-            error: error.message
-        });
+        fail(res, error, 'Error creating testimonial');
     }
 };
 
@@ -96,11 +91,7 @@ export const updateTestimonial = async (req, res) => {
             data: testimonial
         });
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: 'Error updating testimonial',
-            error: error.message
-        });
+        fail(res, error, 'Error updating testimonial');
     }
 };
 
@@ -121,11 +112,7 @@ export const deleteTestimonial = async (req, res) => {
             message: 'Testimonial deleted successfully'
         });
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: 'Error deleting testimonial',
-            error: error.message
-        });
+        fail(res, error, 'Error deleting testimonial');
     }
 };
 
@@ -179,10 +166,6 @@ export const seedTestimonials = async (req, res) => {
             count: sampleTestimonials.length
         });
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: 'Error seeding testimonials',
-            error: error.message
-        });
+        fail(res, error, 'Error seeding testimonials');
     }
 };

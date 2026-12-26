@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { apiService } from '../../api/api';
 import ResponsiveImage from '../../components/ResponsiveImage';
@@ -72,11 +72,11 @@ const Enquiry = ({ as: Title = 'h2' }) => {
             ))}
           </div>
         </fieldset>
-        <label>Your name<input name="name" autoComplete="name" required value={form.name} onChange={set} /></label>
-        <label>Email<input name="email" type="email" autoComplete="email" required value={form.email} onChange={set} /></label>
+        <label>Your name<input name="name" autoComplete="name" maxLength={100} required value={form.name} onChange={set} /></label>
+        <label>Email<input name="email" type="email" autoComplete="email" maxLength={254} required value={form.email} onChange={set} /></label>
         <label className="wide">
           About the project
-          <textarea name="message" rows="4" required value={form.message} onChange={set} />
+          <textarea name="message" rows="4" maxLength={5000} required value={form.message} onChange={set} />
         </label>
         <div className="wide row">
           <button className="btn" disabled={status.state === 'sending'}>{status.state === 'sending' ? 'Sending' : 'Send message'}</button>

@@ -54,7 +54,7 @@ export const getProjects = async (req, res) => {
       message: "Projects retrieved successfully",
     });
   } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
+    res.status(500).json({ success: false, message: "Server error" });
   }
 };
 
@@ -80,7 +80,7 @@ export const getProjectById = async (req, res) => {
       message: "Project retrieved successfully",
     });
   } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
+    res.status(500).json({ success: false, message: "Server error" });
   }
 };
 
@@ -110,7 +110,7 @@ export const getProjectsByCategory = async (req, res) => {
       message: `Projects in category "${req.params.category}" retrieved successfully`,
     });
   } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
+    res.status(500).json({ success: false, message: "Server error" });
   }
 };
 
@@ -142,6 +142,6 @@ export const searchProjects = async (req, res) => {
       message: `Search results for "${req.params.query}" retrieved successfully`,
     });
   } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
+    res.status(500).json({ success: false, message: "Server error" });
   }
 };

@@ -18,6 +18,7 @@ const __dirname = path.dirname(__filename);
 dotenv.config();
 
 const app = express();
+app.disable("x-powered-by");
 const PORT = process.env.PORT || 5000;
 
 // ----------------------
@@ -45,8 +46,7 @@ connectDB();
 // CORS middleware (handles allowed origins)
 app.use(corsOptions);
 
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: "50kb" }));
 
 // Serve static assets (from backend/assets)
 app.use("/assets", express.static(path.join(__dirname, "assets")));
@@ -76,16 +76,13 @@ app.get("/health", (req, res) => {
 // Global Error Handler
 // ----------------------
 app.use((err, req, res, next) => {
-  if (process.env.NODE_ENV !== "production") {
-    console.error("❌ Error:", err.stack);
-  }
-  res.status(500).json({
+  // A bad request is the sender's mistake. Anything else is ours: the details go to the log only.
+  const status = err.status >= 400 && err.status < 500 ? err.status : 500;
+  if (status === 500) console.error("❌ Error:", err.stack);
+  if (res.headersSent) return next(err);
+  res.status(status).json({
     success: false,
-    message: "Internal Server Error",
-    error:
-      process.env.NODE_ENV === "production"
-        ? "Something went wrong!"
-        : err.message,
+    message: status === 500 ? "Internal Server Error" : "The request could not be read",
   });
 });
 
@@ -95,7 +92,7 @@ app.use((err, req, res, next) => {
 app.use("*", (req, res) => {
   res.status(404).json({
     success: false,
-    message: `Route ${req.originalUrl} not found`,
+    message: "Route not found",
   });
 });
 
