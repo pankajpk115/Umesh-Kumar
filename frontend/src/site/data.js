@@ -152,15 +152,45 @@ const newer = [
 ];
 export const allWork = made.flatMap((item, i) => (i % 2 && newer[(i - 1) / 2] ? [item, newer[(i - 1) / 2]] : [item])).concat(newer.slice(Math.floor(made.length / 2)));
 
-// The cards on the first slide and the tabs on the Work page. `tone` is the main
-// light colour in that poster.
+// The cards on the first slide and the tabs on the Work page, each with a page of its own.
+// `tone` is the main light colour in that poster. `title` and `description` are for search results.
 export const crafts = [
-  { id: 'motion', name: 'Motion graphics', poster: '/assets/images/MG.png', tone: '#7ad0c8', alt: 'Umesh with a glowing green drawn-on mask, arms crossed, over red and teal lettering' },
-  { id: '3d', name: '3D', poster: '/assets/images/3d_artist.png', tone: '#f2716b', alt: 'Umesh in a red T-shirt holding a glowing 3D object beside a wireframe head' },
-  { id: 'design', name: 'Graphic design', poster: '/assets/images/GD.png', tone: '#f3a4dd', alt: 'Umesh sitting on a grey sofa with a Photoshop cushion, in front of pink lettering' },
-  { id: 'camera', name: 'Camera work', poster: '/assets/images/CH.png', tone: '#f8a91c', alt: 'Umesh with a camera on his shoulder, in front of orange lettering' },
-  { id: 'ai', name: 'AI video', poster: '/assets/images/AI.png', tone: '#ffc04d', alt: 'An illustrated Rani of Jhansi in a red sari, in front of tall yellow lettering' },
-  { id: 'ugc', name: 'UGC', poster: '/assets/images/UGC.png', tone: '#b5e550', alt: 'An AI-generated presenter in a dark jacket pointing at you, in front of green lettering' },
+  { id: 'motion', name: 'Motion graphics', poster: '/assets/images/MG.png', tone: '#7ad0c8', alt: 'Umesh with a glowing green drawn-on mask, arms crossed, over red and teal lettering',
+    path: '/portfolio/motion-graphics', heading: 'Motion graphics and reels',
+    intro: 'Ads, channel intros, logo animation and short reels. The reels cover food, health, science and stories from the Mahabharat. I work in After Effects and Premiere Pro.',
+    title: 'Motion graphics and reels | Umesh Kumar, Gurugram',
+    description: 'Motion graphics, reels, channel intros and logo animation by Umesh Kumar, a motion graphics artist in Gurugram, Delhi NCR. Watch the films.',
+  },
+  { id: '3d', name: '3D', poster: '/assets/images/3d_artist.png', tone: '#f2716b', alt: 'Umesh in a red T-shirt holding a glowing 3D object beside a wireframe head',
+    path: '/portfolio/3d-animation', heading: '3D animation and product films',
+    intro: 'Animated characters, 3D models and product films such as the Kiwi watch. Open a model to turn it around and see how it is built. I work in Maya.',
+    title: '3D animation and models | Umesh Kumar, Gurugram',
+    description: '3D animation, animated characters, models and product films by Umesh Kumar, a 3D and motion graphics artist in Gurugram, Delhi NCR.',
+  },
+  { id: 'design', name: 'Graphic design', poster: '/assets/images/GD.png', tone: '#f3a4dd', alt: 'Umesh sitting on a grey sofa with a Photoshop cushion, in front of pink lettering',
+    path: '/portfolio/graphic-design', heading: 'Film posters, thumbnails and banners',
+    intro: 'Posters for the Eleventh Frame Studio films Akasmaat and Play With Me, YouTube thumbnails, web banners and channel covers. I work in Photoshop.',
+    title: 'Film posters and YouTube thumbnails | Umesh Kumar',
+    description: 'Film posters, YouTube thumbnails, web banners and channel covers designed by Umesh Kumar in Gurugram, Delhi NCR.',
+  },
+  { id: 'camera', name: 'Camera work', poster: '/assets/images/CH.png', tone: '#f8a91c', alt: 'Umesh with a camera on his shoulder, in front of orange lettering',
+    path: '/portfolio/photos-and-product-films', heading: 'Portraits, product photos and films',
+    intro: 'I photograph people and products, and film short product videos. Open a photo to try your own edit.',
+    title: 'Product photos, films and portraits | Umesh Kumar',
+    description: 'Product photography, short product films and portraits by Umesh Kumar, a videographer and photographer in Gurugram, Delhi NCR.',
+  },
+  { id: 'ai', name: 'AI video', poster: '/assets/images/AI.png', tone: '#ffc04d', alt: 'An illustrated Rani of Jhansi in a red sari, in front of tall yellow lettering',
+    path: '/portfolio/ai-video', heading: 'AI video and product films',
+    intro: 'Stories, teasers, explainers and product films made with generative AI. Start with Jhansi ki Rani or The Billionaire’s Challenge.',
+    title: 'AI video and AI product films | Umesh Kumar',
+    description: 'AI films, teasers, explainers and product videos made with generative AI by Umesh Kumar in Gurugram, Delhi NCR.',
+  },
+  { id: 'ugc', name: 'UGC', poster: '/assets/images/UGC.png', tone: '#b5e550', alt: 'An AI-generated presenter in a dark jacket pointing at you, in front of green lettering',
+    path: '/portfolio/ugc-ads', heading: 'UGC ads with AI presenters',
+    intro: 'Short ads that look like a customer’s own phone video. The presenters are made with AI and are not real people. Most of these are about buying a home.',
+    title: 'UGC ads with AI presenters | Umesh Kumar',
+    description: 'UGC-style video ads fronted by AI presenters, made by Umesh Kumar in Gurugram, Delhi NCR. Watch nine examples.',
+  },
 ];
 
 export const layers = [

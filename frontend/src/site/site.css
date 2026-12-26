@@ -631,10 +631,13 @@ section p { max-width: 46ch; text-wrap: pretty; }
 .work-top { margin: 0 calc(var(--pad) * -1); padding: calc(var(--head) + 3rem) var(--pad) 1.25rem; background: var(--tone); transition: background-color 0.4s; }
 .work h1 { font-size: clamp(3.5rem, 10vw, 9rem); font-weight: 820; line-height: 0.9; }
 .work-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; margin-top: 2rem; }
-.work-bar > div { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.work-bar button { min-height: 2.75rem; padding: 0.4rem 1rem; border: 2px solid var(--ink); border-radius: 0.5rem; font-weight: 600; background: #fff; }
-.work-bar button span { opacity: 0.7; font-variant-numeric: tabular-nums; }
-.work-bar button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.work h1[data-long] { max-width: 16ch; font-size: clamp(2.4rem, 6vw, 5.75rem); line-height: 0.98; }
+.work-intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 3rem; margin-top: 1.25rem; }
+.work-intro p { max-width: 58ch; }
+.work-bar > * { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.work-bar :is(a, button) { display: inline-flex; align-items: center; gap: 0.3em; text-decoration: none; min-height: 2.75rem; padding: 0.4rem 1rem; border: 2px solid var(--ink); border-radius: 0.5rem; font-weight: 600; background: #fff; }
+.work-bar :is(a, button) span { opacity: 0.7; font-variant-numeric: tabular-nums; }
+.work-bar :is([aria-pressed="true"], [aria-current="page"]) { background: var(--ink); color: #fff; }
 .wall { display: flex; flex-wrap: wrap; gap: 1.5rem 0.9rem; padding-top: 1.25rem; }
 .wall::after { content: ""; flex: 1000 1 0; }
 .wall button { flex: var(--ratio) 1 calc(var(--ratio) * 17rem); max-width: min(100%, calc(var(--ratio) * 26rem)); }
@@ -729,7 +732,7 @@ html:has(dialog[open]) { overflow: hidden; }
     margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad);
     overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: none;
   }
-  .swipe::-webkit-scrollbar, .focus::-webkit-scrollbar, .films::-webkit-scrollbar, .work-bar > div::-webkit-scrollbar { display: none; }
+  .swipe::-webkit-scrollbar, .focus::-webkit-scrollbar, .films::-webkit-scrollbar, .work-bar > *::-webkit-scrollbar { display: none; }
   .swipe > *, .focus > *, .films > * { flex: none; scroll-snap-align: start; }
 
   .reel-swipe { padding: 3rem var(--pad) 2.75rem; background: var(--ink); color: #fff; }
@@ -767,8 +770,8 @@ html:has(dialog[open]) { overflow: hidden; }
 
   .work { padding-bottom: 3.5rem; }
   .work-bar { gap: 0.6rem; }
-  .work-bar > div { position: relative; flex-wrap: nowrap; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); overflow-x: auto; scrollbar-width: none; }
-  .work-bar button { flex: none; }
+  .work-bar > * { position: relative; flex-wrap: nowrap; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); overflow-x: auto; scrollbar-width: none; }
+  .work-bar :is(a, button) { flex: none; }
   .wall { display: block; columns: 2; column-gap: 0.75rem; }
   .wall::after { display: none; }
   .wall button { display: block; width: 100%; max-width: none; margin-bottom: 1.1rem; break-inside: avoid; }

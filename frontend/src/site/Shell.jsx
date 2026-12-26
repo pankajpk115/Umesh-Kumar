@@ -3,7 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { MotionConfig } from 'framer-motion';
 import Cursor from './Cursor';
 import { ViewerProvider } from './Viewer';
-import { contact } from './data';
+import { contact, crafts } from './data';
 import { useHead } from './useHead';
 
 const Header = () => {
@@ -41,12 +41,13 @@ const Footer = () => (
       <p>© {new Date().getFullYear()} Umesh Kumar</p>
     </div>
     <ul>
+      <li><Link to="/portfolio">All work</Link></li>
+      {crafts.map((c) => <li key={c.id}><Link to={c.path}>{c.name}</Link></li>)}
+    </ul>
+    <ul>
       {contact.links.map(([name, url]) => (
         <li key={name}><a href={url} target="_blank" rel="noopener noreferrer">{name}</a></li>
       ))}
-    </ul>
-    <ul>
-      <li><Link to="/portfolio">All work</Link></li>
       <li><a href={contact.resume} download>Download résumé</a></li>
       <li>
         <a href="https://www.linkedin.com/in/pankaj-kumar7678/" target="_blank" rel="noopener noreferrer">Site developer</a>
@@ -58,25 +59,28 @@ const Footer = () => (
 const Shell = () => {
   const { pathname } = useLocation();
   const main = useRef(null);
-  const first = useRef(true);
+  // The pages of work are one page to look at: the pictures rearrange when the craft changes
+  const place = pathname.startsWith('/portfolio') ? '/portfolio' : pathname;
+  const last = useRef(place);
   useHead(pathname);
 
   // Start each page at the top and tell screen readers it changed
   useEffect(() => {
-    if (first.current) {
-      first.current = false;
+    if (last.current === place) {
+      if (window.scrollY > window.innerHeight * 0.75) window.scrollTo(0, 0); // from a link at the bottom
       return;
     }
+    last.current = place;
     window.scrollTo(0, 0);
     main.current.focus({ preventScroll: true });
-  }, [pathname]);
+  }, [place, pathname]);
 
   return (
     <MotionConfig reducedMotion="user">
       <ViewerProvider>
         <a href="#main" className="skip">Skip to content</a>
         <Header />
-        <main id="main" ref={main} tabIndex={-1} key={pathname}>
+        <main id="main" ref={main} tabIndex={-1} key={place}>
           <Outlet />
         </main>
         <Footer />

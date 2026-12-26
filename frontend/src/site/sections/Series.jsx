@@ -88,7 +88,7 @@ const Series = () => {
           ))}
         </ul>
         <div className="row pair">
-          <Link to="/portfolio?type=ai" className="btn">See all AI video</Link>
+          <Link to="/portfolio/ai-video" className="btn">See all AI video</Link>
           <button type="button" className="btn quiet" onClick={() => { setPlaying(false); open(film, aiFilms); }}>Open in the editor</button>
         </div>
       </div>

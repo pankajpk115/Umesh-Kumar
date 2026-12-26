@@ -148,7 +148,7 @@ const Cast = () => {
           </div>
           <p className="cast-now" aria-live="polite"><strong>{film.title}</strong>I make UGC-style ads with AI presenters. {small ? 'Swipe' : 'Scroll'} to meet all nine.</p>
           <div className="row pair">
-            <Link to="/portfolio?type=ugc" className="btn">See all {ugc.length} UGC ads</Link>
+            <Link to="/portfolio/ugc-ads" className="btn">See all {ugc.length} UGC ads</Link>
             <button type="button" className="btn quiet" onClick={() => { setWanted(false); open(film, ugc); }}>Open in the editor</button>
           </div>
         </div>

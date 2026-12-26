@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router';
+import { Link, Navigate, useLocation, useSearchParams } from 'react-router';
 import { AnimatePresence, motion } from 'framer-motion';
 import ResponsiveImage from '../../components/ResponsiveImage';
 import { crafts } from '../data';
@@ -13,7 +13,9 @@ const Work = () => {
   const [params, setParams] = useSearchParams();
   const [hover, setHover] = useState(null);
 
-  const type = crafts.some((c) => c.id === params.get('type')) ? params.get('type') : 'all';
+  const { pathname } = useLocation();
+  const craft = crafts.find((c) => c.path === pathname.replace(/\/+$/, ''));
+  const type = craft?.id || 'all';
   const names = params.get('view') === 'names';
   const shown = type === 'all' ? work : work.filter((w) => w.type === type);
   const list = useRef(null);
@@ -23,13 +25,14 @@ const Work = () => {
   // On phones the filters scroll sideways: keep the chosen one in sight
   useEffect(() => {
     const row = filters.current;
-    const chosen = row.querySelector('[aria-pressed="true"]');
+    if (!row) return; // an old link, on its way to the right page
+    const chosen = row.querySelector('[aria-current="page"]');
     row.scrollLeft = chosen.offsetLeft - (row.clientWidth - chosen.offsetWidth) / 2;
   }, [type]);
 
   // Without a mouse to point with, the preview follows the name near the middle of the screen
   useEffect(() => {
-    if (!names || !small) return;
+    if (!names || !small || !list.current) return;
     const onScroll = () => {
       const line = window.innerHeight * 0.4;
       const rows = [...list.current.children];
@@ -41,31 +44,38 @@ const Work = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, [names, small, type, work]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const tone = crafts.find((c) => c.id === type)?.tone || '#f9d63a';
+  const tone = craft?.tone || '#f9d63a';
 
-  const update = (key, value, normal) => {
-    const next = new URLSearchParams(params);
-    if (value === normal) next.delete(key);
-    else next.set(key, value);
-    setParams(next, { replace: true, preventScrollReset: true });
+  const view = (as) => {
+    setParams(as === 'names' ? { view: as } : {}, { replace: true });
     setHover(null);
   };
+
+  // Links from before each craft had a page
+  const old = crafts.find((c) => c.id === params.get('type'));
+  if (old) return <Navigate to={`${old.path}${names ? '?view=names' : ''}`} replace />;
 
   return (
     <section className="work" style={{ '--tone': tone }}>
       <div className="work-top">
-      <h1>Work</h1>
-      <div className="work-bar">
-        <div role="group" aria-label="Filter by craft" ref={filters}>
-          {[{ id: 'all', name: 'All' }, ...crafts].map((c) => (
-            <button key={c.id} type="button" aria-pressed={type === c.id} onClick={() => update('type', c.id, 'all')}>
-              {c.name} <span>{c.id === 'all' ? work.length : work.filter((w) => w.type === c.id).length}</span>
-            </button>
-          ))}
+      <h1 data-long={craft ? true : undefined}>{craft?.heading || 'Work'}</h1>
+      {craft && (
+        <div className="work-intro">
+          <p>{craft.intro}</p>
+          <Link to="/contact" className="btn">Start a project</Link>
         </div>
+      )}
+      <div className="work-bar">
+        <nav aria-label="Work by craft" ref={filters}>
+          {[{ id: 'all', name: 'All', path: '/portfolio' }, ...crafts].map((c) => (
+            <Link key={c.id} to={`${c.path}${names ? '?view=names' : ''}`} aria-current={type === c.id ? 'page' : undefined} onClick={() => setHover(null)}>
+              {c.name} <span>{c.id === 'all' ? work.length : work.filter((w) => w.type === c.id).length}</span>
+            </Link>
+          ))}
+        </nav>
         <div role="group" aria-label="View as">
-          <button type="button" aria-pressed={!names} onClick={() => update('view', 'pictures', 'pictures')}>Pictures</button>
-          <button type="button" aria-pressed={names} onClick={() => update('view', 'names', 'pictures')}>Names</button>
+          <button type="button" aria-pressed={!names} onClick={() => view('pictures')}>Pictures</button>
+          <button type="button" aria-pressed={names} onClick={() => view('names')}>Names</button>
         </div>
       </div>
       </div>
@@ -107,11 +117,12 @@ const Work = () => {
                 exit={{ opacity: 0, scale: 0.94 }}
                 transition={{ duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
                 onClick={() => open(w, shown)}
+                aria-label={`${w.title}, ${w.kind}`}
               >
                 <span className="wall-pic">
                   <ResponsiveImage
                     src={w.src}
-                    alt=""
+                    alt={`${w.title}, ${w.kind}`}
                     boxRatio={w.ratio}
                     // Phones show two columns, each 44% wide. Asking for a little less picks the 480px
                     // file, which is still sharp there, instead of one twice as wide.
