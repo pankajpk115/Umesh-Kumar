@@ -64,15 +64,16 @@ const banners = [
 ];
 
 // `model` is the real 3D file the editor opens; `floats` keeps it off the floor, `turn` faces it forward,
+// `follow` keeps one that runs around in the middle,
 // `backdrop` is the colour behind it on the home page, taken from its sheet
 const model = (title, src, file, faces, more) => ({ ...still('3d', '3D model', title, src), model: `/models/${file}.glb`, faces, ...more });
 
 export const models = [
   model('M416', '/3D/3dModeling/M416.jpg', 'm416', 18171, { backdrop: '#c3cad1', floats: true }),
-  model('Baboon', '/3D/3dModeling/baboon.jpg', 'baboon', 1824, { backdrop: '#ffb3b1' }),
-  model('Messi', '/3D/3dModeling/messi.jpg', 'messi', 1812, { backdrop: '#bcd9ee', floats: true }),
-  model('Obama', '/3D/3dModeling/obama.jpg', 'obama', 5084, { backdrop: '#f4cf6a' }),
-  model('Dog', '/3D/3dModeling/dog.jpg', 'dog', 2236, { backdrop: '#dfe7d6' }),
+  model('Baboon', '/3D/3dModeling/baboon.jpg', 'baboon', null, { backdrop: '#ffb3b1', kind: 'Animated 3D character', follow: true }),
+  model('Messi', '/3D/3dModeling/messi.jpg', 'messi', null, { backdrop: '#bcd9ee', kind: 'Animated 3D character', floats: true }),
+  model('Obama', '/3D/3dModeling/obama.jpg', 'obama', null, { backdrop: '#f4cf6a', kind: 'Animated 3D character', turn: 0.5 }),
+  model('Dog', '/3D/3dModeling/dog.jpg', 'dog', null, { backdrop: '#dfe7d6', kind: 'Animated 3D character', follow: true }),
   model('Dino Boy', '/3D/3dModeling/dino-boy.png', 'dino-boy', null, { backdrop: '#e0d7cf', kind: 'Animated 3D character', turn: -0.95 }),
 ];
 
