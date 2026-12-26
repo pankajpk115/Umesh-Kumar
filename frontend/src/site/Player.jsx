@@ -6,7 +6,7 @@ const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStar
 let quiet = false; // a visitor who mutes one film wants the next one muted too
 
 /** The film itself, with small controls */
-const Film = ({ film, ready, onReady, onFail }) => {
+const Film = ({ film, ready, onReady, onFail, onEnd }) => {
   const video = useRef(null);
   const [paused, setPaused] = useState(false);
   const [muted, setMuted] = useState(quiet);
@@ -58,7 +58,8 @@ const Film = ({ film, ready, onReady, onFail }) => {
         ref={video}
         src={film.video}
         muted={muted}
-        loop
+        loop={!onEnd}
+        onEnded={onEnd}
         playsInline
         preload="auto"
         aria-label={film.title}
@@ -97,9 +98,10 @@ const Film = ({ film, ready, onReady, onFail }) => {
  * started. Put it inside a positioned box with the film's shape.
  *
  * boxRatio: only for a film wider than its box; see `bar`
+ * onEnd: called when the film is over; without it the film starts again
  * onLeave: called when the film scrolls out of view, so two never play at once
  */
-const Player = ({ film, boxRatio, onLeave }) => {
+const Player = ({ film, boxRatio, onLeave, onEnd }) => {
   const box = useRef(null);
   const seen = useRef(false);
   const [ready, setReady] = useState(false);
@@ -119,7 +121,7 @@ const Player = ({ film, boxRatio, onLeave }) => {
   return (
     <>
       <span className="film-player" ref={box} data-ready={ready} style={{ '--bar': `${bar * 100}%` }}>
-        {!failed && <Film film={film} ready={ready} onReady={() => setReady(true)} onFail={() => { setReady(false); setFailed(true); }} />}
+        {!failed && <Film film={film} ready={ready} onEnd={onEnd} onReady={() => setReady(true)} onFail={() => { setReady(false); setFailed(true); }} />}
         {wide && <><i data-side="top" /><i data-side="bottom" /></>}
       </span>
       {!ready && !failed && <span className="film-wait" />}

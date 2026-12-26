@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import ResponsiveImage from '../../components/ResponsiveImage';
-import { crafts } from '../data';
+import { tabs } from '../data';
 import { useViewer } from '../Viewer';
 import { useSmallScreen } from '../useSmallScreen';
 import { useWork } from '../useWork';
@@ -13,11 +13,19 @@ const Work = () => {
   const [params, setParams] = useSearchParams();
   const [hover, setHover] = useState(null);
 
-  const type = crafts.some((c) => c.id === params.get('type')) ? params.get('type') : 'all';
+  const type = tabs.some((c) => c.id === params.get('type')) ? params.get('type') : 'all';
   const names = params.get('view') === 'names';
   const shown = type === 'all' ? work : work.filter((w) => w.type === type);
   const list = useRef(null);
+  const filters = useRef(null);
   const small = useSmallScreen();
+
+  // On phones the filters scroll sideways: keep the chosen one in sight
+  useEffect(() => {
+    const row = filters.current;
+    const chosen = row.querySelector('[aria-pressed="true"]');
+    row.scrollLeft = chosen.offsetLeft - (row.clientWidth - chosen.offsetWidth) / 2;
+  }, [type]);
 
   // Without a mouse to point with, the preview follows the name near the middle of the screen
   useEffect(() => {
@@ -33,7 +41,7 @@ const Work = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, [names, small, type, work]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const tone = crafts.find((c) => c.id === type)?.tone || '#f9d63a';
+  const tone = tabs.find((c) => c.id === type)?.tone || '#f9d63a';
 
   const update = (key, value, normal) => {
     const next = new URLSearchParams(params);
@@ -48,8 +56,8 @@ const Work = () => {
       <div className="work-top">
       <h1>Work</h1>
       <div className="work-bar">
-        <div role="group" aria-label="Filter by craft">
-          {[{ id: 'all', name: 'All' }, ...crafts].map((c) => (
+        <div role="group" aria-label="Filter by craft" ref={filters}>
+          {[{ id: 'all', name: 'All' }, ...tabs].map((c) => (
             <button key={c.id} type="button" aria-pressed={type === c.id} onClick={() => update('type', c.id, 'all')}>
               {c.name} <span>{c.id === 'all' ? work.length : work.filter((w) => w.type === c.id).length}</span>
             </button>

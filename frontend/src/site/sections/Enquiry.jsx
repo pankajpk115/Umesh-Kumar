@@ -5,8 +5,8 @@ import { apiService } from '../../api/api';
 import ResponsiveImage from '../../components/ResponsiveImage';
 import { allWork, contact, slug } from '../data';
 
-const needs = ['Motion graphics', 'Video editing', '3D animation', 'Graphic design', 'Filming', 'UGC video'];
-const needFor = { motion: 'Motion graphics', '3d': '3D animation', design: 'Graphic design', camera: 'Filming' };
+const needs = ['Motion graphics', 'Video editing', '3D animation', 'Graphic design', 'Filming', 'AI video', 'UGC video'];
+const needFor = { motion: 'Motion graphics', '3d': '3D animation', design: 'Graphic design', camera: 'Filming', ai: 'AI video', ugc: 'UGC video' };
 const empty = { name: '', email: '', message: '' };
 
 const Enquiry = ({ as: Title = 'h2' }) => {

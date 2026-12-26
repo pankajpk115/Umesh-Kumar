@@ -10,11 +10,11 @@ export const pages = {
   },
   '/portfolio': {
     title: 'Work: motion graphics, 3D, design and film | Umesh Kumar',
-    description: 'Motion graphics, reels, 3D models and animation, film posters, YouTube thumbnails, photos and product films by Umesh Kumar.',
+    description: 'Motion graphics, reels, 3D models and animation, AI video, UGC ads, film posters, YouTube thumbnails, photos and product films by Umesh Kumar.',
   },
   '/contact': {
     title: 'Start a project | Umesh Kumar, motion graphics artist',
-    description: 'Tell Umesh Kumar what you need: motion graphics, video editing, 3D animation, graphic design, filming or UGC video.',
+    description: 'Tell Umesh Kumar what you need: motion graphics, video editing, 3D animation, graphic design, filming, AI or UGC video.',
   },
 };
 const missing = {
@@ -58,7 +58,7 @@ export const person = (links) => ({
     url: `${SITE}/`,
     image: `${SITE}/assets/images/MG-1080.webp`,
     worksFor: { '@type': 'Organization', name: 'Ozone Overseas Private Limited' },
-    knowsAbout: ['Motion graphics', 'Video editing', '3D animation', 'Graphic design', 'Filming', 'UGC video'],
+    knowsAbout: ['Motion graphics', 'Video editing', '3D animation', 'Graphic design', 'Filming', 'AI video', 'UGC video'],
     sameAs: links.map(([, url]) => url),
   },
 });
