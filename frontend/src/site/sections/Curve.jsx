@@ -17,6 +17,19 @@ const path = ([a, b, c, d]) => `M0 ${py(0)} C${px(a)} ${py(b)} ${px(c)} ${py(d)}
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const round = (v) => Math.round(v * 100) / 100;
 
+/** How far along the move is (0 to 1, or past it) once `time` (0 to 1) has gone by */
+const valueAt = ([a, b, c, d], time) => {
+  const along = (t, p, q) => 3 * (1 - t) ** 2 * t * p + 3 * (1 - t) * t ** 2 * q + t ** 3;
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 20; i += 1) {
+    const mid = (lo + hi) / 2;
+    if (along(mid, a, c) < time) lo = mid;
+    else hi = mid;
+  }
+  return along(lo, b, d);
+};
+
 const Curve = () => {
   const [curve, setCurve] = useState(presets[0].curve);
   const word = useRef(null);
@@ -27,17 +40,29 @@ const Curve = () => {
 
   const play = useCallback((c) => {
     if (still) return;
+    const easing = `cubic-bezier(${c.join(',')})`;
     [...word.current.children].forEach((letter, i) => {
+      const { transform, fontStretch } = letter.style;
       letter.getAnimations().forEach((a) => a.cancel());
-      letter.animate(
-        [
-          { transform: 'translateY(-115%)', fontStretch: '50%' },
-          { transform: 'translateY(0)', fontStretch: '125%' },
-        ],
-        { duration: 1000, delay: i * 80, easing: `cubic-bezier(${c.join(',')})`, fill: 'backwards' }
-      );
+      Object.assign(letter.style, { transform: '', fontStretch: '' });
+      const drop = [{ transform: 'translateY(-115%)', fontStretch: '50%', easing }, { transform: 'none', fontStretch: getComputedStyle(letter).fontStretch }];
+      // A letter held in a pose is lifted out of it first, then dropped
+      const lift = transform ? [{ transform, fontStretch, easing: 'ease-in' }] : [];
+      if (lift.length) drop[0].offset = 0.18;
+      letter.animate([...lift, ...drop], { duration: lift.length ? 1220 : 1000, delay: i * 80, fill: 'backwards' });
     });
   }, [still]);
+
+  // While a handle is held, the five letters stand at five moments of the move,
+  // so the name takes the shape of the curve
+  const pose = (c) => {
+    [...word.current.children].forEach((letter, i, all) => {
+      const value = valueAt(c, (i + 0.5) / all.length);
+      letter.getAnimations().forEach((a) => a.cancel());
+      letter.style.transform = `translateY(${clamp((value - 1) * 42, -48, 22).toFixed(1)}%)`;
+      letter.style.fontStretch = `${clamp(50 + value * 75, 50, 150).toFixed(1)}%`;
+    });
+  };
 
   useEffect(() => {
     if (seen) play(presets[0].curve);
@@ -54,12 +79,13 @@ const Curve = () => {
   const onPointerMove = (e) => {
     if (dragging.current === null) return;
     const box = graph.current.getBoundingClientRect();
-    move(dragging.current, (e.clientX - box.left) / box.width, LOW + (1 - (e.clientY - box.top) / box.height) * SPAN);
+    pose(move(dragging.current, (e.clientX - box.left) / box.width, LOW + (1 - (e.clientY - box.top) / box.height) * SPAN));
   };
 
   const release = () => {
     if (dragging.current === null) return;
     dragging.current = null;
+    if (still) [...word.current.children].forEach((letter) => Object.assign(letter.style, { transform: '', fontStretch: '' }));
     play(curve);
   };
 

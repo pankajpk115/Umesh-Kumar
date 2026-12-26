@@ -13,6 +13,7 @@ import { useViewer } from '../Viewer';
 const Series = () => {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [before, setBefore] = useState(null); // the film being wiped away
   const panels = useRef(null);
   const touch = useRef(null);
   const still = useReducedMotion();
@@ -24,6 +25,7 @@ const Series = () => {
       setPlaying(false);
       return;
     }
+    if (i !== index) setBefore(still ? null : index);
     setIndex(i);
     setPlaying(play);
     // On phones the films are in a row that scrolls sideways: bring the chosen one to the middle
@@ -54,14 +56,23 @@ const Series = () => {
       </div>
 
       <div className="series-stage" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-        <ResponsiveImage key={`${film.src} behind`} className="series-behind" src={film.src} alt="" boxRatio={film.ratio} boxWidths={[[null, 10]]} />
-        <div className="series-screen" style={{ '--ratio': film.ratio }}>
-          <button type="button" onClick={() => setPlaying(true)} aria-label={`Play ${film.title}`}>
-            <ResponsiveImage key={film.src} src={film.src} alt="" boxRatio={film.ratio} boxWidths={[['(min-width: 600px)', film.ratio > 1 ? 48 : 28], [null, film.ratio > 1 ? 100 : 68]]} />
-            {!playing && <span className="btn play" aria-hidden="true">Play film</span>}
-          </button>
-          {playing && <Player key={film.src} film={film} onLeave={() => setPlaying(false)} onEnd={() => show(index + 1)} />}
-        </div>
+        {/* The new film wipes in over the one before it, from the side it stands on in the list */}
+        {aiFilms.map((f, i) => {
+          const on = i === index;
+          if (!on && i !== before) return null;
+          return (
+            <div key={f.src} className="series-layer" data-wipe={on && before !== null ? (i > before ? 'right' : 'left') : undefined} data-on={on} inert={on ? undefined : ''} onAnimationEnd={(e) => on && e.target === e.currentTarget && setBefore(null)}>
+              <ResponsiveImage className="series-behind" src={f.src} alt="" boxRatio={f.ratio} boxWidths={[[null, 10]]} />
+              <div className="series-screen" style={{ '--ratio': f.ratio }}>
+                <button type="button" onClick={() => setPlaying(true)} aria-label={`Play ${f.title}`}>
+                  <ResponsiveImage src={f.src} alt="" boxRatio={f.ratio} boxWidths={[['(min-width: 600px)', f.ratio > 1 ? 48 : 28], [null, f.ratio > 1 ? 100 : 68]]} />
+                  {!(on && playing) && <span className="btn play" aria-hidden="true">Play film</span>}
+                </button>
+                {on && playing && <Player film={f} onLeave={() => setPlaying(false)} onEnd={() => show(index + 1)} />}
+              </div>
+            </div>
+          );
+        })}
       </div>
 
       <div className="series-side">

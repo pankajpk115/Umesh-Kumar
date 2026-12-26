@@ -4,13 +4,16 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { apiService } from '../../api/api';
 import ResponsiveImage from '../../components/ResponsiveImage';
 import { allWork, contact, slug } from '../data';
+import { moveTitle } from '../titleMoves';
 
 const needs = ['Motion graphics', 'Video editing', '3D animation', 'Graphic design', 'Filming', 'AI video', 'UGC video'];
 const needFor = { motion: 'Motion graphics', '3d': '3D animation', design: 'Graphic design', camera: 'Filming', ai: 'AI video', ugc: 'UGC video' };
+const title = ['Let’s', 'make', 'it', 'move'];
 const empty = { name: '', email: '', message: '' };
 
 const Enquiry = ({ as: Title = 'h2' }) => {
   const section = useRef(null);
+  const heading = useRef(null);
   const [params] = useSearchParams();
   // The piece a visitor chose with "I want something like this"
   const [liked, setLiked] = useState(() => allWork.find((w) => slug(w) === params.get('like')) || null);
@@ -22,7 +25,11 @@ const Enquiry = ({ as: Title = 'h2' }) => {
   const stretch = useTransform(scrollYProgress, [0, 1], ['50%', '120%']);
 
   const set = (e) => setForm({ ...form, [e.target.name]: e.target.value });
-  const toggle = (need) => setPicked(picked.includes(need) ? picked.filter((p) => p !== need) : [...picked, need]);
+  const toggle = (need) => {
+    const on = !picked.includes(need);
+    setPicked(on ? [...picked, need] : picked.filter((p) => p !== need));
+    if (on && !still) moveTitle(heading.current, need);
+  };
 
   const submit = async (e) => {
     e.preventDefault();
@@ -44,8 +51,10 @@ const Enquiry = ({ as: Title = 'h2' }) => {
 
   return (
     <section className="enquiry" ref={section} id="contact">
-      <motion.div style={{ fontStretch: still ? '120%' : stretch }} className="enquiry-title">
-        <Title>Let’s make it move</Title>
+      <motion.div style={{ fontStretch: still ? '120%' : stretch }} className="enquiry-title" ref={heading}>
+        <Title aria-label={title.join(' ')}>
+          {title.map((word) => <React.Fragment key={word}><span className="title-word" aria-hidden="true">{[...word].map((l, i) => <span key={i}>{l}</span>)}</span> </React.Fragment>)}
+        </Title>
       </motion.div>
       <form onSubmit={submit}>
         {liked && (
