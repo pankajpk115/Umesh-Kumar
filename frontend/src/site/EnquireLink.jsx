@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { slug } from './data';
 
 /** Takes a visitor to the contact form with this piece of work attached */

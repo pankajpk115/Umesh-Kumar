@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import AnimatedCounter from '../components/AnimatedCounter';
 import TypewriterText from '../components/TypewriterText';
 import VideoModal from '../components/VideoModal';

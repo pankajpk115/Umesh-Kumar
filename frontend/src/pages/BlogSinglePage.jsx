@@ -1,6 +1,6 @@
 import React from "react";
 import { BsArrowsFullscreen, BsPlay } from "react-icons/bs";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 
 const BlogSinglePage = () => {
   return (

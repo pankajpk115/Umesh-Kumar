@@ -1,5 +1,5 @@
 import React from 'react';
-import { Navigate, Route, Routes, useParams } from 'react-router-dom';
+import { Navigate, Route, Routes, useParams } from 'react-router';
 import Shell from './site/Shell';
 import Home from './site/pages/Home';
 import Work from './site/pages/Work';
