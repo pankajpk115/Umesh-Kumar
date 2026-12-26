@@ -3,6 +3,9 @@ import { Link } from 'react-router-dom';
 import ResponsiveImage from '../../components/ResponsiveImage';
 import { crafts } from '../data';
 
+// "Motion graphics" in the middle of a sentence, but "3D" and "AI video" as they are
+const spoken = ({ name }) => (/^[A-Z][a-z]/.test(name) ? name.toLowerCase() : name);
+
 const Opening = () => {
   const [active, setActive] = useState(0);
   const shutters = useRef(null);
@@ -57,10 +60,10 @@ const Opening = () => {
           <span><b>Umesh</b></span>
           <span><b>Kumar</b></span>
         </h1>
-        <p>I film, design, animate and edit ads, reels, posters and 3D scenes.</p>
+        <p>I film, design, animate and edit ads, reels, posters, 3D scenes and AI video.</p>
         <div className="row">
           <Link to="/contact" className="btn">Start a project</Link>
-          <Link to={`/portfolio?type=${craft.id}`} className="btn quiet">See {craft.name === '3D' ? '3D' : craft.name.toLowerCase()}</Link>
+          <Link to={`/portfolio?type=${craft.id}`} className="btn quiet">See {spoken(craft)}</Link>
         </div>
       </div>
       <div className="shutters" ref={shutters} role="group" aria-label="Work by craft" onPointerDown={(e) => { from.current = e.clientX; }} onPointerMove={onPointerMove}>
@@ -71,7 +74,7 @@ const Opening = () => {
             className="shutter"
             style={{ '--i': i }}
             data-open={i === active}
-            aria-label={`See ${c.name === '3D' ? '3D' : c.name.toLowerCase()}`}
+            aria-label={`See ${spoken(c)}`}
             draggable={false}
             onClick={(e) => onClick(e, i)}
             onPointerEnter={(e) => e.pointerType === 'mouse' && setActive(i)}

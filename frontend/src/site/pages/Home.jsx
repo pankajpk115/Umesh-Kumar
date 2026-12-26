@@ -17,12 +17,12 @@ const Home = () => (
     <Opening />
     <Reel />
     <Curve />
+    <Series />
+    <Cast />
     <Posters />
     <Thumbnails />
     <Models />
     <Phone />
-    <Series />
-    <Cast />
     <Shoot />
     <Career />
     <Enquiry />

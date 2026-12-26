@@ -152,19 +152,15 @@ const newer = [
 ];
 export const allWork = made.flatMap((item, i) => (i % 2 && newer[(i - 1) / 2] ? [item, newer[(i - 1) / 2]] : [item])).concat(newer.slice(Math.floor(made.length / 2)));
 
-// `poster` stars Umesh; `tone` is the main light colour in that poster
+// The cards on the first slide and the tabs on the Work page. `tone` is the main
+// light colour in that poster.
 export const crafts = [
   { id: 'motion', name: 'Motion graphics', poster: '/assets/images/MG.png', tone: '#7ad0c8', alt: 'Umesh with a glowing green drawn-on mask, arms crossed, over red and teal lettering' },
   { id: '3d', name: '3D', poster: '/assets/images/3d_artist.png', tone: '#f2716b', alt: 'Umesh in a red T-shirt holding a glowing 3D object beside a wireframe head' },
   { id: 'design', name: 'Graphic design', poster: '/assets/images/GD.png', tone: '#f3a4dd', alt: 'Umesh sitting on a grey sofa with a Photoshop cushion, in front of pink lettering' },
   { id: 'camera', name: 'Camera work', poster: '/assets/images/CH.png', tone: '#f8a91c', alt: 'Umesh with a camera on his shoulder, in front of orange lettering' },
-];
-
-/** The tabs on the Work page */
-export const tabs = [
-  ...crafts,
-  { id: 'ai', name: 'AI video', tone: '#e2a35c' },
-  { id: 'ugc', name: 'UGC', tone: '#b5e550' },
+  { id: 'ai', name: 'AI video', poster: '/assets/images/AI.png', tone: '#ffc04d', alt: 'An illustrated Rani of Jhansi in a red sari, in front of tall yellow lettering' },
+  { id: 'ugc', name: 'UGC', poster: '/assets/images/UGC.png', tone: '#b5e550', alt: 'An AI-generated presenter in a dark jacket pointing at you, in front of green lettering' },
 ];
 
 export const layers = [
