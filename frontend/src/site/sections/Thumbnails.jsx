@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { LuHouse, LuMonitor, LuMoon, LuPlay, LuSearch, LuSmartphone, LuSun } from 'react-icons/lu';
 import ResponsiveImage from '../../components/ResponsiveImage';
+import { altFor } from '../alts';
 import { channel, thumbnails } from '../data';
 import Player from '../Player';
 import { useViewer } from '../Viewer';
@@ -29,9 +30,9 @@ const morph = (change) => {
 
 const Card = ({ video, small, moving, onOpen }) => (
   <li>
-    <button type="button" className="tube-card" data-small={small} data-id={video.src} onClick={() => onOpen(video)}>
+    <button type="button" className="tube-card" data-small={small} data-id={video.src} aria-label={`${video.title}, Umesh Kumar, ${video.kind}`} onClick={() => onOpen(video)}>
       <span className="tube-pic" style={{ viewTransitionName: moving ? 'tube-pic' : undefined }}>
-        <ResponsiveImage src={video.src} alt="" boxRatio={16 / 9} boxWidths={small ? [[null, 18]] : [['(min-width: 800px)', 24], [null, 92]]} />
+        <ResponsiveImage src={video.src} alt={altFor(video.source)} boxRatio={16 / 9} boxWidths={small ? [[null, 18]] : [['(min-width: 800px)', 24], [null, 92]]} />
       </span>
       {!small && <img className="tube-face" src="/assets/ukLogo.png" alt="" loading="lazy" />}
       <span className="tube-words">

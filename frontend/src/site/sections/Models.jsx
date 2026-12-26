@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useInView, useReducedMotion } from 'framer-motion';
 import ResponsiveImage from '../../components/ResponsiveImage';
+import { altFor } from '../alts';
 import { models } from '../data';
 import EnquireLink from '../EnquireLink';
 import { useViewer } from '../Viewer';
@@ -138,8 +139,8 @@ const Models = () => {
 
       <div className="models-pick" role="group" aria-label="Choose a model">
         {models.map((m, i) => (
-          <button key={m.src} type="button" aria-pressed={i === index} onClick={() => { setIndex(i); setMoving(!still); }}>
-            <ResponsiveImage src={m.src} alt="" boxRatio={1.4} boxWidths={[[null, 18]]} />
+          <button key={m.src} type="button" aria-label={m.title} aria-pressed={i === index} onClick={() => { setIndex(i); setMoving(!still); }}>
+            <ResponsiveImage src={m.src} alt={altFor(m)} boxRatio={1.4} boxWidths={[[null, 18]]} />
             {m.title}
           </button>
         ))}

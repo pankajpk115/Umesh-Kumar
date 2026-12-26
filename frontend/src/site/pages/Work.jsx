@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useSearchParams } from 'react-router';
 import { AnimatePresence, motion } from 'framer-motion';
 import ResponsiveImage from '../../components/ResponsiveImage';
+import { altFor } from '../alts';
 import { crafts } from '../data';
 import { useViewer } from '../Viewer';
 import { useSmallScreen } from '../useSmallScreen';
@@ -122,7 +123,7 @@ const Work = () => {
                 <span className="wall-pic">
                   <ResponsiveImage
                     src={w.src}
-                    alt={`${w.title}, ${w.kind}`}
+                    alt={altFor(w)}
                     boxRatio={w.ratio}
                     // Phones show two columns, each 44% wide. Asking for a little less picks the 480px
                     // file, which is still sharp there, instead of one twice as wide.

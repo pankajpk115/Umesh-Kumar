@@ -7,10 +7,10 @@ const About = () => (
     <div className="about-me">
       <h2>Motion graphics artist and video editor in Gurugram</h2>
       <p>
-        I’m Umesh Kumar, and I work from Gurugram in Delhi NCR, India. I have worked in studios and
+        I’m Umesh Kumar, and I work from Gurugram (Gurgaon) in Delhi NCR, India. I have worked in studios and
         marketing teams since 2021, including more than two years as senior motion graphics artist at Content Studio.
       </p>
-      <p>I’m open to new projects.</p>
+      <p>I’m also an AI video editor: I make films, product videos and ads with generative AI. I’m open to new projects.</p>
     </div>
     <dl>
       {questions.map(([question, answer]) => (

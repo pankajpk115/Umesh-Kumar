@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import ResponsiveImage from '../../components/ResponsiveImage';
+import { altFor } from '../alts';
 import { photos, shoots } from '../data';
 import Player from '../Player';
 import { useSmallScreen } from '../useSmallScreen';
@@ -41,7 +42,7 @@ const Shoot = () => {
           <div key={s.src} style={{ '--ratio': s.ratio }}>
             <div className="film-pic">
               <button type="button" onClick={() => setPlaying(s)} aria-label={`Play ${s.title}`}>
-                <ResponsiveImage src={s.src} alt="" boxRatio={s.ratio} boxWidths={[['(min-width: 800px)', 48], [null, 78]]} />
+                <ResponsiveImage src={s.src} alt={altFor(s)} boxRatio={s.ratio} boxWidths={[['(min-width: 800px)', 48], [null, 78]]} />
                 <span className="btn play" aria-hidden="true">Play film</span>
               </button>
               {playing === s && <Player film={s} onLeave={() => setPlaying((now) => (now === s ? null : now))} />}
