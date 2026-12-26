@@ -186,6 +186,14 @@ export const layers = [
   },
 ];
 
+export const questions = [
+  ['How much does a project cost?', 'It depends on the length, the style and how much has to be made from scratch. Tell me what you need and I will send you an estimate before any work starts.'],
+  ['How long does it take?', 'That depends on the project too. We agree on a delivery date before I start, and I deliver on time.'],
+  ['How many changes can I ask for?', 'Two rounds of changes are included.'],
+  ['Which languages do you work in?', 'Hindi and English.'],
+  ['What is a UGC ad with an AI presenter?', 'It is a short ad that looks like a customer’s own phone video. The presenter is made with AI and is not a real person.'],
+];
+
 export const contact = {
   email: 'umeshuk037@gmail.com',
   resume: '/assets/Umesh_Resume.pdf',

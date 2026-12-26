@@ -10,6 +10,7 @@ import Series from '../sections/Series';
 import Cast from '../sections/Cast';
 import Shoot from '../sections/Shoot';
 import Career from '../sections/Career';
+import About from '../sections/About';
 import Enquiry from '../sections/Enquiry';
 
 const Home = () => (
@@ -25,6 +26,7 @@ const Home = () => (
     <Thumbnails />
     <Shoot />
     <Career />
+    <About />
     <Enquiry />
   </>
 );
