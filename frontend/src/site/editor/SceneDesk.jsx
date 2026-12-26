@@ -203,7 +203,7 @@ const SceneDesk = ({ item }) => {
         {item.model && (
           <Panel title="Model">
             <p className="facts">{item.faces ? `${item.faces.toLocaleString('en-US')} faces, built in Maya.` : 'Rigged and animated in Blender.'}</p>
-            <p className="facts">{animated ? 'Press play to watch him move, and look around while he does.' : 'Choose Wireframe to see how it is built.'}</p>
+            <p className="facts">{animated ? 'Press play to watch the animation, and look around while it runs.' : 'Choose Wireframe to see how it is built.'}</p>
           </Panel>
         )}
         {!item.model && <><Panel title="Shape">

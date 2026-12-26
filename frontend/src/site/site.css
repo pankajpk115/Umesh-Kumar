@@ -177,7 +177,9 @@ section p { max-width: 46ch; text-wrap: pretty; }
   padding: clamp(1rem, 3vh, 2rem) var(--pad);
 }
 .reel-top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
-.reel-top p { color: #c9c9c9; text-align: right; }
+.reel-top p { flex: none; color: #c9c9c9; text-align: right; }
+/* Keeps the button visible on white covers */
+.monitor .btn.play, .swipe .btn.play { border-color: var(--ink); }
 .monitor { position: relative; justify-self: center; height: 100%; max-width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
 .frame { position: absolute; inset: 0; overflow: hidden; background: #000; }
 .frame > div { height: 100%; }
@@ -570,9 +572,6 @@ html:has(dialog[open]) { overflow: hidden; }
 
   .screen { display: flex; overflow: auto hidden; scroll-snap-type: x mandatory; overscroll-behavior: auto; overscroll-behavior-x: contain; }
   .slide { flex: 0 0 100%; }
-  /* The phone is nearly as wide as Google's player needs (320px), so shrink the
-     player only as far as each screen requires. That keeps its buttons big. */
-  .reel-player iframe { --shrink: 1; width: calc(100% / var(--shrink)); height: calc(100% / var(--shrink)); transform: scale(var(--shrink)); }
 
   .focus button { flex: none; height: 21rem; width: auto; max-width: 86vw; }
   .films button { flex: none; width: 78vw; }
@@ -608,8 +607,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .phone-list button:is([aria-pressed="true"], :hover) { font-stretch: 75%; }
 }
 @media (max-width: 350px) { .needs button { font-size: 0.9rem; } .phone-list button { font-size: 0.9375rem; } }
-@media (max-width: 380px) { .reel-player iframe { --shrink: 0.93; } }
-@media (max-width: 350px) { .reel-player iframe { --shrink: 0.8; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
