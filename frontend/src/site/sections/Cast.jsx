@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import ResponsiveImage from '../../components/ResponsiveImage';
 import { ugc } from '../data';
 import Player from '../Player';

@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import ResponsiveImage from '../../components/ResponsiveImage';
 import { aiFilms } from '../data';
 import Player from '../Player';

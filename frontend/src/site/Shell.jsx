@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { MotionConfig } from 'framer-motion';
 import { ViewerProvider } from './Viewer';
 import { contact } from './data';
