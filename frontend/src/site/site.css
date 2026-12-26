@@ -384,13 +384,31 @@ section p { max-width: 46ch; text-wrap: pretty; }
 /* A film playing in place, over its cover */
 .film-player { position: absolute; inset: 0; overflow: hidden; opacity: 0; transition: opacity 0.5s; pointer-events: none; background: #0c0c0c; }
 .film-player[data-ready="true"] { opacity: 1; }
-.film-player[data-ready="true"] iframe { pointer-events: auto; } /* the player's own buttons work */
-.film-player iframe { position: relative; display: block; border: 0; clip-path: inset(var(--bar) 0); }
+.film-player[data-ready="true"] :is(iframe, video, .film-bar) { pointer-events: auto; } /* the player's own buttons work */
+.film-player :is(iframe, video) { position: relative; display: block; border: 0; clip-path: inset(var(--bar) 0); }
+.film-player video { width: 100%; height: 100%; object-fit: contain; cursor: pointer; }
 /* Google's buttons are large, so its player is drawn bigger and scaled down. Every film on the site uses this. */
 iframe.compact { width: 160%; height: 160%; max-width: none; transform: scale(0.625); transform-origin: 0 0; }
 /* In a small wide box that would still cut off the button row */
 .film-player { container-type: size; }
 @container (max-width: 340px) and (min-aspect-ratio: 1) { .film-player iframe.compact { width: 200%; height: 200%; transform: scale(0.5); } }
+.film-bar {
+  position: absolute; z-index: 1; inset: auto 0 0; display: flex; align-items: center; gap: 0.15rem;
+  padding: 2rem 0.5rem 0.4rem; color: #fff; background: linear-gradient(transparent, rgb(0 0 0 / 0.65)); transition: opacity 0.3s;
+}
+.film-bar[data-awake="false"] { opacity: 0; }
+.film-player[data-ready="true"] .film-bar[data-awake="false"] { pointer-events: none; }
+.film-player .film-bar button { flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 0.4rem; }
+.film-player .film-bar button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+.film-bar svg { width: 1.15rem; height: 1.15rem; }
+.film-time { flex: none; min-width: 2.4em; font-size: 0.8125rem; font-variant-numeric: tabular-nums; text-align: right; }
+.film-bar input { flex: 1; min-width: 0; height: 2.5rem; margin: 0; appearance: none; background: none; cursor: pointer; touch-action: none; }
+.film-bar input::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: linear-gradient(90deg, #fff var(--done), rgb(255 255 255 / 0.35) var(--done)); }
+.film-bar input::-webkit-slider-thumb { appearance: none; width: 0.8rem; height: 0.8rem; margin-top: calc(1.5px - 0.4rem); border-radius: 50%; background: #fff; }
+.film-bar input::-moz-range-track { height: 3px; border-radius: 2px; background: rgb(255 255 255 / 0.35); }
+.film-bar input::-moz-range-progress { height: 3px; border-radius: 2px; background: #fff; }
+.film-bar input::-moz-range-thumb { width: 0.8rem; height: 0.8rem; border: 0; border-radius: 50%; background: #fff; }
+
 /* Each strip reaches well over the film to pick up its colours, but shows only above or below it */
 .film-player i {
   position: absolute; left: 0; right: 0; height: calc(var(--bar) * 2.6);

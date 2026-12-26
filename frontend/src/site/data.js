@@ -6,7 +6,21 @@ const ratioOf = (src) => {
 };
 const drive = (id) => `https://drive.google.com/file/d/${id}/preview`;
 
-const film = (type, kind, title, src, id) => ({ type, kind, title, src, embed: drive(id), ratio: ratioOf(src) });
+/** Short name for a piece in a link or a file, such as "play-with-me" */
+export const slug = ({ title }) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// Films with a small copy on our own storage, named after their title. The rest
+// play from Google Drive, and so does any of these if its copy cannot be loaded.
+const MEDIA = import.meta.env.VITE_MEDIA_URL || 'https://media.umeshkumar.online';
+const hosted = new Set([
+  'mahabharat-secrets', '2d-character-motion', 'ghar-ka-khana', 'quantum-dots', 'y-gut-ibs-sachets', 'spirulina', 'gallbladder-stone',
+  'mahakaal-temple', 'soul-miracle', 'content-studio-intro', 'kiwi-watch',
+]);
+
+const film = (type, kind, title, src, id) => {
+  const name = slug({ title });
+  return { type, kind, title, src, embed: drive(id), ratio: ratioOf(src), ...(hosted.has(name) && { video: `${MEDIA}/${name}.mp4` }) };
+};
 const still = (type, kind, title, src) => ({ type, kind, title, src, ratio: ratioOf(src) });
 // Shoots without a designed cover use the frame Google Drive makes for them
 const shoot = (title, id, ratio) => ({
@@ -158,5 +172,3 @@ export const contact = {
   ],
 };
 
-/** Short name for a piece in a link, such as "play-with-me" */
-export const slug = ({ title }) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

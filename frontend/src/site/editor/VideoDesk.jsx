@@ -84,7 +84,9 @@ const VideoDesk = ({ item }) => {
   const latest = useRef(null);
   latest.current = { state, before };
 
-  const url = own?.url || item.video;
+  // The editor reads the film's pixels, which needs its own request: a copy the
+  // page has already played may be cached without permission for that
+  const url = own?.url || (item.video && `${item.video}?editor`);
   const full = Boolean(url) && !failed; // false: the film plays inside Google Drive's player
   const length = ready?.duration || 0;
   const ratio = ready ? ready.videoWidth / ready.videoHeight : item.filmRatio || item.ratio;
@@ -242,6 +244,7 @@ const VideoDesk = ({ item }) => {
                 key={url}
                 ref={video}
                 src={url}
+                crossOrigin={own ? undefined : 'anonymous'}
                 playsInline
                 preload="auto"
                 onLoadedData={(e) => setReady(e.currentTarget)}
@@ -287,7 +290,7 @@ const VideoDesk = ({ item }) => {
         <Panel title="Your own video">
           <p>{full ? 'Your video stays on your device.' : 'Open a video from your device to cut it on a timeline. It is not uploaded.'}</p>
           <OpenFile accept="video/*" onFile={openOwn}>Open a video</OpenFile>
-          {failed && <p role="alert">This browser cannot open that video. Try an MP4 file.</p>}
+          {failed && own && <p role="alert">This browser cannot open that video. Try an MP4 file.</p>}
         </Panel>
       </div>
 

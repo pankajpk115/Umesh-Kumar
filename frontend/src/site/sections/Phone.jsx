@@ -52,7 +52,8 @@ const Phone = () => {
     return () => clearTimeout(timer);
   }, [index]);
 
-  const playing = wanted && allowed && inView;
+  // Our own copies may start without a click, muted; Google Drive's player may not
+  const playing = wanted && (allowed || Boolean(reels[settled].video)) && inView;
 
   const onScroll = () => {
     const { scrollTop, scrollLeft, clientHeight, clientWidth } = screen.current;
