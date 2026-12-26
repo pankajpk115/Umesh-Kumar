@@ -7,30 +7,6 @@ import { useOnScreen } from '../useOnScreen';
 import { useSmallScreen } from '../useSmallScreen';
 import { useViewer } from '../Viewer';
 
-/**
- * Browsers block a film with sound until the visitor has clicked, tapped or
- * pressed a key somewhere on the site. Google Drive's player stays black then.
- */
-const usePlaybackAllowed = () => {
-  const [allowed, setAllowed] = useState(false);
-
-  useEffect(() => {
-    if (allowed) return;
-    if (navigator.userActivation?.hasBeenActive) {
-      setAllowed(true);
-      return;
-    }
-    const check = () => {
-      if (navigator.userActivation?.hasBeenActive ?? true) setAllowed(true);
-    };
-    const events = ['click', 'keyup'];
-    events.forEach((name) => window.addEventListener(name, check));
-    return () => events.forEach((name) => window.removeEventListener(name, check));
-  }, [allowed]);
-
-  return allowed;
-};
-
 const SCREEN = 9 / 16;
 
 const Phone = () => {
@@ -40,7 +16,6 @@ const Phone = () => {
   const [settled, setSettled] = useState(0); // the reel the visitor stopped on
   const still = useReducedMotion();
   const [wanted, setWanted] = useState(!still);
-  const allowed = usePlaybackAllowed();
   const inView = useOnScreen(handset);
   const open = useViewer();
   // On a real phone the reels move sideways, so swiping up still scrolls the page
@@ -52,8 +27,7 @@ const Phone = () => {
     return () => clearTimeout(timer);
   }, [index]);
 
-  // Our own copies may start without a click, muted; Google Drive's player may not
-  const playing = wanted && (allowed || Boolean(reels[settled].video)) && inView;
+  const playing = wanted && inView;
 
   const onScroll = () => {
     const { scrollTop, scrollLeft, clientHeight, clientWidth } = screen.current;

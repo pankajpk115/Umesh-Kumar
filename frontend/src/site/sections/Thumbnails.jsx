@@ -133,7 +133,7 @@ const Thumbnails = () => {
               <div>
                 <div className="tube-player" style={{ viewTransitionName: 'tube-pic' }}>
                   <ResponsiveImage src={watching.src} alt={watching.title} boxRatio={16 / 9} boxWidths={[['(min-width: 800px)', 62], [null, 95]]} loading="eager" />
-                  {watching.embed && !playing && (
+                  {watching.video && !playing && (
                     <button type="button" className="tube-play" onClick={() => setPlaying(true)} aria-label={`Play ${watching.title}`}><LuPlay aria-hidden="true" /></button>
                   )}
                   {playing && <Player key={watching.src} film={watching} onLeave={() => setPlaying(false)} />}

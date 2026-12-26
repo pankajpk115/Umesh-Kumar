@@ -12,8 +12,8 @@ const ViewerContext = createContext(() => {});
 export const useViewer = () => useContext(ViewerContext);
 
 const tabsFor = (item) => {
-  if (item.type !== '3d') return item.embed ? ['video'] : ['photo'];
-  return item.embed ? ['video', 'scene'] : ['scene', 'photo'];
+  if (item.type !== '3d') return item.video ? ['video'] : ['photo'];
+  return item.video ? ['video', 'scene'] : ['scene', 'photo'];
 };
 const tabNames = { video: 'Film', photo: 'Picture', scene: '3D scene' };
 const desks = { video: VideoDesk, photo: ImageDesk, scene: SceneDesk };

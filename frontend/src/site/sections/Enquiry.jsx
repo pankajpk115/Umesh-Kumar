@@ -50,7 +50,7 @@ const Enquiry = ({ as: Title = 'h2' }) => {
       <form onSubmit={submit}>
         {liked && (
           <div className="wide liked">
-            <ResponsiveImage src={liked.src} alt="" boxRatio={1.4} boxWidths={[[null, 24]]} loading="eager" referrerPolicy="no-referrer" />
+            <ResponsiveImage src={liked.src} alt="" boxRatio={1.4} boxWidths={[[null, 24]]} loading="eager" />
             <p>You want something like<strong>{liked.title}</strong>{liked.kind}</p>
             <button type="button" onClick={() => setLiked(null)}>Remove</button>
           </div>

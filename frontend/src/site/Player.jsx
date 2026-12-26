@@ -5,7 +5,7 @@ import { useOnScreen } from './useOnScreen';
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 let quiet = false; // a visitor who mutes one film wants the next one muted too
 
-/** Our own copy of the film: starts at once and has small controls */
+/** The film itself, with small controls */
 const Film = ({ film, ready, onReady, onFail }) => {
   const video = useRef(null);
   const [paused, setPaused] = useState(false);
@@ -92,27 +92,6 @@ const Film = ({ film, ready, onReady, onFail }) => {
   );
 };
 
-/** Google Drive's player, for films that are not on our own storage yet */
-const DriveFilm = ({ film, ready, onReady }) => {
-  const frame = useRef(null);
-
-  useEffect(() => {
-    let timer = setTimeout(onReady, 14000);
-    const onMessage = (e) => {
-      if (e.source !== frame.current?.contentWindow) return;
-      clearTimeout(timer);
-      timer = setTimeout(onReady, 2500);
-    };
-    window.addEventListener('message', onMessage);
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener('message', onMessage);
-    };
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
-
-  return <iframe className="compact" ref={frame} src={`${film.embed}?autoplay=1`} title={film.title} allow="autoplay; fullscreen" allowFullScreen tabIndex={ready ? 0 : -1} />;
-};
-
 /**
  * Plays a film in place, over its cover, which stays visible until the film has
  * started. Put it inside a positioned box with the film's shape.
@@ -126,7 +105,6 @@ const Player = ({ film, boxRatio, onLeave }) => {
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const onScreen = useOnScreen(box, 0.3);
-  const own = Boolean(film.video) && !failed;
   const wide = boxRatio && film.filmRatio > boxRatio;
   // A film wider than the box has black bars above and below it. They are cut
   // off, and frosted glass over the film's edge spreads its colours there.
@@ -141,12 +119,16 @@ const Player = ({ film, boxRatio, onLeave }) => {
   return (
     <>
       <span className="film-player" ref={box} data-ready={ready} style={{ '--bar': `${bar * 100}%` }}>
-        {own
-          ? <Film film={film} ready={ready} onReady={() => setReady(true)} onFail={() => { setReady(false); setFailed(true); }} />
-          : <DriveFilm film={film} ready={ready} onReady={() => setReady(true)} />}
+        {!failed && <Film film={film} ready={ready} onReady={() => setReady(true)} onFail={() => { setReady(false); setFailed(true); }} />}
         {wide && <><i data-side="top" /><i data-side="bottom" /></>}
       </span>
-      {!ready && <span className="film-wait" />}
+      {!ready && !failed && <span className="film-wait" />}
+      {failed && (
+        <span className="film-failed" role="alert">
+          This film could not be loaded.
+          <button type="button" onClick={() => setFailed(false)}>Try again</button>
+        </span>
+      )}
     </>
   );
 };

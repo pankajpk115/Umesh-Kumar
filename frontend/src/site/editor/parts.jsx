@@ -69,7 +69,7 @@ const Presets = ({ look, onPick, picture, simple }) => {
         <button key={p.name} type="button" aria-pressed={sameLook(p.look, look)} onClick={() => onPick(p.look)}>
           {simple ? (
             <span className="simple-pic">
-              <img src={picture} alt="" referrerPolicy="no-referrer" style={cssLook(p.look)} />
+              <img src={picture} alt="" style={cssLook(p.look)} />
               <i className="warmth" style={cssWarmth(p.look)} />
               <i className="vignette" style={cssVignette(p.look)} />
             </span>

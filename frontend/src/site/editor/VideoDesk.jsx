@@ -87,7 +87,7 @@ const VideoDesk = ({ item }) => {
   // The editor reads the film's pixels, which needs its own request: a copy the
   // page has already played may be cached without permission for that
   const url = own?.url || (item.video && `${item.video}?editor`);
-  const full = Boolean(url) && !failed; // false: the film plays inside Google Drive's player
+  const full = Boolean(url) && !failed; // false: the film could not be loaded, so its cover is shown
   const length = ready?.duration || 0;
   const ratio = ready ? ready.videoWidth / ready.videoHeight : item.filmRatio || item.ratio;
 
@@ -226,7 +226,7 @@ const VideoDesk = ({ item }) => {
       <div className="desk-bar">
         <div className="desk-options">
           <button type="button" className="mini" onClick={addText} disabled={Boolean(text)}><LuType aria-hidden="true" /> Add title</button>
-          <span className="hint">{full ? 'Space plays. Comma and full stop step one frame.' : 'Press play on the film, then change its look while it runs.'}</span>
+          <span className="hint">{full ? 'Space plays. Comma and full stop step one frame.' : 'This film could not be loaded, so you are seeing its cover. Check your connection and open it again.'}</span>
         </div>
         <div className="desk-actions">
           <button type="button" className="mini icon" disabled={!canUndo} onClick={undo} aria-label="Undo"><LuUndo2 /></button>
@@ -258,7 +258,7 @@ const VideoDesk = ({ item }) => {
             </>
           ) : (
             <>
-              <iframe className="compact" src={item.embed} title={item.title} allow="autoplay; fullscreen" allowFullScreen style={cssLook(look)} />
+              <img src={fileFor(item.src)} alt={item.title} style={cssLook(look)} />
               <div className="through warmth" style={cssWarmth(look)} />
               <div className="through vignette" style={cssVignette(look)} />
               {text && !before && !state.hidden.text && (
