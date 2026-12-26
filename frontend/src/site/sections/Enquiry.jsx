@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { useSearchParams } from 'react-router';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { apiService } from '../../api/api';
@@ -20,6 +21,8 @@ const Enquiry = ({ as: Title = 'h2' }) => {
   const [picked, setPicked] = useState(() => (liked ? [liked.kind === 'Reel' ? 'Video editing' : needFor[liked.type]] : []));
   const [form, setForm] = useState(empty);
   const [status, setStatus] = useState({ state: 'idle' });
+  // Whole words until a move needs the letters, so search engines read the title as text
+  const [split, setSplit] = useState(false);
   const still = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: section, offset: ['start end', 'start 15%'] });
   const stretch = useTransform(scrollYProgress, [0, 1], ['50%', '120%']);
@@ -28,7 +31,10 @@ const Enquiry = ({ as: Title = 'h2' }) => {
   const toggle = (need) => {
     const on = !picked.includes(need);
     setPicked(on ? [...picked, need] : picked.filter((p) => p !== need));
-    if (on && !still) moveTitle(heading.current, need);
+    if (on && !still) {
+      flushSync(() => setSplit(true));
+      moveTitle(heading.current, need);
+    }
   };
 
   const submit = async (e) => {
@@ -52,8 +58,8 @@ const Enquiry = ({ as: Title = 'h2' }) => {
   return (
     <section className="enquiry" ref={section} id="contact">
       <motion.div style={{ fontStretch: still ? '120%' : stretch }} className="enquiry-title" ref={heading}>
-        <Title aria-label={title.join(' ')}>
-          {title.map((word) => <React.Fragment key={word}><span className="title-word" aria-hidden="true">{[...word].map((l, i) => <span key={i}>{l}</span>)}</span> </React.Fragment>)}
+        <Title aria-label={split ? title.join(' ') : undefined}>
+          {title.map((word) => <React.Fragment key={word}><span className="title-word" aria-hidden={split || undefined}>{split ? [...word].map((l, i) => <span key={i}>{l}</span>) : word}</span> </React.Fragment>)}
         </Title>
       </motion.div>
       <form onSubmit={submit}>
