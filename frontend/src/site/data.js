@@ -107,18 +107,18 @@ export const shoots = [
   shoot('Kidney care'),
 ];
 
-// Ads fronted by presenters who were generated with AI
-const presenter = (title) => film('ugc', 'UGC ad with an AI presenter', title, `/ugc/${slug({ title })}.jpg`);
+// Ads fronted by presenters who were generated with AI. `who` is the word for each in the headline.
+const presenter = (who, title) => ({ ...film('ugc', 'UGC ad with an AI presenter', title, `/ugc/${slug({ title })}.jpg`), who });
 export const ugc = [
-  presenter('One pen, every day'), // the one on the home page
-  presenter('Help for first-time buyers'),
-  presenter('Don’t give up on home buying'),
-  presenter('Closer to your own home'),
-  presenter('Home equity for a new kitchen'),
-  presenter('New Jersey home buying mistakes'),
-  presenter('DSCR loans for investors'),
-  presenter('Your first home in Florida'),
-  presenter('VA loan, zero down payment'),
+  presenter('man', 'One pen, every day'),
+  presenter('woman', 'Help for first-time buyers'),
+  presenter('man', 'Don’t give up on home buying'),
+  presenter('woman', 'Closer to your own home'),
+  presenter('woman', 'New Jersey home buying mistakes'),
+  presenter('man', 'Your first home in Florida'),
+  presenter('woman', 'Home equity for a new kitchen'),
+  presenter('woman', 'DSCR loans for investors'),
+  presenter('woman', 'VA loan, zero down payment'),
 ];
 
 // `short` is the name under its small picture

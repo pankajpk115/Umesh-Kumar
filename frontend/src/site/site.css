@@ -457,24 +457,36 @@ section p { max-width: 46ch; text-wrap: pretty; }
 .series .btn.quiet { background: transparent; color: #fff; }
 @media (hover: hover) { .series .btn:not(.play):hover { background: transparent; color: #fff; } .series .btn.quiet:hover { background: #fff; color: var(--ink); } }
 
-/* UGC: one presenter, and a line that appears like the captions in the ads */
-.cast {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; column-gap: clamp(1.5rem, 6vw, 7rem);
-  padding: clamp(4rem, 7vw, 7rem) var(--pad); background: #b5e550; /* the caption green of the ads */
+/* UGC: the page's scroll turns a carousel of AI presenters */
+.cast { height: calc(100svh + var(--count) * 42svh); background: #b5e550; /* the caption green of the ads */ }
+.cast-inner {
+  --tall: clamp(17rem, 56svh, 40rem);
+  position: sticky; top: 0; display: grid; grid-template-rows: auto auto auto; align-content: space-evenly; height: max(100svh, 38rem); padding: 1.5rem var(--pad) 1.75rem; overflow: hidden;
 }
-.cast h2 { grid-area: 1 / 1; align-self: end; max-width: 6em; font-size: clamp(2.6rem, 8.2vw, 9rem); line-height: 0.95; }
-.cast h2 span { display: inline-block; }
-.cast h2 span[data-loud="true"] { padding: 0 0.12em 0.05em; background: var(--ink); color: #fff; }
-.cast-text { grid-area: 2 / 1; }
-.cast p { margin: 1.75rem 0 2rem; }
+.cast h2 { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.24em; max-width: none; font-size: clamp(2.6rem, min(6.6vw, 13svh), 8rem); line-height: 1; }
+.cast-line { display: flex; gap: 0 0.24em; }
+.word[data-loud="true"] { padding: 0 0.12em 0.05em; background: var(--ink); color: #fff; }
 @media (prefers-reduced-motion: no-preference) {
-  .cast h2[data-said="false"] span { opacity: 0; }
-  .cast h2[data-said="true"] span { animation: say 0.32s var(--ease) calc(var(--i) * 0.22s) backwards; }
+  .cast h2[data-said="false"] .word { opacity: 0; }
+  .cast h2[data-said="true"] .word { animation: say 0.32s var(--ease) calc(var(--i) * 0.2s) backwards; }
 }
 @keyframes say { from { opacity: 0; transform: translateY(0.25em) scale(0.8); } }
-.face { grid-area: 1 / 2 / 3; position: relative; width: clamp(14rem, min(82svh, 48rem) * 9 / 16, 36vw); aspect-ratio: 9 / 16; overflow: hidden; border-radius: 0.75rem; background: var(--ink); }
+.faces { position: relative; height: var(--tall); perspective: 1500px; }
+.face { position: absolute; top: 0; left: calc(50% - var(--tall) * 9 / 32); width: calc(var(--tall) * 9 / 16); height: 100%; overflow: hidden; border-radius: 0.75rem; background: var(--ink); }
 .face > button { display: block; width: 100%; height: 100%; }
 .face img { width: 100%; height: 100%; object-fit: cover; }
+.face .btn.play { left: 0.75rem; bottom: 0.75rem; padding-inline: 1.1rem; white-space: nowrap; }
+.cast-foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(8rem, 22rem) minmax(0, 1fr); align-items: center; gap: 1rem clamp(1rem, 2.5vw, 2.5rem); }
+.cast-now { order: -1; max-width: 32ch; }
+.cast-now strong { display: block; font: 700 1.35rem/1.25 "Anybody", sans-serif; }
+.cast-foot .row { flex-wrap: nowrap; justify-content: flex-end; }
+.cast-foot .btn { white-space: nowrap; }
+@media (max-width: 1150px) { .cast-foot { grid-template-columns: minmax(0, 1fr) minmax(6rem, 11rem) auto; } .cast-foot .btn { padding-inline: 0.9rem; font-size: 0.9375rem; } }
+.stories { display: flex; gap: 0.35rem; }
+.stories button { flex: 1; display: grid; align-items: center; height: 2.75rem; }
+.stories i { height: 5px; border-radius: 3px; background: rgb(20 20 20 / 0.25); transition: background-color 0.3s, height 0.3s var(--ease); }
+.stories button[data-seen="true"] i { background: var(--ink); }
+.stories button[aria-current="true"] i { height: 11px; }
 
 /* Shoot: pull focus */
 .shoot { padding: clamp(5rem, 9vw, 9rem) var(--pad); background: #e4ebed; /* the studio backdrop */ }
@@ -694,12 +706,27 @@ html:has(dialog[open]) { overflow: hidden; }
   .wall-name { font-size: 0.9375rem; }
 }
 
-/* The AI and UGC sections keep two columns on tablets and stack on phones */
-@media (max-width: 800px) { .series, .cast { padding-block: 3.5rem; } .series { --stage: clamp(22rem, 62svh, 36rem); } }
+/* The AI section keeps two columns on tablets and stacks on phones */
+@media (max-width: 800px), (max-height: 500px) {
+  /* A strip to swipe, so scrolling down always moves the page */
+  .cast { height: auto; }
+  .cast-inner { --tall: calc(min(70vw, 21rem) * 16 / 9); position: static; display: block; height: auto; padding-block: 3.5rem; }
+  .cast h2 { display: block; font-size: min(15vw, 6.5rem); line-height: 0.98; }
+  .cast-line { display: flex; }
+  .faces { display: flex; gap: 0.9rem; margin: 1.5rem calc(var(--pad) * -1) 0; padding-inline: calc(50% - var(--tall) * 9 / 32); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; perspective: 900px; }
+  .faces::-webkit-scrollbar { display: none; }
+  .face { position: relative; left: auto; flex: none; scroll-snap-align: center; }
+  .cast-foot { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; margin-top: 0.75rem; }
+  .cast-now { order: 0; max-width: 40ch; }
+  .cast-foot .row { justify-content: flex-start; margin-top: 0.75rem; }
+}
+/* A phone held sideways: the line on one row and shorter cards */
+@media (max-height: 500px) and (min-width: 600px) { .cast-inner { --tall: 78svh; } .cast h2 { display: flex; justify-content: flex-start; font-size: 6vw; } }
+@media (max-width: 800px) { .series { padding-block: 3.5rem; --stage: clamp(22rem, 62svh, 36rem); } }
 @media (min-width: 600px) and (max-width: 1100px) { .panels { gap: 0.7rem 0.6rem; } .panels button { font-size: 0.8125rem; } .series-now strong { min-height: 2.5em; align-content: end; } }
 @media (max-width: 599px) {
-  .series, .cast { grid-template-columns: minmax(0, 1fr); }
-  .series > *, .cast > * { grid-area: auto; }
+  .series { grid-template-columns: minmax(0, 1fr); }
+  .series > * { grid-area: auto; }
   .series { --stage: clamp(19rem, 54svh, 30rem); }
   .series h2 { max-width: none; font-size: min(7.7vw, 2.6rem); white-space: nowrap; }
   .series-text p { margin-top: 0.5rem; }
@@ -710,11 +737,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .panels { display: flex; gap: 0.7rem; margin: 0.9rem calc(var(--pad) * -1) 1.25rem; padding: 5px var(--pad); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
   .panels::-webkit-scrollbar { display: none; }
   .panels li { flex: 0 0 6.6rem; }
-  /* The line, then the man himself, then the explanation */
-  .cast h2 { max-width: none; font-size: min(14.2vw, 5.4rem); }
-  .face { width: 100%; aspect-ratio: 3 / 4; margin-top: 1.25rem; }
-  .face img, .face .film-player video { object-fit: cover; object-position: 50% 25%; }
-  .cast p { margin: 1.1rem 0 1.25rem; }
 }
 /* Two buttons side by side, as soon as there is room for both */
 @media (min-width: 360px) and (max-width: 599px) { .pair { flex-wrap: nowrap; gap: 0.6rem; } .pair > .btn:not(.play) { flex: 1 1 0; padding-inline: 0.5rem; white-space: nowrap; font-size: 0.9375rem; } }
