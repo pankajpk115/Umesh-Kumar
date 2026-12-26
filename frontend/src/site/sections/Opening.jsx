@@ -61,17 +61,17 @@ const Opening = () => {
           <span><b>Umesh</b></span>{' '}
           <span><b>Kumar</b></span>
         </h1>
-        <p>I film, design, animate and edit ads, reels, posters, 3D scenes and AI video.</p>
+        <p>Motion graphics artist and video editor in Gurugram. I make ads, reels, posters, 3D scenes and AI video.</p>
         <div className="row">
           <Link to="/contact" className="btn">Start a project</Link>
-          <Link to={`/portfolio?type=${craft.id}`} className="btn quiet">See {spoken(craft)}</Link>
+          <Link to={craft.path} className="btn quiet">See {spoken(craft)}</Link>
         </div>
       </div>
       <div className="shutters" ref={shutters} role="group" aria-label="Work by craft" onPointerDown={(e) => { from.current = e.clientX; }} onPointerMove={onPointerMove}>
         {crafts.map((c, i) => (
           <Link
             key={c.id}
-            to={`/portfolio?type=${c.id}`}
+            to={c.path}
             className="shutter"
             style={{ '--i': i }}
             data-open={i === active}

@@ -26,15 +26,16 @@ const server = await createServer({
   optimizeDeps: { noDiscovery: true },
 });
 try {
-  const { SITE, headFor, paths, render, schema } = await server.ssrLoadModule('/src/prerender.jsx');
+  const { SITE, headFor, paths, picturesOn, render, schemaFor } = await server.ssrLoadModule('/src/prerender.jsx');
   const template = await readFile(join(dist, 'index.html'), 'utf8');
 
   const build = (path, id = path) => {
     const { title, tags } = headFor(path);
+    const schema = schemaFor(path);
     const head = [
       `<title>${escape(title)}</title>`,
       ...tags.map(([name, attributes]) => `<${name} ${Object.entries(attributes).map(([k, v]) => `${k}="${escape(v)}"`).join(' ')} data-page>`),
-      ...(path === '/' ? [`<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`] : []),
+      ...(schema ? [`<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`] : []),
     ].join('\n\t');
     const html = replace(template, /<!--page-->[\s\S]*<!--\/page-->/, head);
     return replace(html, /<div id="root"><\/div>/, `<div id="root" data-path="${id}" data-built="${built}">${render(path)}</div>`);
@@ -47,8 +48,8 @@ try {
   }
   await writeFile(join(dist, '404.html'), build('/404', '404'));
   await writeFile(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${paths.map((path) => `  <url><loc>${SITE}${path}</loc></url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${paths.map((path) => `  <url><loc>${SITE}${path}</loc>${picturesOn(path).map((src) => `\n    <image:image><image:loc>${escape(src)}</image:loc></image:image>`).join('')}</url>`).join('\n')}
 </urlset>
 `);
   await writeFile(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
