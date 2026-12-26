@@ -6,7 +6,15 @@ const ratioOf = (src) => {
 };
 const drive = (id) => `https://drive.google.com/file/d/${id}/preview`;
 
-const film = (type, kind, title, src, id) => ({ type, kind, title, src, embed: drive(id), ratio: ratioOf(src) });
+/** Short name for a piece in a link or a file, such as "play-with-me" */
+export const slug = ({ title }) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// Every film has a small copy on our own storage, named after its title. If a copy
+// cannot be loaded, the film plays from Google Drive instead.
+const MEDIA = import.meta.env.VITE_MEDIA_URL || 'https://media.umeshkumar.online';
+const copy = (title) => `${MEDIA}/${slug({ title })}.mp4`;
+
+const film = (type, kind, title, src, id) => ({ type, kind, title, src, embed: drive(id), video: copy(title), ratio: ratioOf(src) });
 const still = (type, kind, title, src) => ({ type, kind, title, src, ratio: ratioOf(src) });
 // Shoots without a designed cover use the frame Google Drive makes for them
 const shoot = (title, id, ratio) => ({
@@ -15,6 +23,7 @@ const shoot = (title, id, ratio) => ({
   title,
   src: `https://drive.google.com/thumbnail?id=${id}&sz=w1280`,
   embed: drive(id),
+  video: copy(title),
   ratio,
 });
 
@@ -158,5 +167,3 @@ export const contact = {
   ],
 };
 
-/** Short name for a piece in a link, such as "play-with-me" */
-export const slug = ({ title }) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
