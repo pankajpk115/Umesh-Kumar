@@ -126,7 +126,7 @@ const ai = (kind, title, short = title) => ({ ...film('ai', kind, title, `/ai/${
 /** The home page shows one film from each project; the Work page has them all */
 export const aiFilms = [
   ai('AI film', 'Jhansi ki Rani: She was Manu', 'Jhansi ki Rani'),
-  ai('AI film', 'The Billionaire’s Challenge: The offer', 'The Billionaire’s Challenge'),
+  ai('AI film', 'The Billionaire’s Challenge: The offer', 'Billionaire’s Challenge'),
   ai('AI product film', '3TENX Hydrify gloss mist', '3TENX gloss mist'),
   ai('AI product film', 'TVS motorcycle'),
   ai('AI teaser', 'Samurai Jack teaser', 'Samurai Jack'),

@@ -427,44 +427,52 @@ section p { max-width: 46ch; text-wrap: pretty; }
 @media (hover: hover) { .phone-list button:hover { font-stretch: 122%; } }
 .phone-list button[aria-pressed="true"] { text-decoration: underline 3px; text-underline-offset: 0.25em; }
 
-/* AI video: a screen, and the films laid out like comic panels */
+/* AI video: a stage that never changes size, and the films to put on it */
 .series {
-  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(1.75rem, 5vw, 5.5rem);
+  --stage: clamp(22rem, 78svh, 46rem);
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-content: center; column-gap: clamp(1.5rem, 4.5vw, 5rem);
   padding: clamp(4rem, 7vw, 7rem) var(--pad); background: #143231; /* the night scenes of Jhansi ki Rani */ color: #fff;
 }
-.series-screen { position: relative; width: min(calc(min(80svh, 46rem) * var(--ratio)), 32vw); aspect-ratio: var(--ratio); overflow: hidden; border-radius: 0.75rem; background: #0b1f1e; }
-.series[data-wide="true"] .series-screen { width: min(calc(72svh * var(--ratio)), 50vw); }
+.series-text { grid-area: 1 / 2; align-self: end; }
+.series-side { grid-area: 2 / 2; }
+.series-stage {
+  grid-area: 1 / 1 / 3; position: relative; container-type: size; display: grid; place-items: center;
+  height: var(--stage); overflow: hidden; border-radius: 0.75rem; background: #0b1f1e; touch-action: pan-y;
+}
+.series-behind { position: absolute; inset: -12%; width: 124%; height: 124%; max-width: none; object-fit: cover; filter: blur(34px) brightness(0.5) saturate(1.2); }
+.series-screen { position: relative; width: min(100cqw, 100cqh * var(--ratio)); aspect-ratio: var(--ratio); overflow: hidden; background: #0b1f1e; }
 .series-screen > button { display: block; width: 100%; height: 100%; }
 .series-screen img { width: 100%; height: 100%; object-fit: cover; }
-.series-side > p { margin-top: 1rem; color: #c9dad7; }
-.panels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem 0.8rem; max-width: 46rem; margin-top: 2rem; }
+.series-text p { margin-top: 1rem; color: #c9dad7; }
+.series-now { display: grid; margin-top: 1.75rem; color: #c9dad7; }
+.series-now strong { font: 700 1.35rem/1.25 "Anybody", sans-serif; color: #fff; }
+.panels { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem 0.8rem; margin: 1.25rem 0 1.75rem; }
 .panels button { display: block; width: 100%; font-size: 0.875rem; font-weight: 600; line-height: 1.3; color: #c9dad7; }
 .panels button > span { display: block; aspect-ratio: 1; margin-bottom: 0.45rem; overflow: hidden; border-radius: 0.35rem; background: #0b1f1e; }
 .panels img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: scale 0.6s var(--ease); }
 .panels button[aria-pressed="true"] { color: #fff; }
 .panels button[aria-pressed="true"] > span { outline: 3px solid #e2a35c; outline-offset: 2px; }
 @media (hover: hover) { .panels button:hover { color: #fff; } .panels button:hover img { scale: 1.07; } }
-.series-side > .series-now { display: grid; margin: 1.5rem 0 1.25rem; }
-.series-now strong { font: 700 1.35rem/1.25 "Anybody", sans-serif; color: #fff; }
 .series .btn { background: #fff; border-color: #fff; color: var(--ink); }
 .series .btn.quiet { background: transparent; color: #fff; }
 @media (hover: hover) { .series .btn:not(.play):hover { background: transparent; color: #fff; } .series .btn.quiet:hover { background: #fff; color: var(--ink); } }
 
 /* UGC: one presenter, and a line that appears like the captions in the ads */
 .cast {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(2rem, 6vw, 7rem);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; column-gap: clamp(1.5rem, 6vw, 7rem);
   padding: clamp(4rem, 7vw, 7rem) var(--pad); background: #b5e550; /* the caption green of the ads */
 }
-.cast h2 { max-width: 6em; font-size: clamp(3rem, 8.2vw, 9rem); line-height: 0.95; }
+.cast h2 { grid-area: 1 / 1; align-self: end; max-width: 6em; font-size: clamp(2.6rem, 8.2vw, 9rem); line-height: 0.95; }
 .cast h2 span { display: inline-block; }
 .cast h2 span[data-loud="true"] { padding: 0 0.12em 0.05em; background: var(--ink); color: #fff; }
+.cast-text { grid-area: 2 / 1; }
 .cast p { margin: 1.75rem 0 2rem; }
 @media (prefers-reduced-motion: no-preference) {
   .cast h2[data-said="false"] span { opacity: 0; }
   .cast h2[data-said="true"] span { animation: say 0.32s var(--ease) calc(var(--i) * 0.22s) backwards; }
 }
 @keyframes say { from { opacity: 0; transform: translateY(0.25em) scale(0.8); } }
-.face { position: relative; width: min(calc(min(82svh, 48rem) * 9 / 16), 36vw); aspect-ratio: 9 / 16; overflow: hidden; border-radius: 0.75rem; background: var(--ink); }
+.face { grid-area: 1 / 2 / 3; position: relative; width: clamp(14rem, min(82svh, 48rem) * 9 / 16, 36vw); aspect-ratio: 9 / 16; overflow: hidden; border-radius: 0.75rem; background: var(--ink); }
 .face > button { display: block; width: 100%; height: 100%; }
 .face img { width: 100%; height: 100%; object-fit: cover; }
 
@@ -659,19 +667,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .screen { display: flex; overflow: auto hidden; scroll-snap-type: x mandatory; overscroll-behavior: auto; overscroll-behavior-x: contain; }
   .slide { flex: 0 0 100%; }
 
-  .series, .series[data-wide="true"], .cast { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding-block: 3.5rem; }
-  .series-screen, .series[data-wide="true"] .series-screen, .face { width: 100%; max-width: var(--column); }
-  /* The heading comes before the film here */
-  .series-side { display: contents; }
-  .series h2 { order: -3; }
-  .series-side > p:not(.series-now) { order: -2; margin: -0.75rem 0 0; }
-  .series-screen { order: -1; }
-  .series-side > .series-now { margin: -0.5rem 0 0; }
-  .panels { display: flex; max-width: none; gap: 0.7rem; margin: 0 calc(var(--pad) * -1); padding: 5px var(--pad); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
-  .panels li { flex: 0 0 7.25rem; }
-  .cast h2 { font-size: clamp(3.4rem, 18vw, 6rem); }
-  .cast p { margin: 1.25rem 0 1.5rem; }
-
   .focus button { flex: none; height: 21rem; width: auto; max-width: 86vw; }
   .focus button[data-focus="false"] img { filter: blur(5px); transform: scale(1.03); }
   .focus button[data-focus="true"]::after { opacity: 1; scale: 1; }
@@ -698,6 +693,31 @@ html:has(dialog[open]) { overflow: hidden; }
   .wall button { display: block; width: 100%; max-width: none; margin-bottom: 1.1rem; break-inside: avoid; }
   .wall-name { font-size: 0.9375rem; }
 }
+
+/* The AI and UGC sections keep two columns on tablets and stack on phones */
+@media (max-width: 800px) { .series, .cast { padding-block: 3.5rem; } .series { --stage: clamp(22rem, 62svh, 36rem); } }
+@media (min-width: 600px) and (max-width: 1100px) { .panels { gap: 0.7rem 0.6rem; } .panels button { font-size: 0.8125rem; } .series-now strong { min-height: 2.5em; align-content: end; } }
+@media (max-width: 599px) {
+  .series, .cast { grid-template-columns: minmax(0, 1fr); }
+  .series > *, .cast > * { grid-area: auto; }
+  .series { --stage: clamp(19rem, 54svh, 30rem); }
+  .series h2 { max-width: none; font-size: min(7.7vw, 2.6rem); white-space: nowrap; }
+  .series-text p { margin-top: 0.5rem; }
+  .series-stage { margin: 1.25rem calc(var(--pad) * -1) 0; border-radius: 0; }
+  .series-now { margin-top: 1rem; }
+  /* Every title fits on one line, so nothing below it moves */
+  .series-now strong { font-size: min(4.6vw, 1.35rem); font-stretch: 84%; white-space: nowrap; }
+  .panels { display: flex; gap: 0.7rem; margin: 0.9rem calc(var(--pad) * -1) 1.25rem; padding: 5px var(--pad); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .panels::-webkit-scrollbar { display: none; }
+  .panels li { flex: 0 0 6.6rem; }
+  /* The line, then the man himself, then the explanation */
+  .cast h2 { max-width: none; font-size: min(14.2vw, 5.4rem); }
+  .face { width: 100%; aspect-ratio: 3 / 4; margin-top: 1.25rem; }
+  .face img, .face .film-player video { object-fit: cover; object-position: 50% 25%; }
+  .cast p { margin: 1.1rem 0 1.25rem; }
+}
+/* Two buttons side by side, as soon as there is room for both */
+@media (min-width: 360px) and (max-width: 599px) { .pair { flex-wrap: nowrap; gap: 0.6rem; } .pair > .btn:not(.play) { flex: 1 1 0; padding-inline: 0.5rem; white-space: nowrap; font-size: 0.9375rem; } }
 
 @media (max-width: 480px) {
   .tube-head .btn { width: 100%; }
