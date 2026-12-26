@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useInView, useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from 'framer-motion';
 import ResponsiveImage from '../../components/ResponsiveImage';
 import { contact, reels } from '../data';
+import Player from '../Player';
+import { useOnScreen } from '../useOnScreen';
 import { useSmallScreen } from '../useSmallScreen';
 import { useViewer } from '../Viewer';
 
@@ -31,41 +33,6 @@ const usePlaybackAllowed = () => {
 
 const SCREEN = 9 / 16;
 
-/** The reel's cover stays on top until Google Drive's player has started */
-const Player = ({ reel }) => {
-  const frame = useRef(null);
-  const [ready, setReady] = useState(false);
-  const wide = reel.filmRatio > SCREEN;
-  // Drive puts black bars above and below a film wider than the phone. They are
-  // cut off, and frosted glass over the film's edge spreads its colours there.
-  // This is one bar's share of the height, plus a hair so no black line is left.
-  const bar = wide ? (1 - SCREEN / reel.filmRatio) / 2 + 0.002 : 0;
-
-  useEffect(() => {
-    let timer = setTimeout(() => setReady(true), 14000);
-    const onMessage = (e) => {
-      if (e.source !== frame.current?.contentWindow) return;
-      clearTimeout(timer);
-      timer = setTimeout(() => setReady(true), 2500);
-    };
-    window.addEventListener('message', onMessage);
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener('message', onMessage);
-    };
-  }, []);
-
-  return (
-    <>
-      <span className="reel-player" data-ready={ready} style={{ '--bar': `${bar * 100}%` }}>
-        <iframe ref={frame} src={`${reel.embed}?autoplay=1`} title={reel.title} allow="autoplay; fullscreen" allowFullScreen tabIndex={ready ? 0 : -1} />
-        {wide && <><i data-side="top" /><i data-side="bottom" /></>}
-      </span>
-      {!ready && <span className="reel-wait" />}
-    </>
-  );
-};
-
 const Phone = () => {
   const handset = useRef(null);
   const screen = useRef(null);
@@ -74,7 +41,7 @@ const Phone = () => {
   const still = useReducedMotion();
   const [wanted, setWanted] = useState(!still);
   const allowed = usePlaybackAllowed();
-  const inView = useInView(handset, { amount: 0.6 });
+  const inView = useOnScreen(handset);
   const open = useViewer();
   // On a real phone the reels move sideways, so swiping up still scrolls the page
   const sideways = useSmallScreen();
@@ -123,7 +90,7 @@ const Phone = () => {
                 >
                   <ResponsiveImage src={r.src} alt="" boxRatio={9 / 16} boxWidths={[['(min-width: 800px)', 25], [null, 75]]} />
                 </button>
-                {playing && i === settled && i === index && <Player reel={r} />}
+                {playing && i === settled && i === index && <Player film={r} boxRatio={SCREEN} />}
               </div>
             ))}
           </div>

@@ -45,6 +45,8 @@ const ImageDesk = ({ item }) => {
   const stage = useRef(null);
   const engine = useRef(null);
   const drag = useRef(null);
+  const fingers = useRef(new Map());
+  const pinch = useRef(null);
 
   useEffect(() => {
     let active = true;
@@ -140,9 +142,22 @@ const ImageDesk = ({ item }) => {
     };
   };
 
+  // Two fingers zoom and move the picture, whichever tool is chosen
+  const spread = () => {
+    const [a, b] = [...fingers.current.values()];
+    return { by: Math.hypot(a.x - b.x, a.y - b.y) || 1, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+  };
+
   const onPointerDown = (e) => {
     if (e.button || !picture || e.target.closest('button, .crop-frame')) return;
     e.currentTarget.setPointerCapture(e.pointerId);
+    fingers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (fingers.current.size > 1) {
+      setLive(null);
+      drag.current = null;
+      pinch.current = fingers.current.size === 2 ? spread() : null;
+      return;
+    }
     const p = point(e);
     if (tool === 'move') drag.current = { x: e.clientX - zoom.x, y: e.clientY - zoom.y };
     if (tool === 'brush' || tool === 'erase') {
@@ -163,6 +178,15 @@ const ImageDesk = ({ item }) => {
   };
 
   const onPointerMove = (e) => {
+    if (fingers.current.has(e.pointerId)) fingers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch.current) {
+      const was = pinch.current;
+      const now = spread();
+      pinch.current = now;
+      zoomBy(now.by / was.by);
+      setZoom((z) => ({ ...z, x: z.x + now.x - was.x, y: z.y + now.y - was.y }));
+      return;
+    }
     if (live) {
       const more = (e.nativeEvent.getCoalescedEvents?.() || [e]).map((ev) => toSource(point(ev), state));
       setLive((s) => s && { ...s, points: [...s.points, ...(more.length ? more : [toSource(point(e), state)])] });
@@ -177,7 +201,12 @@ const ImageDesk = ({ item }) => {
     } else setZoom((z) => ({ ...z, x: e.clientX - d.x, y: e.clientY - d.y }));
   };
 
-  const onPointerUp = () => {
+  const onPointerUp = (e) => {
+    fingers.current.delete(e.pointerId);
+    if (pinch.current) {
+      pinch.current = null;
+      return;
+    }
     if (live) set((s) => ({ ...s, strokes: [...s.strokes, live], hidden: { ...s.hidden, paint: false } }));
     setLive(null);
     drag.current = null;

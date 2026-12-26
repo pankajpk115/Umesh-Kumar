@@ -235,7 +235,7 @@ const VideoDesk = ({ item }) => {
       </div>
 
       <div className="stage">
-        <div className="sheet-of" data-film={full ? undefined : ratio < 1 ? 'tall' : 'wide'} style={{ '--ratio': ratio }}>
+        <div className="sheet-of" style={{ '--ratio': ratio }}>
           {full ? (
             <>
               <video
@@ -255,7 +255,7 @@ const VideoDesk = ({ item }) => {
             </>
           ) : (
             <>
-              <iframe src={item.embed} title={item.title} allow="autoplay; fullscreen" allowFullScreen style={cssLook(look)} />
+              <iframe className="compact" src={item.embed} title={item.title} allow="autoplay; fullscreen" allowFullScreen style={cssLook(look)} />
               <div className="through warmth" style={cssWarmth(look)} />
               <div className="through vignette" style={cssVignette(look)} />
               {text && !before && !state.hidden.text && (

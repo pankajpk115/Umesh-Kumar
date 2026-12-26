@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom';
 import { LuHouse, LuMonitor, LuMoon, LuPlay, LuSearch, LuSmartphone, LuSun } from 'react-icons/lu';
 import ResponsiveImage from '../../components/ResponsiveImage';
 import { channel, thumbnails } from '../data';
+import Player from '../Player';
 import { useViewer } from '../Viewer';
 
 // Full titles as they are printed on each thumbnail
@@ -130,22 +131,18 @@ const Thumbnails = () => {
           {watching ? (
             <div className="tube-watch">
               <div>
-                <div className="tube-player" data-playing={playing} style={{ viewTransitionName: 'tube-pic' }}>
-                  {playing ? (
-                    <iframe src={`${watching.embed}?autoplay=1`} title={watching.title} allow="autoplay; fullscreen" allowFullScreen />
-                  ) : (
-                    <>
-                      <ResponsiveImage src={watching.src} alt={watching.title} boxRatio={16 / 9} boxWidths={[['(min-width: 800px)', 62], [null, 95]]} loading="eager" />
-                      {watching.embed && (
-                        <button type="button" className="tube-play" onClick={() => setPlaying(true)} aria-label={`Play ${watching.title}`}><LuPlay aria-hidden="true" /></button>
-                      )}
-                    </>
+                <div className="tube-player" style={{ viewTransitionName: 'tube-pic' }}>
+                  <ResponsiveImage src={watching.src} alt={watching.title} boxRatio={16 / 9} boxWidths={[['(min-width: 800px)', 62], [null, 95]]} loading="eager" />
+                  {watching.embed && !playing && (
+                    <button type="button" className="tube-play" onClick={() => setPlaying(true)} aria-label={`Play ${watching.title}`}><LuPlay aria-hidden="true" /></button>
                   )}
+                  {playing && <Player key={watching.src} film={watching} onLeave={() => setPlaying(false)} />}
                 </div>
                 <h3 ref={heading} tabIndex={-1}>{watching.title}</h3>
                 <div className="tube-by">
                   <img className="tube-face" src="/assets/ukLogo.png" alt="" />
                   <p><strong>Umesh Kumar</strong>{watching.kind}</p>
+                  {playing && <button type="button" className="tube-pill" onClick={() => setPlaying(false)}>Stop</button>}
                   <button type="button" className="tube-pill" onClick={() => { setPlaying(false); open(watching.source, videos.map((v) => v.source)); }}>Open in the editor</button>
                 </div>
               </div>

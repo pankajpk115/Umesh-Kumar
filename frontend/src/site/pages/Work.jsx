@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import ResponsiveImage from '../../components/ResponsiveImage';
 import { crafts } from '../data';
 import { useViewer } from '../Viewer';
+import { useSmallScreen } from '../useSmallScreen';
 import { useWork } from '../useWork';
 
 const Work = () => {
@@ -15,6 +16,23 @@ const Work = () => {
   const type = crafts.some((c) => c.id === params.get('type')) ? params.get('type') : 'all';
   const names = params.get('view') === 'names';
   const shown = type === 'all' ? work : work.filter((w) => w.type === type);
+  const list = useRef(null);
+  const small = useSmallScreen();
+
+  // Without a mouse to point with, the preview follows the name near the middle of the screen
+  useEffect(() => {
+    if (!names || !small) return;
+    const onScroll = () => {
+      const line = window.innerHeight * 0.4;
+      const rows = [...list.current.children];
+      const i = rows.findIndex((row) => row.getBoundingClientRect().bottom > line);
+      setHover(shown[i < 0 ? rows.length - 1 : i]);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [names, small, type, work]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const tone = crafts.find((c) => c.id === type)?.tone || '#f9d63a';
 
   const update = (key, value, normal) => {
@@ -46,10 +64,10 @@ const Work = () => {
 
       {names ? (
         <div className="names">
-          <ul>
+          <ul ref={list}>
             {shown.map((w) => (
               <li key={w.src}>
-                <button type="button" onClick={() => open(w, shown)} onPointerEnter={() => setHover(w)} onFocus={() => setHover(w)}>
+                <button type="button" data-on={small && w === hover} onClick={() => open(w, shown)} onPointerEnter={(e) => e.pointerType === 'mouse' && setHover(w)} onFocus={() => setHover(w)}>
                   <strong>{w.title}</strong>
                   <span>{w.kind}</span>
                 </button>
