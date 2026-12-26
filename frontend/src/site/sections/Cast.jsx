@@ -17,30 +17,43 @@ const dwell = (p) => {
   return i + t * t * (3 - 2 * t);
 };
 
-/** Turns with the carousel: flat and full size in front, angled and further back to the sides */
-const Face = ({ film, i, at, ring, front, playing, onPick, onEnd }) => {
-  // On the ring the last presenter stands next to the first, so both sides are always full
+const SIZE = 0.86; // of the two cards behind, next to the one in front
+const PEEK = 0.3; // how much of each shows
+const BEHIND = 0.5 + PEEK * SIZE - SIZE / 2; // how far from the middle that puts them, in card widths
+
+/** One in front and one tucked behind it on each side. To swap, a card first slides
+    clear to the side, then goes behind. `off` is how many places it is from the front. */
+const places = [-1.6, -1, -0.5, 0, 0.5, 1, 1.6];
+const spots = [0, -BEHIND, -0.54, 0, 0.54, BEHIND, 0];
+
+const Face = ({ film, i, at, strip, front, playing, onPick, onEnd }) => {
+  // The last presenter stands next to the first, so there is always one on each side
   const off = useTransform(at, (p) => {
-    const d = i - p;
-    const half = ugc.length / 2;
-    return ring ? ((((d + half) % ugc.length) + ugc.length) % ugc.length) - half : d;
+    const n = ugc.length;
+    return ((((i - p + n / 2) % n) + n) % n) - n / 2;
   });
-  const side = useTransform(off, (d) => clamp(d, -1, 1));
-  const x = useTransform([off, side], ([d, s]) => (ring ? `${s * 88 + (d - s) * 62}%` : '0%'));
-  const rotateY = useTransform(side, (s) => s * (ring ? -38 : -16));
-  const scale = useTransform(off, (d) => 1 - Math.min(Math.abs(d), 3) * (ring ? 0.1 : 0.08));
-  const opacity = useTransform(off, (d) => (ring ? clamp((4.4 - Math.abs(d)) * 2.5, 0, 1) : 1));
-  const zIndex = useTransform(off, (d) => 20 - Math.round(Math.abs(d) * 2));
-  const filter = useTransform(off, (d) => `brightness(${1 - Math.min(Math.abs(d), 1) * 0.22})`);
+  const spot = useTransform(off, places, spots);
+  // In the strip on phones the scrolling moves a card too; that is taken off again here
+  const x = useTransform([spot, at], ([s, p]) => `${(s - (strip ? i - p : 0)) * 100}%`);
+  const scale = useTransform(off, places, [0.7, SIZE, 0.95, 1, 0.95, SIZE, 0.7]);
+  const rotateY = useTransform(off, [-1, -0.5, 0, 0.5, 1], [0, 14, 0, -14, 0]);
+  const filter = useTransform(off, (d) => {
+    const back = clamp((Math.abs(d) - 0.35) / 0.65, 0, 1);
+    return `blur(${(back * 5).toFixed(2)}px) brightness(${1 - back * 0.12})`;
+  });
+  const zIndex = useTransform(off, (d) => 20 - Math.round(Math.abs(d) * 10));
+  const visibility = useTransform(off, (d) => (Math.abs(d) < 1.55 ? 'visible' : 'hidden'));
 
   return (
-    <motion.li className="face" style={{ x, rotateY, scale, zIndex, filter, opacity }} data-front={front}>
-      <button type="button" tabIndex={front ? 0 : -1} onClick={() => onPick(i)} aria-label={`Play ${film.title}`}>
-        <ResponsiveImage src={film.src} alt="" boxRatio={9 / 16} boxWidths={[['(min-width: 801px)', 24], [null, 70]]} draggable={false} />
-        {front && !playing && <span className="btn play" aria-hidden="true">Hear the pitch</span>}
-      </button>
-      {playing && <Player film={film} onEnd={onEnd} />}
-    </motion.li>
+    <li>
+      <motion.div className="face" style={{ x, scale, rotateY, filter, zIndex, visibility }} data-front={front}>
+        <button type="button" tabIndex={front ? 0 : -1} onClick={() => onPick(i)} aria-label={`Play ${film.title}`}>
+          <ResponsiveImage src={film.src} alt="" boxRatio={9 / 16} boxWidths={[['(min-width: 801px)', 26], [null, 64]]} draggable={false} />
+          {front && !playing && <span className="btn play" aria-hidden="true">Hear the pitch</span>}
+        </button>
+        {playing && <Player film={film} onEnd={onEnd} />}
+      </motion.div>
+    </li>
   );
 };
 
@@ -71,17 +84,16 @@ const Cast = () => {
     return () => clearTimeout(timer);
   }, [index]);
 
+  const cardWidth = () => stage.current.firstElementChild.getBoundingClientRect().width;
   const onSwipe = () => {
-    const [first, second] = stage.current.children;
-    swiped.set(clamp(stage.current.scrollLeft / (second.offsetLeft - first.offsetLeft), 0, last));
+    swiped.set(clamp(stage.current.scrollLeft / cardWidth(), 0, last));
   };
 
   const go = (i) => {
     const to = clamp(i, 0, last);
     const behavior = still ? 'auto' : 'smooth';
     if (small) {
-      const [first, second] = stage.current.children;
-      stage.current.scrollTo({ left: to * (second.offsetLeft - first.offsetLeft), behavior });
+      stage.current.scrollTo({ left: to * cardWidth(), behavior });
       return;
     }
     const el = section.current;
@@ -121,7 +133,7 @@ const Cast = () => {
               film={u}
               i={i}
               at={at}
-              ring={!small}
+              strip={small}
               front={i === index}
               playing={wanted && visible && i === index && i === settled}
               onPick={pick}
